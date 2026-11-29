@@ -6,6 +6,7 @@
 
 Library shows installed games and sources available on your drives, using a compatible **ShadowMount v1 local API** on the same PS5. Orbit also fills gaps for installed PKG games that older ShadowMount versions omit. It works independently of your download-source choices. Orbit does not start ShadowMount or change its configuration.
 
+In development builds, when catalogue artwork is missing or fails to load, Orbit uses the game icon ShadowMountPlus supplies for that title. If ShadowMountPlus is unavailable or its icon cannot be loaded, Orbit shows its logo.
 
 ![Library with installed and on-drive status](../assets/0.9.0/desktop-library.jpg)
 
@@ -39,6 +40,17 @@ Library and drive information refresh automatically. Game sizes show **Measuring
 In **1.5.0** and later, a newly completed exFAT, FFPFSC or game-folder download or transfer automatically requests a scan when a compatible ShadowMount version is running. Orbit checks registration separately. If ShadowMount was unavailable, start it and use **Scan with ShadowMount** in the download’s details when offered. Older completed downloads are not all rescanned automatically on upgrade. In 1.9.0, Orbit registers the actual game root inside nested extracted or transferred folders with supported ShadowMount versions. Existing completed downloads can use **Scan with ShadowMount** to rediscover these roots without redownloading.
 
 If Library is unavailable, start a compatible ShadowMount version and enable its local API. Available actions depend on your ShadowMount version and the selected game file.
+
+## Game updates and earlier versions in Orbit Store
+
+When the Orbit service starts, it checks the games in Library against its enabled catalogues. **Update available** shows the installed version and the newer version. Orbit checks the platform, title ID and edition. If it cannot identify a version, it skips that comparison. A second format of the same version appears under **Choose version**. Checking for updates leaves your games in place.
+
+1. Open the copy you want to change. Choose **Update** for the newer build or **Choose version** to select a particular version, including an older one.
+2. Check the game, source path, current version, target version and destination drive. Select **Check replacement**. Orbit checks the provider file, installation method and free space. A patch on its own cannot replace the base game. For an archive, enable extraction and choose a build with a known extracted size.
+3. Choose **Confirm replacement** to remove that copy and install the selected build. You can back out before confirming. If the game is mounted, unmount it first. For a native package, follow the Library notice to delete the game from the PS5 home screen. Leave the console’s saved data in place. Orbit waits for removal before starting the download.
+4. Follow the job in **Downloads** through download, extraction and installation or registration. Keep the original drive connected. If a provider stops responding, use the existing job’s retry or link-verification action. The saved replacement continues after a service restart. Library keeps the verification notice until it sees the target version at the expected source.
+
+The replacement targets the selected game files. Other copies and console saved data stay in place. A game may require a newer version to read a save written by that version.
 
 ## Manage a source
 

@@ -64,7 +64,7 @@ The native FFPKG includes Orbit's download service and requires **kstuff and Sha
 4. Discover is the starting page. On first use, select **Choose sources**, enable the sources you want and acknowledge the notice. Saving opens Discover. Source choices are shared with the browser.
 5. Choose a game, source, format and destination drive. Follow the [download guide](downloads.md) for direct downloads and each provider’s browser steps.
 
-Already using Orbit 0.6.0 or later? In the browser version, open **App settings → Updates & startup → TV app → Install on this PS5**. Orbit downloads the official FFPKG, verifies it and saves it to `/data/homebrew/`.
+Using the upstream browser version of Orbit 0.6.0 or later? There, open **App settings → Updates & startup → TV app → Install on this PS5**. Orbit downloads the official FFPKG, verifies it and saves it to `/data/homebrew/`.
 
 ## Use the browser version
 
@@ -158,7 +158,7 @@ Existing `autoload.txt` lists are supported. Configure etaHEN auto-start manuall
 
 ### One-step updates
 
-**Update Orbit**, available since 1.5.0, is under **Updates & startup**. It updates the TV app and download service together.
+In the upstream apps, **Update Orbit**, available since 1.5.0, is under **Updates & startup**. It updates the TV app and download service together.
 
 Starting with native app **1.12.2** in Orbit **1.8.2**, Orbit downloads only the FFPKG when it already includes the newest service. When the download finishes, select **Close and reopen**. Reopen Orbit from the Games row. The updated app saves your queue, stops the older service and starts its new bundled service through your compatible ELF loader. Downloads interrupted by that service restart continue. Check the running versions in **Diagnostics & about**.
 
@@ -168,18 +168,13 @@ In the native app, open **App settings → Updates & startup**. In the browser�
 
 ### Update the download service
 
-The separate controls below remain useful for older apps and manual updates.
+In the Community Fork browser, open **Settings → Updates & startup → Check for updates**. **Running** shows your service version, **Saved for next start** shows the local copy, and **Latest release** links to the latest stable release of the official Orbit Store. A newer official version also appears in [release notifications](notifications.md).
 
-In the native app, open **App settings → Updates & startup → Download service**. Check for updates, install the chosen release, then confirm **Restart download service**. The app stops only Orbit and starts its saved service through your ELF loader. If no loader is available, follow the on-screen instructions to start Orbit manually.
+To update the fork manually:
 
-The following steps apply to the browser version. The download service and native TV app have separate version numbers; compare the versions shown in their update panels.
-
-1. Open **App settings → Updates & startup → Check for updates**.
-2. Choose **Install update**, or **Reinstall release** for the current version. Orbit verifies the release checksum and saves the replacement.
-3. Select **Stop Orbit to restart** and confirm. The queue is saved; other payloads are left running.
-4. Run `/data/orbit-store/orbit_store.elf` or a manager copy you opted to keep in sync. Reopen Orbit and resume any paused downloads. With the ELF loader running, the TV app can also start the newer saved service.
-
-The update panel shows three separate versions: **Running**, **Saved for next start** and **Latest release**. Uploading a new ELF while Orbit is running saves it for the next start; it does not change the service that is running now. If you copied Orbit into a manager yourself and it isn't kept in sync, replace that copy yourself. Keep the Orbit icon and saved data.
+1. Download `orbit_store.elf` and its matching checksum from the [Community Fork releases](https://github.com/lennyRBLX/orbit-store-ps5/releases/latest). [Verify the checksum](#verify-the-ps5-files).
+2. Choose **Stop Orbit to restart** and confirm. Orbit saves and pauses the queue.
+3. Replace the service copy you normally launch with the verified ELF. Start that copy, reopen Orbit and resume your downloads.
 
 ### Update the TV app
 
@@ -187,7 +182,7 @@ On 1.5.0 or later, **Update Orbit** updates the TV app and service together; see
 
 In the native app, open **App settings → Updates & startup → TV app**, check for updates and choose **Update TV app**. Confirm **Replace with this release** if the existing image was copied manually. After installation, close and reopen the app.
 
-Alternatively, use the browser:
+Alternatively, use the upstream browser version:
 
 1. Close the TV app using **PS button → Close Application**.
 2. In the browser version, open **App settings → Updates & startup → TV app** and check for an update. Confirm replacement if you previously copied the FFPKG yourself. Orbit verifies the download and replaces the detected installed FFPKG at its actual location. If it cannot identify a safe installation to replace, follow the message instead of making another copy.
@@ -201,7 +196,7 @@ The TV app includes a copy of the service. For a manual replacement or an older 
 
 **Going back from 1.6.0 to 1.5.0:** finish any download using a connection count other than 1, 2, 4 or 8, or cancel it and delete its entry first. Orbit 1.5.0 cannot read an unfinished download with another count, even if paused or cancelled. It leaves the queue untouched; running 1.6.0 again restores access.
 
-**From beta.2 or earlier:** download the current ELF and replace the existing `orbit_store.elf` in Payload Manager, accepting its overwrite/reinstall prompt. Pause downloads, then stop only the identifiable Orbit process in **Active Processes** and launch the new ELF. If you cannot confidently identify Orbit, restart the console when convenient, run your jailbreak and start the new copy. Keep the Orbit icon and `/data/orbit-store/`, which holds your saved settings and queue. The in-app service update steps above are available from beta.3 onward.
+**From beta.2 or earlier:** download the current ELF and replace the existing `orbit_store.elf` in Payload Manager, accepting its overwrite/reinstall prompt. Pause downloads, then stop only the identifiable Orbit process in **Active Processes** and launch the new ELF. If you cannot confidently identify Orbit, restart the console when convenient, run your jailbreak and start the new copy. Keep the Orbit icon and `/data/orbit-store/`, which holds your saved settings and queue. Use the manual steps above for the Community Fork.
 
 **Keep a version that can read your queue.** After using 0.4.2 or newer, do not return to an older queue format. After using TorBox, keep Orbit 0.8.0 or later while those jobs remain in your queue or history. For PS4 browsing, use the service and native versions listed above; refreshing the catalogue alone does not add PS4 support to an older app.
 

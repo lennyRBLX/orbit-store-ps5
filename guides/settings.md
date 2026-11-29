@@ -43,7 +43,9 @@ When the console is ready, a **60-second countdown** appears. Cancel it from any
 
 ## Updating Orbit
 
-Open **Updates & startup**. From native 1.12.2 onward, **Update Orbit** can download both components in one FFPKG, then offer **Close and reopen**. Reopen the app to start its bundled service; saving the package alone does not activate the update. Browser and separately managed ELF users retain the service restart or manual launch controls. See [one-step updates](getting-started.md#one-step-updates).
+In the Community Fork, open **Updates & startup → Check for updates** to see the latest official release. To update the fork, follow the [manual service update steps](getting-started.md#update-the-download-service).
+
+In the upstream native app, from version 1.12.2 onward, **Update Orbit** can download both components in one FFPKG, then offer **Close and reopen**. Reopen the app to start its bundled service; saving the package alone does not activate the update. The browser also provides service restart controls. See [one-step updates](getting-started.md#one-step-updates).
 
 ## Language
 

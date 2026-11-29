@@ -144,7 +144,7 @@ Make Orbit look the way you like. Open **Appearance** and choose **Store**, **Cr
 
 The instructions below use Store’s settings names. In the browser’s Crossbar, Cinema and Panorama interfaces, use the [Settings page equivalents](guides/appearance.md#find-settings-after-switching).
 
-Choose sources, set your default drive, pair a phone and refresh your game catalogue from one place. **Update Orbit** updates the TV app and download service together; you choose when to install or restart.
+Choose sources, set your default drive, pair a phone and refresh your game catalogue from one place. **Updates & startup** shows the latest official Orbit Store release and lets you check again manually.
 
 ![Orbit Store 1.5.0 browser appearance, language and update settings](assets/1.5.0/store-app-settings.jpg)
 
@@ -262,22 +262,9 @@ Keep the PS5 awake while downloading. Closing the storefront leaves downloads ru
 
 ## Updating or reinstalling Orbit
 
-**Update Orbit in one step.** In 1.5.0 and later, choose **Update Orbit** under the native app’s **App settings → Updates & startup**, or the browser’s **App settings → Updates & startup** (**Settings → Updates & startup** in other layouts). It updates the TV app and download service together. With an ELF loader running on port 9021, Orbit restarts its service and resumes the downloads interrupted by that restart. Orbit updates the detected TV app installation rather than creating a second copy at a different location. Close and reopen the TV app to use its update, and check its running version. If no loader is available, start the saved service through Payload Manager or your usual launcher. **Restart Orbit** restarts only the service. See the [update guide](guides/getting-started.md#update-the-tv-app).
+The Community Fork checks the [official Orbit Store releases](https://github.com/saawant12/orbit-store-ps5/releases/latest). When the official service version is newer than the version your fork is based on, Orbit can notify you in the browser, on the PS5 or through ntfy. Choose your notification channels in [notification settings](guides/notifications.md).
 
-To restore a deleted Orbit icon, start Orbit through your payload manager. Your paired devices, source choices and download queue stay saved.
-
-Loading an ELF while Orbit is already running saves the replacement for the next start. It does not switch the active session. The notification now explains this; an existing icon is expected and does not need to be removed.
-
-**For older versions or a manual service update:**
-
-1. Open **App settings → Updates & startup → Check for updates**.
-2. Choose **Install update**, or **Reinstall release** for the current published version. Orbit downloads the official ELF and verifies its SHA-256 checksum before replacing the saved copy.
-3. When **Restart needed** appears, select **Stop Orbit to restart** and confirm. Your queue is saved and paused; other payloads keep running.
-4. Run `/data/orbit-store/orbit_store.elf`, or a manager copy you opted to keep in sync, and reopen Orbit. Review and resume your downloads.
-
-**Stop syncing** preserves the existing manager copy and its auto-start settings, but stops updating that copy. If you prefer to keep a manually imported ELF outside sync, replace it yourself when updating or launch the saved path above. Running an old imported ELF starts that older version.
-
-The panel shows **Running**, **Saved for next start**, and **Latest release** separately. Pairing, source choices and the download queue are preserved. Updates are manual; no release is installed just by opening the panel. If a download or copy fails, Orbit reports the error and leaves the running session open for a retry.
+In the browser, open **Settings → Updates & startup → Check for updates**. **Latest release** links to the official release page. To update the Community Fork itself, download the ELF and checksum from the [Community Fork releases](https://github.com/lennyRBLX/orbit-store-ps5/releases/latest) and follow the [manual service update steps](guides/getting-started.md#update-the-download-service).
 
 For installations from older betas and queue compatibility, see [Upgrading an older version](guides/getting-started.md#upgrading-an-older-version). For the desktop app, follow [Update Orbit Zero](guides/orbit-zero-installation.md#update-orbit-zero).
 
@@ -311,6 +298,8 @@ If ShadowMount is absent or its API is incompatible, Library explains what is mi
 ## Finding and saving games
 
 In **Browse**, combine platform, source, format, genre, tag, region and download-size filters, then choose a sort order. Size sorting uses the smallest option matching your filters. **Release date (newest first)** is the default; **Recently added** shows the games added to the catalogue most recently first. Games without a recorded date appear afterward, alphabetically. **Reset filters** restores this order.
+
+The Community Fork looks up each PS4 or PS5 title ID in its bundled Atlas release dates. If the title has no match, Browse uses Padrino Store’s date, then the release date on Orbit’s file. Upcoming games follow released games, with the nearest launch first. [Atlas game data](https://github.com/JigSawFr/Atlas)
 
 Open a game's details and choose **Add to favourites**, or use the favourite shortcut on a selected game in native Browse or Discover: **Square** in Store, **Triangle** in Crossbar, Cinema or Panorama. Your favourites are shared between the console and paired devices and stay saved after restarting Orbit. Disabling a source hides its games without forgetting your favourites.
 
