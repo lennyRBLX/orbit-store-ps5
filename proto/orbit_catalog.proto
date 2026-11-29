@@ -1,0 +1,118 @@
+syntax = "proto3";
+
+package orbit.catalog.v1;
+
+message PackageHeader {
+  uint32 schema_version = 1;
+  string source_manifest_sha256 = 2;
+  uint64 packaged_at_unix_seconds = 3;
+  uint32 metadata_probe_count = 4;
+}
+
+enum MatchConfidence {
+  MATCH_CONFIDENCE_UNSPECIFIED = 0;
+  MATCH_CONFIDENCE_SOURCE = 1;
+  MATCH_CONFIDENCE_EXACT_NAME = 2;
+  MATCH_CONFIDENCE_NORMALIZED_NAME = 3;
+  MATCH_CONFIDENCE_ALIAS = 4;
+}
+
+message PlayStationPackageIndex {
+  string index_id = 1;
+  string platform = 2;
+  string catalogue_title = 3;
+  string page_url = 4;
+  MatchConfidence confidence = 5;
+}
+
+message Game {
+  string orbit_id = 1;
+  string title = 2;
+  string release_date = 3;
+  optional uint32 metacritic_score = 4;
+  optional float main_story_hours = 5;
+  optional float main_plus_extras_hours = 6;
+  optional float completionist_hours = 7;
+  repeated PlayStationPackageIndex playstation_package_indices = 8;
+  repeated string playstation_title_ids = 9;
+  string icon_url = 10;
+  repeated string thumbnail_urls = 11;
+  string icon_fallback_url = 12;
+  string metacritic_checked_at = 13;
+  string completion_hours_checked_at = 14;
+}
+
+message GamesPackage {
+  PackageHeader header = 1;
+  repeated Game games = 2;
+}
+
+enum PackageIndexKind {
+  PACKAGE_INDEX_KIND_UNSPECIFIED = 0;
+  PACKAGE_INDEX_KIND_PLAYSTATION = 1;
+  PACKAGE_INDEX_KIND_ORBIT = 2;
+}
+
+message PackageIndexKey {
+  PackageIndexKind kind = 1;
+  string index_id = 2;
+  string platform = 3;
+}
+
+message DownloadLinkInfo {
+  string link = 1;
+  string file_name = 2;
+  optional uint64 file_size_bytes = 3;
+  string game_version = 4;
+  string file_extension = 5;
+  repeated string catalogue_sources = 6;
+  string metadata_status = 7;
+  uint64 probed_at_unix_seconds = 8;
+  string metadata_evidence = 9;
+  repeated string alternate_file_names = 10;
+  repeated string alternate_game_versions = 11;
+  bool file_size_is_estimate = 12;
+}
+
+message ReleaseLocationGroup {
+  PackageIndexKey package_index = 1;
+  string orbit_game_id = 2;
+  repeated DownloadLinkInfo download_links = 3;
+}
+
+message ReleaseLocationsPackage {
+  PackageHeader header = 1;
+  repeated ReleaseLocationGroup groups = 2;
+}
+
+enum AddonType {
+  ADDON_TYPE_UNSPECIFIED = 0;
+  ADDON_TYPE_DLC = 1;
+  ADDON_TYPE_BACKPORT = 2;
+  ADDON_TYPE_FIX = 3;
+  ADDON_TYPE_MOD = 4;
+  ADDON_TYPE_CHEAT = 5;
+}
+
+message AddonLocationGroup {
+  PackageIndexKey package_index = 1;
+  string addon_id = 2;
+  string title = 3;
+  repeated AddonType types = 4;
+  repeated DownloadLinkInfo download_links = 5;
+}
+
+message AddonsPackage {
+  PackageHeader header = 1;
+  repeated AddonLocationGroup groups = 2;
+}
+
+message FranchiseGroup {
+  string collection_name = 1;
+  repeated string game_titles = 2;
+}
+
+message FranchisesPackage {
+  PackageHeader header = 1;
+  repeated FranchiseGroup groups = 2;
+}

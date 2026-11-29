@@ -1,0 +1,355 @@
+{
+  "counts": {
+    "addonLinks": 6640,
+    "addons": 1849,
+    "franchises": 278,
+    "games": 7102,
+    "gamesWithCompletionHours": 1323,
+    "gamesWithIcon": 3725,
+    "gamesWithMetacriticScore": 598,
+    "gamesWithThumbnails": 3725,
+    "playStationPackageIndexes": 6598,
+    "releaseLinks": 46012,
+    "releaseLocationGroups": 4311
+  },
+  "files": {
+    "addons.pb.gz": {
+      "bytes": 310233,
+      "sha256": "ee2410d6f752f4f00e1056f2cd8b21db9f0f1d120d80ef9a0b6e337163738676"
+    },
+    "franchises.pb.gz": {
+      "bytes": 14521,
+      "sha256": "a2f39e50708b1366fbfc14a55693ca5890bb6b6f7a17feaa2ec524f5360ab6a8"
+    },
+    "games.pb.gz": {
+      "bytes": 1056791,
+      "sha256": "f3911ac8910efe898951672d052f883fd53b1396deeedc74c67bae515c80a5bb"
+    },
+    "release_locations.pb.gz": {
+      "bytes": 1693421,
+      "sha256": "1076ba89fe9a6a6951069b5414f0c4bae473cb641ed76b222bbabb6a0a51be33"
+    }
+  },
+  "packagedAtUnixSeconds": 1795990857,
+  "probeCandidates": 44996,
+  "probeRecords": 44996,
+  "probeStatusCounts": {
+    "head_returned_html": 203,
+    "host_blocked": 14479,
+    "http_301": 1,
+    "http_401": 489,
+    "http_403": 1477,
+    "http_404": 5898,
+    "http_429": 10,
+    "http_500": 3651,
+    "network_error": 942,
+    "ok_head": 70,
+    "ok_html": 17776
+  },
+  "pspkgHighConfidenceMerges": 42,
+  "pspkgMatchedAliases": [
+    {
+      "canonicalGameId": "bestanden-dein-weg-zum-fuhrerschein-a2821caa",
+      "canonicalTitle": "Bestanden! Dein Weg zum Führerschein",
+      "indexId": "6997",
+      "indexTitle": "Bestanden Dein Weg zum Fuhrerschein",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-crew-2",
+      "canonicalTitle": "The Crew 2",
+      "indexId": "6655",
+      "indexTitle": "The Crew 2 (Offline)",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "doom",
+      "canonicalTitle": "DOOM",
+      "indexId": "6559",
+      "indexTitle": "DOOM (2016)",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "alone-in-the-dark-the-new-nightmare-2001",
+      "canonicalTitle": "Alone in the Dark: The New Nightmare (2001)",
+      "indexId": "6422",
+      "indexTitle": "Alone in The Dark The New Nightmare",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-eternal-castle",
+      "canonicalTitle": "The Eternal Castle",
+      "indexId": "6172",
+      "indexTitle": "The Eternal Castle [Remastered]",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "little-dragons-cafe-c63daef3",
+      "canonicalTitle": "Little Dragons Café",
+      "indexId": "6133",
+      "indexTitle": "Little Dragons Cafe",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pro-evolution-soccer-2015",
+      "canonicalTitle": "Pro Evolution Soccer 2015",
+      "indexId": "6104",
+      "indexTitle": "Pro Evolution Soccer 2015 [PES 2015]",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sid-meier-s-civilization-vii",
+      "canonicalTitle": "Sid Meier's Civilization VII",
+      "indexId": "5986",
+      "indexTitle": "Sid Meiers Civilization 7",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tails-noir-backbone",
+      "canonicalTitle": "Tails Noir (Backbone)",
+      "indexId": "5925",
+      "indexTitle": "Tails Noir",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "shenmue-ii",
+      "canonicalTitle": "Shenmue II",
+      "indexId": "5741",
+      "indexTitle": "Shenmue 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mafia-iii",
+      "canonicalTitle": "Mafia III",
+      "indexId": "5726",
+      "indexTitle": "Mafia 3 Definitive Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "senua-s-saga-hellblade-ii",
+      "canonicalTitle": "Senua's Saga: Hellblade II",
+      "indexId": "5714",
+      "indexTitle": "Senuas Saga Hellblade 2 [HomeBrew]",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bully",
+      "canonicalTitle": "Bully",
+      "indexId": "5626",
+      "indexTitle": "Bully (Canis Canem Edit)",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mafia-ii-definitive-edition",
+      "canonicalTitle": "Mafia II: Definitive Edition",
+      "indexId": "5336",
+      "indexTitle": "Mafia 2 Definitive Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "p-t",
+      "canonicalTitle": "P.T.",
+      "indexId": "5021",
+      "indexTitle": "P.T. (Silent Hills)",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pro-evolution-soccer-2019",
+      "canonicalTitle": "PRO EVOLUTION SOCCER 2019",
+      "indexId": "4991",
+      "indexTitle": "Pro Evolution Soccer 2019 [PES 2019]",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "moss-book-2-vr",
+      "canonicalTitle": "Moss Book 2 VR",
+      "indexId": "4921",
+      "indexTitle": "Moss Book 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "baldurs-gate-dark-alliance-ii",
+      "canonicalTitle": "Baldur’s Gate: Dark Alliance II",
+      "indexId": "4914",
+      "indexTitle": "Baldurs Gate Dark Alliance 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-wars-battlefront-ii",
+      "canonicalTitle": "Star Wars Battlefront II",
+      "indexId": "4741",
+      "indexTitle": "Star Wars Battlefront 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "felix-the-cat",
+      "canonicalTitle": "Felix the Cat",
+      "indexId": "4468",
+      "indexTitle": "Felix The Cat (NES)",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tchia",
+      "canonicalTitle": "Tchia",
+      "indexId": "3572",
+      "indexTitle": "Tchia Oleti Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "darksiders-iii",
+      "canonicalTitle": "Darksiders III",
+      "indexId": "3502",
+      "indexTitle": "Darksiders 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "desperados-iii",
+      "canonicalTitle": "Desperados III",
+      "indexId": "3099",
+      "indexTitle": "Desperados 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "doom-2-1994",
+      "canonicalTitle": "DOOM 2 (1994)",
+      "indexId": "2795",
+      "indexTitle": "DOOM 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "cat-quest-ii",
+      "canonicalTitle": "Cat Quest II",
+      "indexId": "2700",
+      "indexTitle": "Cat Quest 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-legend-of-heroes-trails-of-cold-steel-ii",
+      "canonicalTitle": "The Legend of Heroes: Trails of Cold Steel II",
+      "indexId": "2382",
+      "indexTitle": "The Legend of Heroes Trails of Cold Steel 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "kingdom-hearts-iii",
+      "canonicalTitle": "KINGDOM HEARTS Ⅲ",
+      "indexId": "2108",
+      "indexTitle": "Kingdom Hearts 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dragon-quest-heroes-ii",
+      "canonicalTitle": "DRAGON QUEST HEROES II",
+      "indexId": "2073",
+      "indexTitle": "Dragon Quest Heroes 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "let-s-sing-2018-germany",
+      "canonicalTitle": "Let's Sing 2018 (Germany)",
+      "indexId": "2039",
+      "indexTitle": "Lets Sing 2018",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "demon-gaze-ii",
+      "canonicalTitle": "DEMON GAZE II",
+      "indexId": "1934",
+      "indexTitle": "Demon Gaze 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "call-of-duty-black-ops-iii",
+      "canonicalTitle": "Call of Duty®: Black Ops III",
+      "indexId": "1792",
+      "indexTitle": "Call of Duty Black Ops 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pro-evolution-soccer-2017",
+      "canonicalTitle": "Pro Evolution Soccer 2017",
+      "indexId": "1784",
+      "indexTitle": "Pro Evolution Soccer 2017 [PES 2017]",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dark-souls-iii",
+      "canonicalTitle": "Dark Souls III",
+      "indexId": "1616",
+      "indexTitle": "Dark Souls 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "n",
+      "canonicalTitle": "N++",
+      "indexId": "1585",
+      "indexTitle": "N++",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dungeon-defenders-ii",
+      "canonicalTitle": "Dungeon Defenders II",
+      "indexId": "1521",
+      "indexTitle": "Dungeon Defenders 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ultra-street-fighter-iv",
+      "canonicalTitle": "Ultra Street Fighter IV",
+      "indexId": "1494",
+      "indexTitle": "Ultra Street Fighter 4",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "grand-theft-auto-vi",
+      "canonicalTitle": "Grand Theft Auto VI",
+      "indexId": "14552",
+      "indexTitle": "Grand Theft Auto VI (GTA 6)",
+      "platform": "ps5"
+    },
+    {
+      "canonicalGameId": "garten-of-banban-2",
+      "canonicalTitle": "Garten of Banban 2",
+      "indexId": "14520",
+      "indexTitle": "Garten of Banban II",
+      "platform": "ps5"
+    },
+    {
+      "canonicalGameId": "redout-2",
+      "canonicalTitle": "Redout 2",
+      "indexId": "7810",
+      "indexTitle": "Redout II",
+      "platform": "ps5"
+    },
+    {
+      "canonicalGameId": "blasphemous-2",
+      "canonicalTitle": "Blasphemous 2",
+      "indexId": "7431",
+      "indexTitle": "Blasphemous II",
+      "platform": "ps5"
+    },
+    {
+      "canonicalGameId": "blood-bowl-3",
+      "canonicalTitle": "Blood Bowl 3",
+      "indexId": "7417",
+      "indexTitle": "Blood Bowl III",
+      "platform": "ps5"
+    },
+    {
+      "canonicalGameId": "mx-vs-atv-legends",
+      "canonicalTitle": "MX vs ATV Legends",
+      "indexId": "7175",
+      "indexTitle": "MX vs ATV Legends [ Season 2 ]",
+      "platform": "ps5"
+    }
+  ],
+  "schemaSha256": "c8cffbba9df3741211de43d9555793a71cc2c737cbe6cbde904bfd92d1ed35fe",
+  "schemaVersion": 1,
+  "sourceManifestSha256": "84eacdf57433d43ad66aa8c875f2ba8498ce362d178d57c992118adaa03a2c69",
+  "unresolvedReleaseFields": {
+    "fileExtension": 21397,
+    "fileName": 21396,
+    "fileSize": 24963,
+    "gameVersion": 29171
+  }
+}

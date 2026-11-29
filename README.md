@@ -8,7 +8,7 @@ Orbit runs on your PS5. Pick a game, choose its source and format, and Orbit dow
 
 **Orbit is also available for PS4.** See [Orbit Store for PS4](https://github.com/saawant12/orbit-store-ps4) for its own downloads and setup instructions.
 
-Explore **3,057 games: 1,323 PS5 games and 1,734 PS4 games**, with **6,037 game download options**, plus **667 DLCs and add-ons with 670 options across 207 games**. Filter by platform, choose your source and save to your preferred drive. New games, add-ons and corrected links arrive through catalogue updates. For PS4 packages, see [PS4 games on PS5](guides/downloads.md#ps4-games-on-ps5).
+Browse PS4 and PS5 games and add-ons, filter by platform, choose a source and save to your preferred drive. Each catalogue update includes the current game and link counts. [Catalogue manifest](data/manifest.json) · [PS4 games on PS5](guides/downloads.md#ps4-games-on-ps5)
 
 <p>
   <a href="assets/1.5.0/native-crossbar-discover.jpg"><img src="assets/1.5.0/native-crossbar-discover.jpg" width="48%" alt="Native Crossbar Discover with NieR:Automata selected"></a>
@@ -299,7 +299,7 @@ If ShadowMount is absent or its API is incompatible, Library explains what is mi
 
 In **Browse**, combine platform, source, format, genre, tag, region and download-size filters, then choose a sort order. Size sorting uses the smallest option matching your filters. **Release date (newest first)** is the default; **Recently added** shows the games added to the catalogue most recently first. Games without a recorded date appear afterward, alphabetically. **Reset filters** restores this order.
 
-The Community Fork looks up each PS4 or PS5 title ID in its bundled Atlas release dates. If the title has no match, Browse uses Padrino Store’s date, then the release date on Orbit’s file. Upcoming games follow released games, with the nearest launch first. [Atlas game data](https://github.com/JigSawFr/Atlas)
+Browse shows one page of matching games at a time. Opening a page loads its card metadata and icons. Opening a game loads its thumbnails and download options. For games matched to a PSPKG listing, choose **Fetch PSPKG** in details to request the listing’s current links.
 
 Open a game's details and choose **Add to favourites**, or use the favourite shortcut on a selected game in native Browse or Discover: **Square** in Store, **Triangle** in Crossbar, Cinema or Panorama. Your favourites are shared between the console and paired devices and stay saved after restarting Orbit. Disabling a source hides its games without forgetting your favourites.
 
