@@ -1,4 +1,4 @@
-use super::playstation_store::{image_host, title_key};
+use super::playstation_store::{game_page_key_art, image_host, title_key};
 use crate::{Result, now_unix};
 use flate2::read::GzDecoder;
 use regex::Regex;
@@ -24,8 +24,25 @@ const REFRESH_AGE: u64 = 7 * 86400;
 
 #[derive(Deserialize, Serialize)]
 pub(super) struct KeyArt {
-    pub url: Option<String>,
+    url: Option<String>,
     checked_at: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    product_title_id: Option<String>,
+    #[serde(default)]
+    checked_store_hero: bool,
+}
+
+impl KeyArt {
+    pub(super) fn matching_url(&self, title_ids: &[String]) -> Option<&str> {
+        if self
+            .product_title_id
+            .as_ref()
+            .is_some_and(|id| !title_ids.is_empty() && !title_ids.contains(id))
+        {
+            return None;
+        }
+        self.url.as_deref()
+    }
 }
 
 fn pages(sitemap: &str) -> impl Iterator<Item = (&str, String)> {
@@ -39,24 +56,18 @@ fn pages(sitemap: &str) -> impl Iterator<Item = (&str, String)> {
     })
 }
 
-fn hero_image(document: &str, name: &str) -> Option<String> {
-    static TITLE: LazyLock<Regex> = LazyLock::new(|| {
-        Regex::new(
-            r#"<h1\b[^>]*(?:\bclass="[^"]*\bgame-title\b[^"]*"|\bdata-qa="mfe-game-title#name")[^>]*>([^<]+)</h1>"#,
-        )
-        .unwrap()
+fn marketing_hero(hero: &str) -> Option<String> {
+    static PICTURES: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?s)<script\b[^>]*>.*?</script>|<!--.*?-->|<picture\b[^>]*>.*?</picture>")
+            .unwrap()
     });
     static SOURCES: LazyLock<Regex> =
         LazyLock::new(|| Regex::new(r#"<source\b[^>]*\bsrcset="([^"\s]+)"[^>]*>"#).unwrap());
     static WIDTH: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\?\$(\d+)px").unwrap());
-    let title = TITLE.captures(document)?.get(1)?.as_str();
-    if title_key(&html_escape::decode_html_entities(title)) != name {
-        return None;
-    }
-    let (_, hero) = document.split_once("class=\"game-hero__keyart\"")?;
-    let hero = hero.split("class=\"game-hero__").next()?;
-    let (_, picture) = hero.split_once("<picture")?;
-    let (picture, _) = picture.split_once("</picture>")?;
+    let picture = PICTURES
+        .find_iter(hero)
+        .map(|tag| tag.as_str())
+        .find(|tag| tag.starts_with("<picture"))?;
     SOURCES
         .captures_iter(picture)
         .filter_map(|source| {
@@ -73,6 +84,50 @@ fn hero_image(document: &str, name: &str) -> Option<String> {
         })
         .min()
         .map(|(_, _, url)| url)
+}
+
+fn hero_content(document: &str) -> Option<&str> {
+    static HERO: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r#"<div\b[^>]*\bclass="game-hero__keyart"[^>]*>"#).unwrap());
+    static ELEMENTS: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?s)<script\b[^>]*>.*?</script>|<!--.*?-->|</?div\b[^>]*>").unwrap()
+    });
+    let hero = &document[HERO.find(document)?.end()..];
+    let mut nested = 0;
+    for element in ELEMENTS.find_iter(hero) {
+        if element.as_str().starts_with("<div") {
+            nested += 1;
+        } else if element.as_str().starts_with("</div") {
+            if nested == 0 {
+                return Some(&hero[..element.start()]);
+            }
+            nested -= 1;
+        }
+    }
+    None
+}
+
+fn hero_image(
+    document: &str,
+    name: &str,
+    title_ids: &BTreeSet<String>,
+) -> Option<(String, Option<String>)> {
+    static TITLE: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(
+            r#"<h1\b[^>]*(?:\bclass="[^"]*\bgame-title\b[^"]*"|\bdata-qa="mfe-game-title#name")[^>]*>([^<]+)</h1>"#,
+        )
+        .unwrap()
+    });
+    let title = TITLE.captures(document)?.get(1)?.as_str();
+    let title = html_escape::decode_html_entities(title);
+    if title_key(&title) != name {
+        return None;
+    }
+    let hero = hero_content(document)?;
+    let marketing = hero.split("class=\"game-hero__").next()?;
+    marketing_hero(marketing)
+        .map(|url| (url, None))
+        .or_else(|| game_page_key_art(hero, &title, title_ids).map(|(url, id)| (url, Some(id))))
 }
 
 fn get(client: &Client, url: &str) -> Result<String> {
@@ -97,7 +152,7 @@ fn get(client: &Client, url: &str) -> Result<String> {
 
 pub(super) fn collect(
     root: &Path,
-    names: BTreeSet<&str>,
+    names: &BTreeMap<String, BTreeSet<String>>,
     online: bool,
     workers: usize,
 ) -> Result<BTreeMap<String, KeyArt>> {
@@ -125,10 +180,11 @@ pub(super) fn collect(
     };
     let mut jobs = BTreeMap::<String, Vec<&str>>::new();
     for (url, name) in pages(&sitemap) {
-        if names.contains(name.as_str())
-            && !cache
-                .get(&name)
-                .is_some_and(|row| now.saturating_sub(row.checked_at) < REFRESH_AGE)
+        if names.contains_key(&name)
+            && !cache.get(&name).is_some_and(|row| {
+                (row.url.is_some() || row.checked_store_hero)
+                    && now.saturating_sub(row.checked_at) < REFRESH_AGE
+            })
         {
             jobs.entry(name).or_default().push(url);
         }
@@ -155,7 +211,7 @@ pub(super) fn collect(
                         match get(&client, url) {
                             Ok(document) => {
                                 denials.store(0, Ordering::Relaxed);
-                                art = hero_image(&document, &name);
+                                art = hero_image(&document, &name, &names[&name]);
                                 if art.is_some() {
                                     break;
                                 }
@@ -178,11 +234,17 @@ pub(super) fn collect(
                         }
                     }
                     if art.is_some() || !retry {
+                        let (url, product_title_id) = match art {
+                            Some((url, id)) => (Some(url), id),
+                            None => (None, None),
+                        };
                         results.lock().expect("game page results").insert(
                             name,
                             KeyArt {
-                                url: art,
+                                url,
                                 checked_at: now,
+                                product_title_id,
+                                checked_store_hero: true,
                             },
                         );
                     }
@@ -232,13 +294,15 @@ mod tests {
             )]
         );
         let document = r#"<picture><source srcset="https://gmedia.playstation.com/logo?$1600px$"></picture>
-            <div class="game-hero"><div class="game-hero__keyart"><picture>
+            <div class="game-hero"><div class="game-hero__keyart"><div class="hero-overlay"></div><picture>
             <source srcset="https://gmedia.playstation.com/hero-large?$2400px$">
             <source srcset="https://gmedia.playstation.com/hero?$1600px$">
             <source srcset="https://gmedia.playstation.com/hero-mobile?$800px$">
             </picture></div><h1 class="game-title">Fortnite</h1>"#;
+        let title_ids = BTreeSet::new();
+        let pick = |document, name| hero_image(document, name, &title_ids).map(|(url, _)| url);
         assert_eq!(
-            hero_image(document, "fortnite").as_deref(),
+            pick(document, "fortnite").as_deref(),
             Some("https://gmedia.playstation.com/hero?$1600px$")
         );
         let storefront_title = document.replace(
@@ -246,16 +310,85 @@ mod tests {
             r#"class="psw-t-title-l" data-qa="mfe-game-title#name""#,
         );
         assert_eq!(
-            hero_image(&storefront_title, "fortnite"),
-            hero_image(document, "fortnite")
+            pick(&storefront_title, "fortnite"),
+            pick(document, "fortnite")
         );
-        assert!(hero_image(document, "other game").is_none());
+        assert!(pick(document, "other game").is_none());
         assert!(
-            hero_image(
+            pick(
                 &document.replace("game-hero__keyart", "screenshots"),
                 "fortnite"
             )
             .is_none()
         );
+    }
+
+    #[test]
+    fn uses_only_matching_store_media_from_the_game_hero() {
+        let document = r#"
+            <div class="game-hero__keyart">
+            <script id="env:hero" type="application/json">{"cache":{
+                "Product:UP0102-CUSA10788_00-RXAC200000000001":{
+                    "name":"Fixture Game",
+                    "media":[
+                        {"role":"BACKGROUND","type":"IMAGE","url":"https://image.api.playstation.com/background.jpg"},
+                        {"role":"GAMEHUB_COVER_ART","type":"IMAGE","url":"https://image.api.playstation.com/gamehub.jpg"},
+                        {"role":"EDITION_KEY_ART","type":"IMAGE","url":"https://image.api.playstation.com/key-art.jpg"}
+                    ]
+                },
+                "Product:UP0102-CUSA10785_00-RXAC100000000001":{
+                    "name":"Fixture Game Collection",
+                    "media":[{"role":"EDITION_KEY_ART","type":"IMAGE","url":"https://image.api.playstation.com/collection.jpg"}]
+                }
+            }}</script>
+            </div>
+            <picture><source srcset="https://gmedia.playstation.com/cross-sell?$1600px$"></picture>
+            <h1 class="game-title">Fixture Game</h1>"#;
+        let expected_ids = BTreeSet::from(["CUSA10788".to_owned()]);
+        let art = hero_image(document, "fixture game", &expected_ids);
+        assert_eq!(
+            art.as_ref().map(|(url, id)| (url.as_str(), id.as_deref())),
+            Some((
+                "https://image.api.playstation.com/key-art.jpg",
+                Some("CUSA10788")
+            ))
+        );
+        let wrong_ids = BTreeSet::from(["CUSA10785".to_owned()]);
+        assert!(hero_image(document, "fixture game", &wrong_ids).is_none());
+        let ambiguous = document.replace(
+            r#""name":"Fixture Game Collection""#,
+            r#""name":"Fixture Game""#,
+        );
+        assert!(hero_image(&ambiguous, "fixture game", &BTreeSet::new()).is_none());
+        assert_eq!(hero_image(&ambiguous, "fixture game", &expected_ids), art);
+        let conflicting_title = document.replace(
+            r#""name":"Fixture Game""#,
+            r#""name":"Fixture Game Deluxe Edition""#,
+        );
+        assert!(hero_image(&conflicting_title, "fixture game", &expected_ids).is_none());
+        let with_marketing_hero = document.replacen(
+            "</script>",
+            r#"</script><picture><source srcset="https://gmedia.playstation.com/hero?$1600px$"></picture>"#,
+            1,
+        );
+        assert_eq!(
+            hero_image(&with_marketing_hero, "fixture game", &expected_ids),
+            Some(("https://gmedia.playstation.com/hero?$1600px$".into(), None))
+        );
+    }
+
+    #[test]
+    fn keeps_legacy_marketing_cache_entries_and_validates_cached_store_ids() {
+        let mut art: KeyArt = serde_json::from_str(
+            r#"{"url":"https://gmedia.playstation.com/hero?$1600px$","checked_at":1}"#,
+        )
+        .unwrap();
+        let game_ids = ["CUSA10788".to_owned()];
+        assert_eq!(
+            art.matching_url(&game_ids),
+            Some("https://gmedia.playstation.com/hero?$1600px$")
+        );
+        art.product_title_id = Some("CUSA10785".to_owned());
+        assert!(art.matching_url(&game_ids).is_none());
     }
 }

@@ -43,9 +43,13 @@ with their cover and logo URLs available to offline builds. When Store box art
 is unavailable, the packager favors existing cover art closest to square when
 it can determine the dimensions. For `Game.key_art`, the
 packager matches games against PlayStation’s public US game-page sitemap and
-extracts the desktop source from each matched page’s hero picture. Previously
-cached art remains available for titles without a match. A gallery contains at
-least two images after removing duplicates and any copy of the key art.
+extracts the desktop source from each matched page’s hero picture. Store-backed
+heroes use the official key-art role for the exact page title and a matching
+catalogue title ID when available. Previously cached art remains available for
+titles without a match. A gallery contains at least two images after removing
+duplicates and any copy of the key art.
+Reviewed artwork fills gaps on later builds and corrects known mismatches
+when the catalogue still identifies the same game and edition.
 
 The packager resolves optional title logos from PlayStation Store, Steam
 Library, or SteamGridDB in that order. Set `STEAMGRIDDB_API_KEY` to enable

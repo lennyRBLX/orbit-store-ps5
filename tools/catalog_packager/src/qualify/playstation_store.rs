@@ -1,6 +1,6 @@
 use crate::{
     Result,
-    categorize::{full_title_key, normalized_title},
+    categorize::{full_title_key, normalized_title, without_platform_label},
     io::read_gzip,
 };
 use flate2::read::GzDecoder;
@@ -22,6 +22,11 @@ use std::{
 
 const IMAGE_HOST: &str = "image.api.playstation.com";
 const STORE: &str = "https://store.playstation.com/en-us";
+const KEY_ART_ROLES: &[&str] = &[
+    "EDITION_KEY_ART",
+    "GAMEHUB_COVER_ART",
+    "SIXTEEN_BY_NINE_BANNER",
+];
 
 pub(super) fn product_title_id(product: &str) -> Option<&str> {
     static ID: LazyLock<Regex> = LazyLock::new(|| {
@@ -431,6 +436,57 @@ fn image_url(media: &Value) -> Option<&str> {
         .filter(|url| media["type"] == "IMAGE" && image_host(url, &[IMAGE_HOST]))
 }
 
+fn image_role(roles: &[&str], records: [Option<&Value>; 2]) -> Option<String> {
+    roles
+        .iter()
+        .find_map(|role| {
+            records
+                .into_iter()
+                .flatten()
+                .flat_map(media)
+                .filter(|item| item["role"] == *role)
+                .find_map(image_url)
+        })
+        .map(str::to_owned)
+}
+
+pub(super) fn game_page_key_art(
+    hero: &str,
+    page_title: &str,
+    title_ids: &BTreeSet<String>,
+) -> Option<(String, String)> {
+    let section = script(hero, r#"<script id="env:"#)?;
+    let cache = section["cache"].as_object()?;
+    let page_title = full_title_key(without_platform_label(page_title));
+    let products: BTreeMap<_, _> = cache
+        .iter()
+        .filter_map(|(key, product)| {
+            let id = product_title_id(key.strip_prefix("Product:")?)?;
+            let title = product["name"].as_str()?;
+            ((title_ids.is_empty() || title_ids.contains(id))
+                && full_title_key(without_platform_label(title)) == page_title)
+                .then_some((key.as_str(), (id, product)))
+        })
+        .collect();
+    let defaults: BTreeSet<_> = cache
+        .iter()
+        .filter(|(key, _)| key.starts_with("Concept:"))
+        .filter_map(|(_, concept)| concept.pointer("/defaultProduct/__ref")?.as_str())
+        .filter(|key| products.contains_key(*key))
+        .collect();
+    let (id, product) = if defaults.len() == 1 {
+        *products.get(defaults.first()?)?
+    } else if defaults.is_empty() && products.len() == 1 {
+        *products.values().next()?
+    } else {
+        return None;
+    };
+    Some((
+        image_role(KEY_ART_ROLES, [Some(product), None])?,
+        id.to_owned(),
+    ))
+}
+
 pub(super) fn asset_key(url: &str) -> &str {
     url.split(['?', '#']).next().unwrap_or(url)
 }
@@ -470,19 +526,6 @@ fn parse<'a>(
     };
     let product = product_key.and_then(|key| background.get(key));
     let records = || concept.into_iter().chain(product);
-    let role = |roles: &[&str], records: [Option<&Value>; 2]| {
-        roles
-            .iter()
-            .find_map(|role| {
-                records
-                    .into_iter()
-                    .flatten()
-                    .flat_map(media)
-                    .filter(|item| item["role"] == *role)
-                    .find_map(image_url)
-            })
-            .map(str::to_owned)
-    };
     let artwork_records = if kind == "Product" {
         [product, concept]
     } else {
@@ -559,8 +602,8 @@ fn parse<'a>(
             .and_then(|key| key.strip_prefix("Product:"))
             .filter(|id| product_title_id(id).is_some())
             .map(str::to_owned),
-        icon: role(&["MASTER", "ICON"], artwork_records),
-        background: role(
+        icon: image_role(&["MASTER", "ICON"], artwork_records),
+        background: image_role(
             &[
                 "BACKGROUND_LAYER_ART",
                 "BACKGROUND",
@@ -569,20 +612,13 @@ fn parse<'a>(
             ],
             artwork_records,
         ),
-        key_art: role(
-            &[
-                "EDITION_KEY_ART",
-                "GAMEHUB_COVER_ART",
-                "SIXTEEN_BY_NINE_BANNER",
-            ],
-            artwork_records,
-        ),
+        key_art: image_role(KEY_ART_ROLES, artwork_records),
         previews,
         developer,
         maturity_label,
         rating,
         release_date,
-        logo: role(&["LOGO"], artwork_records),
+        logo: image_role(&["LOGO"], artwork_records),
         theme_color: None,
         theme_source: None,
     })

@@ -8,14 +8,14 @@
     "gamesWithCompletionHours": 4464,
     "gamesWithDeveloper": 4070,
     "gamesWithIcon": 4799,
-    "gamesWithKeyArt": 1267,
+    "gamesWithKeyArt": 1415,
     "gamesWithMaturityLabel": 3035,
-    "gamesWithMetacriticScore": 3783,
+    "gamesWithMetacriticScore": 3827,
     "gamesWithPlayStationRating": 3036,
     "gamesWithPlayStationStoreCountries": 36,
-    "gamesWithPreviews": 4147,
+    "gamesWithPreviews": 4169,
     "gamesWithReleaseRegions": 4420,
-    "gamesWithTextLogo": 3869,
+    "gamesWithTextLogo": 4143,
     "gamesWithThemeColor": 3082,
     "playStationPackageIndexes": 5863,
     "releaseLinks": 44731,
@@ -24,19 +24,19 @@
   "files": {
     "addons.pb.gz": {
       "bytes": 291111,
-      "sha256": "d914e5303ed821e9ac41262ef4b778babc2ac9c85c18dcf8553406f3e920364e"
+      "sha256": "cf056d62117c245be569784e186a6e18f4b58bf5363756d7b82a87cb1d61a748"
     },
     "franchises.pb.gz": {
-      "bytes": 13469,
-      "sha256": "8618bb95844500da2ac27b47c64ea7011ff06a3741cead2f9b5a4cb08350c1b8"
+      "bytes": 13468,
+      "sha256": "65cd44f8f39b5a514adc6cc10eb9afa2b1cfb80fdedca4a75c6cee1ff7586828"
     },
     "games.pb.gz": {
-      "bytes": 2150624,
-      "sha256": "a958a909ba8724f05685f3d90e8167675ed15c3b71c78b11a8ef2024b3f70608"
+      "bytes": 2168494,
+      "sha256": "9cdbbfb7dc189883f59677cd6846db080992e43b6398fcea74af8ef2edb0a8f1"
     },
     "release_locations.pb.gz": {
       "bytes": 1628582,
-      "sha256": "27e93db695dea7a4fde1f75ed7e9bccdda37af2f4f9fab93a02e328f8a37798c"
+      "sha256": "1a027cf6008b545dcdad23942bbd5e9ec4de07f97782f89b09d09a6740d46e6d"
     }
   },
   "insightPageCache": {
@@ -260,11 +260,11 @@
     },
     "playtimesAdded": 9,
     "playtimesCarriedForward": 1,
-    "scoresAdded": 0,
+    "scoresAdded": 44,
     "scoresCarriedForward": 73
   },
   "lastCatalogueFetchDate": "2026-11-29",
-  "packagedAtUnixSeconds": 1796099433,
+  "packagedAtUnixSeconds": 1796100450,
   "probeCandidates": 43852,
   "probeRecords": 43852,
   "probeStatusCounts": {

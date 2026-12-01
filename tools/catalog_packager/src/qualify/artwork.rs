@@ -178,7 +178,7 @@ impl Cached {
     }
 }
 
-fn steam_app(url: &str) -> Option<u64> {
+pub(super) fn steam_app(url: &str) -> Option<u64> {
     let url = Url::parse(url).ok()?;
     if url.scheme() != "https" || !url.host_str()?.ends_with(".steamstatic.com") {
         return None;
@@ -630,13 +630,16 @@ pub(crate) fn apply(
             );
         }
     }
-    let key_art_names: BTreeSet<_> = lookups
-        .values()
-        .map(|lookup| playstation_store::title_key(&lookup.title))
-        .collect();
+    let mut key_art_names = BTreeMap::<_, BTreeSet<_>>::new();
+    for lookup in lookups.values() {
+        key_art_names
+            .entry(playstation_store::title_key(&lookup.title))
+            .or_default()
+            .extend(lookup.title_ids.iter().cloned());
+    }
     let key_art = playstation_game_pages::collect(
         root,
-        key_art_names.iter().map(String::as_str).collect(),
+        &key_art_names,
         options.refresh_key_art || options.fetch_artwork,
         options.workers,
     )?;
@@ -720,8 +723,12 @@ pub(crate) fn apply(
             reviewed_cover.or_else(|| verified.map(|art| art.cover)),
             key_art
                 .get(&store_name)
-                .and_then(|art| art.url.as_deref())
-                .or_else(|| key_art.get(name).and_then(|art| art.url.as_deref())),
+                .and_then(|art| art.matching_url(&game.playstation_title_ids))
+                .or_else(|| {
+                    key_art
+                        .get(name)
+                        .and_then(|art| art.matching_url(&game.playstation_title_ids))
+                }),
             developer,
             use_store_date,
             prefer_fallback,
@@ -764,19 +771,5 @@ pub(crate) fn apply(
         }
     }
     super::covers::apply(games, sources, canonical, padrino, &pages, options)?;
-    let reviewed: BTreeMap<_, _> = include_str!("reviewed-covers.tsv")
-        .lines()
-        .filter(|line| !line.starts_with('#'))
-        .filter_map(|line| {
-            let (id, fields) = line.split_once('\t')?;
-            let (cover, _) = fields.split_once('\t')?;
-            Some((id, cover))
-        })
-        .collect();
-    for game in games.iter_mut().filter(|game| game.icon_url.is_empty()) {
-        if let Some(cover) = reviewed.get(game.orbit_id.as_str()) {
-            game.icon_url = (*cover).to_owned();
-        }
-    }
-    Ok(())
+    super::reviewed_artwork::apply(games)
 }

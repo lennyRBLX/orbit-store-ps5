@@ -474,12 +474,16 @@ pub(super) fn apply_store_metadata(
     normalize_gallery(game.key_art.as_deref(), &mut game.preview_urls);
 }
 
-fn normalize_gallery(key_art: Option<&str>, previews: &mut Vec<String>) {
+pub(super) fn deduplicate_gallery(key_art: Option<&str>, previews: &mut Vec<String>) {
     let mut seen = BTreeSet::new();
     previews.retain(|url| {
         let key = asset_key(url);
         Some(key) != key_art.map(asset_key) && seen.insert(key.to_owned())
     });
+}
+
+pub(super) fn normalize_gallery(key_art: Option<&str>, previews: &mut Vec<String>) {
+    deduplicate_gallery(key_art, previews);
     if previews.len() == 1 {
         previews.clear();
     }
