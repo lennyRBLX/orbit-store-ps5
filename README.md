@@ -2,7 +2,7 @@
 
 The Community Fork release provides the PS5 service and browser interface. The native TV app and Orbit Zero are distributed upstream.
 
-Orbit runs on your PS5. Pick a game, choose its source and format, and Orbit downloads it straight to the console or a drive plugged into it. Use it on your TV with a controller from the Games row, or pair a phone or computer to manage the same downloads over your home network.
+Orbit runs on your PS5. Pick a game, choose its source and format, and Orbit downloads it straight to the console or a drive plugged into it. Use it on your TV with a controller from the Games row, or open the PS5’s Orbit address on a phone or computer on your home network.
 
 **[Orbit Zero](#orbit-zero-for-mac-windows-and-linux)** brings Orbit to Mac, Windows and Linux. Download games on your computer and send them to your PS5 straight away or later, without your PS5 needing internet access.
 
@@ -58,7 +58,7 @@ Browse PS4 and PS5 games and add-ons, filter by platform, choose a source and sa
 - **Library** of installed games and game files on every drive, kept up to date automatically. [Library guide](guides/library.md)
 - **Game-folder checks.** Review and approve repairs to supported folder permissions and filename capitalization. [Guide](guides/files.md#check-and-repair-a-game-folder)
 - **File manager** for your PS5’s drives: copy, move, rename, delete, unpack and install. [Files guide](guides/files.md)
-- **Save files from your PS5.** Use **Library → Files** to save a file to your paired phone or computer. [Guide](guides/files.md#save-a-file-to-another-device)
+- **Save files from your PS5.** Use **Library → Files** to save a file to a phone or computer connected to Orbit. [Guide](guides/files.md#save-a-file-to-another-device)
 - **Change a Zero transfer’s drive** using its computer copy, without downloading it again. [Guide](guides/orbit-zero.md#change-the-ps5-drive)
 
 **Use it your way**
@@ -87,9 +87,9 @@ For direct console downloads, you need a PS5 that can run homebrew ELF payloads,
 1. **Choose how to open Orbit.** Download the files from the [latest release](https://github.com/saawant12/orbit-store-ps5/releases/latest), verify them and follow the table above. Use the Games version, the Media version or both.
 2. **Choose your sources.** Choose sources in the TV app’s setup screen or **App settings → Sources & accounts**. Select the sources you want to use, including Archive.org, Vikingfile and AkiraBox, and acknowledge the download notice. Your choices apply across both versions.
 3. **Pick a download.** Open a game and select its main download button to review **Download options**. Choose **Source**, **Download using** and **Save to**, then confirm the download. Direct options download from the TV app. Vikingfile first checks for a direct link using your sign-in; options needing verification open the provider page on the PS5, keeping your selected game, source and drive. Choose **Open Vikingfile on PS5** in the native app or **Open download page on PS5** in the browser version. For **Vikingfile and AkiraBox**, complete verification and wait without pressing Download. Orbit captures the matching link and returns to the app automatically.
-4. **Follow your queue.** Open Downloads on the TV or a paired device to check progress, pause or resume.
+4. **Follow your queue.** Open Downloads on the TV or a connected device to check progress, pause or resume.
 
-The FFPKG already includes Orbit's download service; you do not need a separate ELF download when the app starts its bundled service through a compatible ELF loader on **port 9021**. If you launch Orbit separately through Payload Manager, keep that ELF copy up to date too. Stop an older running service before starting the updated copy. See [which files to download](guides/getting-started.md#which-files-to-download). The Media-tab shortcut opens the browser version while the service is running. After a reboot, start your jailbreak before opening Orbit. See the [setup and update guide](guides/getting-started.md) for installation, updates and phone pairing.
+The FFPKG already includes Orbit's download service; you do not need a separate ELF download when the app starts its bundled service through a compatible ELF loader on **port 9021**. If you launch Orbit separately through Payload Manager, keep that ELF copy up to date too. Stop an older running service before starting the updated copy. See [which files to download](guides/getting-started.md#which-files-to-download). The Media-tab shortcut opens the browser version while the service is running. After a reboot, start your jailbreak before opening Orbit. See the [setup and update guide](guides/getting-started.md) for installation, updates and local network access.
 
 ## See how it works
 
@@ -143,7 +143,7 @@ Make Orbit look the way you like. Open **Appearance** and choose **Store**, **Cr
 
 The instructions below use Store’s settings names. In the browser’s Crossbar, Cinema and Panorama interfaces, use the [Settings page equivalents](guides/appearance.md#find-settings-after-switching).
 
-Choose sources, set your default drive, pair a phone and refresh your game catalogue from one place. **Updates & startup** shows the latest official Orbit Store release and lets you check again manually.
+Choose sources, set your default drive, find your console’s Orbit address and refresh your game catalogue from one place. **Updates & startup** shows the latest official Orbit Store release and lets you check again manually.
 
 ![Orbit Store 1.5.0 browser appearance, language and update settings](assets/1.5.0/store-app-settings.jpg)
 
@@ -159,7 +159,7 @@ In Orbit Zero’s Store interface, use the globe-shaped **Language** button in t
 
 ### The same queue on your phone
 
-Pair a phone on the same network to find a game and choose its download option. Files still go to the PS5’s selected drive. Vikingfile’s provider page and any verification open on the **PS5**, even when you start from your phone.
+Open Orbit on a phone on the same network to find a game and choose its download option. Files still go to the PS5’s selected drive. Vikingfile’s provider page and any verification open on the **PS5**, even when you start from your phone.
 
 1. **Find a game.** Search the catalogue and filter the available games.
 2. **Open the game.** Read its details and find available add-ons.
@@ -253,7 +253,7 @@ https://raw.githubusercontent.com/saawant12/orbit-store-ps5/main/payloads.json
 
 Open the **Orbit Store** source, download **Orbit Store (Beta)**, then run `orbit_store.elf`. The feed includes its version and SHA-256 checksum using the [Payload Manager repository format](https://github.com/itsPLK/ps5-payload-manager/blob/main/CUSTOM_REPOSITORIES.md).
 
-For the browser setup, manager integration and phone pairing steps, follow [Getting started](guides/getting-started.md). Only download material you have permission to obtain and use.
+For browser setup, manager integration and local network access, follow [Getting started](guides/getting-started.md). Only download material you have permission to obtain and use.
 
 After a reboot, run your jailbreak as usual. Open the Games-row TV app to start Orbit through your ELF loader, or start the payload manually or through auto-start you have configured. The Media-tab browser shortcut needs Orbit already running. If auto-start does not launch Orbit on your setup, start it manually from your payload manager.
 
@@ -300,7 +300,7 @@ In **Browse**, combine platform, franchise, format, genre, tag, region and downl
 
 Browse loads more matching games as you scroll, bringing in each batch’s card metadata and icons. Opening a game loads its details, available ratings and artwork, and download options. For games matched to a PSPKG listing, choose **Fetch PSPKG** in details to request the listing’s current links.
 
-Open a game's details and choose **Add to favourites**, or use the favourite shortcut on a selected game in native Browse or Discover: **Square** in Store, **Triangle** in Crossbar, Cinema or Panorama. Your favourites are shared between the console and paired devices and stay saved after restarting Orbit. Disabling a source hides its games without forgetting your favourites.
+Open a game's details and choose **Add to favourites**, or use the favourite shortcut on a selected game in native Browse or Discover: **Square** in Store, **Triangle** in Crossbar, Cinema or Panorama. Your favourites are shared between the console and connected devices and stay saved after restarting Orbit. Disabling a source hides its games without forgetting your favourites.
 
 ## Refreshing the game catalogue
 
@@ -335,14 +335,14 @@ The catalogue offers single-file **FFPFSC**, **exFAT**, **LZ4**, **ZSTD**, **PKG
 
 See [which format to pick](guides/downloads.md#which-format-to-pick).
 
-Source choices are saved on the console and shared by paired devices. Turning off a source hides its download options and pauses unfinished downloads without deleting files. A game stays visible if another enabled source offers it. Re-enable a source and resume its downloads when ready. There is no user library import or custom source entry in this version.
+Source choices are saved on the console and shared by connected devices. Turning off a source hides its download options and pauses unfinished downloads without deleting files. A game stays visible if another enabled source offers it. Re-enable a source and resume its downloads when ready. There is no user library import or custom source entry in this version.
 
 ### Provider download steps
 
 - **Vikingfile:** Orbit first requests the selected file with your [Vikingfile account session](guides/vikingfile.md), when signed in. A matching direct link starts the download without a provider window. If verification is needed, complete it and **wait without pressing Download**. Orbit captures the ready link and returns to the app. This applies to the current PS5 apps and Orbit Zero; each keeps its own sign-in.
 - **AkiraBox:** open the provider page, complete verification and **wait without pressing Download**. Orbit captures the ready link and returns to the PS5 browser or native app automatically. Orbit Zero closes its provider window when the file is ready.
 
-On a paired phone, these steps open on the PS5. In Orbit Zero, they open on your computer. See the [full provider instructions](guides/downloads.md#akirabox-verify-then-wait).
+When you start from a phone connected to Orbit, these steps open on the PS5. In Orbit Zero, they open on your computer. See the [full provider instructions](guides/downloads.md#akirabox-verify-then-wait).
 
 ### Automatic archive extraction
 
@@ -381,7 +381,7 @@ When reporting a bug, follow the [bug report format](.github/ISSUE_TEMPLATE/bug_
 - **Provider throttling:** let the retry delay finish. Orbit respects the provider's `Retry-After` response.
 - **Icon does not open Orbit:** start Orbit through Payload Manager, then open the icon again.
 - **Cannot connect:** check that the payload is running and your device is on the same local network. Orbit uses TCP port **34177**.
-- **Missed the pairing code:** select **Pair devices**. The PS5 keeps the code on screen; phones and computers can request the notification again every 30 seconds.
+- **Need the Orbit Zero connection code?** Open **App settings → Devices** on the PS5 or request the code again from Orbit Zero.
 - **Port already in use:** Orbit reports the port in its startup error. Check which service is using it before retrying.
 
 ## Licence

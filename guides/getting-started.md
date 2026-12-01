@@ -2,7 +2,7 @@
 
 For the Community Fork, get `orbit_store.elf` from the [fork releases](https://github.com/lennyRBLX/orbit-store-ps5/releases/latest). The native TV app and Orbit Zero downloads below are upstream releases.
 
-Orbit runs on your PS5. Use the TV with your controller, or pair a phone or computer to manage the same catalogue and download queue. Files go to the PS5’s selected storage.
+Orbit runs on your PS5. Use the TV with your controller, or open Orbit on a phone or computer on the same network to manage the same catalogue and download queue. Files go to the PS5’s selected storage.
 
 **Three ways to use Orbit**
 
@@ -76,7 +76,7 @@ Using the upstream browser version of Orbit 0.6.0 or later? There, open **App se
 
 *Sources are your choice. Turning one off later hides its options and pauses unfinished downloads without deleting files. Interface previews use example storage data.*
 
-Both interfaces use the same service, catalogue, favourites and download queue. The TV app does not need a pairing code on the console. The native app and browser use the same [settings categories](settings.md). Connections, retries and shutdown are under **Downloads**; destinations and cleanup are under **Storage & cleanup**. Accounts are under **Sources & accounts**, pairing is under **Devices**, and reports are under **Diagnostics & about**. Native’s **Updates & startup** links to the browser for payload-manager and auto-start setup.
+Both interfaces use the same service, catalogue, favourites and download queue. The native app and browser use the same [settings categories](settings.md). Connections, retries and shutdown are under **Downloads**, and destinations and cleanup are under **Storage & cleanup**. Accounts are under **Sources & accounts**, local access is under **Devices**, and reports are under **Diagnostics & about**. Native’s **Updates & startup** links to the browser for payload-manager and auto-start setup.
 
 You can also get Orbit through Payload Manager's source list; see the [optional Payload Manager feed](#optional-payload-manager-feed).
 
@@ -120,15 +120,15 @@ Orbit itself runs on PS5. Downloading a PS4 PKG/FPKG saves a package to your sel
 
 **DLC is available in 1.5.0.** Open **Add-ons** or **Add-ons (count)** on a game’s details to browse expansions, content packs, activation packages and bundles. Check the required base game before downloading or installing. See [the DLC guide](add-ons.md). From **1.9.5**, [Get everything](downloads.md#get-everything) on a game’s page downloads the game with all its DLC in one go.
 
-## Pair your phone or computer
+## Connect your phone or computer
 
-In the TV app, open **App settings → Pair a device** to see the console address and six-digit code. While Orbit is running, visit `http://<ps5-ip>:34177/` on the same network. Choose **Pair devices** and enter the six-digit code shown on the PS5. On the console, **Pair devices** keeps the code visible; **Show code on PS5** repeats its notification. Do not share the code publicly.
+While Orbit is running, visit `http://<ps5-ip>:34177/` from a device on the PS5’s local subnet. Community Fork builds with automatic local access let you use the store immediately. For older services or Orbit Zero versions that prompt for a code, find it on your PS5 under **App settings → Devices**.
 
-Your paired device controls the console’s queue. For Vikingfile browser verification, use the PS5 screen to complete the provider steps even when you start from your phone.
+Your connected device controls the console’s queue. For Vikingfile browser verification, use the PS5 screen to complete the provider steps even when you start from your phone.
 
 ### Use a local hostname
 
-Orbit Store 1.1.0 also accepts browser addresses whose hostname ends in `.home.arpa`, `.local` or `.localhost`, with the usual port `34177`. For example, if your home network already resolves `ps5.home.arpa` to your console, open `http://ps5.home.arpa:34177/`. Pairing works the same way as with the IP address.
+Orbit Store 1.1.0 and later also accept browser addresses whose hostname ends in `.home.arpa`, `.local` or `.localhost`, with the usual port `34177`. If your home network resolves `ps5.home.arpa` to your console, open `http://ps5.home.arpa:34177/`.
 
 Orbit does not create or advertise these names. Your router or local name service must resolve the hostname to the correct device. `.localhost` normally resolves to the device you are browsing on, so it is generally for local testing rather than a remote PS5. If a name does not resolve, use `http://<ps5-ip>:34177/`. Orbit Zero’s Console connection field still takes the PS5’s local IP address.
 

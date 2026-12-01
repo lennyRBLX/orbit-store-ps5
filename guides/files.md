@@ -47,6 +47,6 @@ For a unique case-only mismatch, a repair can update a supported configuration r
 
 ## Save a file to another device
 
-On a paired phone or browser, **Save to this device** downloads the selected file. In Orbit Zero, **Save to this computer** writes it to the computer’s Downloads folder. An existing computer file is kept and the new copy receives a numbered name. The PS5’s own browser does not offer this action.
+On a phone or computer connected to Orbit in a browser, **Save to this device** downloads the selected file. In Orbit Zero, **Save to this computer** writes it to the computer’s Downloads folder. An existing computer file is kept and the new copy receives a numbered name. The PS5’s own browser does not offer this action.
 
 [Library](library.md) · [Installation](install-games.md) · [Troubleshooting](troubleshooting.md)
