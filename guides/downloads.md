@@ -233,9 +233,9 @@ In Zero, the extracted computer files follow the separate **Computer cache** set
 
 ## Download from your own links
 
-**Requires 1.9.7 or later.** To download files that aren’t in the catalogue, open **Downloads** and select **Download from links**. Paste direct download links that start with `https://`, one per line, up to 20 at a time, and choose a drive. Orbit checks each link before adding it to Downloads, where it pauses, resumes and retries like a game. ZIP, 7z and RAR files unpack like games. Long links are easier to paste from a paired phone or computer.
+**Requires 1.9.7 or later.** To download files that aren’t in the catalogue, open **Downloads** and select **Download from links**. Paste HTTPS direct file links or supported Vikingfile and AkiraBox file pages, one per line, up to 20 at a time, and choose a drive. Orbit checks each link before adding it to Downloads. With TorBox connected, supported provider pages use TorBox first; if TorBox cannot prepare the file, Orbit opens the original provider page for verification and downloads directly. Complete any verification and wait for Orbit to capture the file link. Downloads pause, resume and retry like games. ZIP, 7z and RAR files unpack like games. Long links are easier to paste from a paired phone or computer.
 
-If a link stops working, for example because it expired, select **Replace link** on that download and paste a fresh link to the same file. Orbit keeps the part already downloaded and carries on; a link to a different file is refused and the partial file is kept. Orbit Zero offers the same in Transfers; your PS5 downloads the files itself.
+If a link stops working, for example because it expired, select **Replace link** on that download and paste a fresh direct file link to the same file. Orbit keeps the part already downloaded and carries on; a link to a different file is refused and the partial file is kept. Orbit Zero offers the same in Transfers; your PS5 downloads the files itself.
 
 ## Your download queue
 
