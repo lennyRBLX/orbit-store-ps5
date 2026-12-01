@@ -4,11 +4,11 @@
     {
       "name": "Orbit Store (Community Fork)",
       "filename": "orbit_store.elf",
-      "url": "https://github.com/lennyRBLX/orbit-store-ps5/releases/download/v1.9.7-community.7/orbit_store.elf",
+      "url": "https://github.com/lennyRBLX/orbit-store-ps5/releases/download/v1.9.7-community.8/orbit_store.elf",
       "description": "Orbit Store for PS5 with Community Catalogues, batch link downloads and ShadowMountPlus installation.",
-      "version": "v1.9.7-community.7",
+      "version": "v1.9.7-community.8",
       "category": "Utilities",
-      "checksum": "13ab7a7dd83a8073d0e85960a9abebe57d33f10e3fcd6bfc1bea52968100d444",
+      "checksum": "c71dba3ad37c33a36128f3f5ff36dd46da35a5665192b886b25758c10d1da852",
       "receiveProtocol": 1
     }
   ]
