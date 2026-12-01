@@ -89,8 +89,6 @@ Choosing a game and its destination (step 4):
 
 ## Browse PS4 and PS5 games
 
-[Saved filters](saved-filters.md) in **1.7.0** let the PS5 apps and connected Zero share named searches, filters and sort orders.
-
 Browse supports selecting several sources, formats or genres, the same nine [game tags](downloads.md#game-tags) as the PS5 apps, and hiding games installed or saved on the connected PS5. In 1.8.3, dropdown choices show matching game counts and cached covers stay visible after filter changes. These controls work in all four interfaces. With TorBox connected, **Source → TorBox available** shows games with a supported option.
 
 In the Store interface, **New on Orbit** appears first in Discover, followed by **Latest releases** and the All games grid. The other interfaces present these collections in their own layouts. In Browse, use **Platform** to choose PS4, PS5 or both. Platform editions stay separate, with their own images, release dates and download options.

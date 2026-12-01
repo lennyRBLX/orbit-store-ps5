@@ -1,0 +1,7 @@
+{
+  "providers": ["howLongToBeat"],
+  "howLongToBeatSearch": {
+    "url": "https://howlongtobeat.com/api/search/site",
+    "siteTokenEnv": "HLTB_SEARCH_TOKEN"
+  }
+}

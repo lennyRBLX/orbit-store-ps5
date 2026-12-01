@@ -12,7 +12,7 @@ Settings paths in this guide use the Store layout. For the browser’s other lay
 
 *Store Discover in Orbit 1.5.0, rendered locally from the browser app. Crossbar, Cinema and Panorama arrange the same collections differently; see the [appearance guide](appearance.md).*
 
-Switch to **Browse** when you want search and filters. It defaults to **Release date (newest first)**. Games without a recorded date follow alphabetically. Search by game name or title ID, filter by platform, source, format, genre, tag, region or download size, and change the sort order. From 1.9.7, **Recently added** shows the games added to the catalogue most recently first. **Reset filters** restores the default. Missing dates and other metadata can be added later through catalogue updates.
+Switch to **Browse** when you want search and filters. It defaults to **Release date (newest first)**. Games without a recorded date follow alphabetically. Search by game name or title ID, filter by platform, franchise, format, genre, tag, region or download size, and change the sort order. From 1.9.7, **Recently added** shows the games added to the catalogue most recently first. **Reset filters** restores the default. Missing dates and other metadata can be added later through catalogue updates.
 
 ![Native Store Browse with Genre choices and matching game counts](https://github.com/saawant12/orbit-store-ps5/releases/download/v1.8.3/orbit-1.8.3-filters-store.png)
 
@@ -30,7 +30,7 @@ To hide this information below game cards, turn off **Appearance → Scores and 
 
 In **1.8.3**, Browse dropdowns show how many games match each choice, updating as you change your search and other filters. Choices with no matches are dimmed. This works in the browser, native app and Zero, in all four interfaces.
 
-Choose one or more entries under **Genre**. A game can match any selected genre, while still meeting your other filters. Save that selection through [Saved filters](saved-filters.md). Genre uses the metadata shown on game details; equivalent labels share one entry. Only genres recorded for at least ten games in the full catalogue appear in the dropdown. This threshold does not change with your current filters, and games with missing or less common genres remain in **All genres**.
+Choose one or more entries under **Genre**. A game can match any selected genre, while still meeting your other filters. Genre uses the metadata shown on game details; equivalent labels share one entry. Only genres recorded for at least ten games in the full catalogue appear in the dropdown. This threshold does not change with your current filters, and games with missing or less common genres remain in **All genres**.
 
 ### Game tags
 
@@ -54,7 +54,7 @@ In the native TV app’s Store interface, use D-pad/left stick to move, Cross to
 
 ## DLC and add-ons
 
-Orbit 1.5.0 adds **Add-ons** after Browse, plus **Add-ons (count)** on game details. Search by DLC or base-game name and filter by Platform, Type, Source and Region. Check the required game edition, title ID and known version requirements before downloading. DLC counts and installation status are separate from those of the base game. Use the same source, delivery and destination controls as for games; Zero can also save add-ons to **This computer** and send them later. See [the DLC guide](add-ons.md). To download a game with all its DLC at once, use [Get everything](#get-everything).
+Orbit 1.5.0 adds **Add-ons** after Browse, plus **Add-ons (count)** on game details. Search by DLC or base-game name and filter by Platform, Type and Region. Check the required game edition, title ID and known version requirements before downloading. DLC counts and installation status are separate from those of the base game. Use the same source, delivery and destination controls as for games; Zero can also save add-ons to **This computer** and send them later. See [the DLC guide](add-ons.md). To download a game with all its DLC at once, use [Get everything](#get-everything).
 
 ## Get everything
 
@@ -207,7 +207,7 @@ In 1.8.4, TorBox downloads use at most four connections per game in Zero and eig
 
 Orbit submits supported requests to TorBox without rejecting them based on its advertised file-size limit. TorBox still decides whether the request is allowed; any returned limit or account error appears in Downloads.
 
-With TorBox connected, choose **Browse → Source → TorBox available** to show games with a supported option. This choice also works in saved filters. An account connection does not guarantee support for every file. If an option is unavailable through TorBox, select the original provider explicitly. Orbit does not silently switch a TorBox job to another delivery method.
+With TorBox connected, supported download options show **TorBox available** in the game’s details. An account connection does not guarantee support for every file. If an option is unavailable through TorBox, select the original provider explicitly. Orbit does not silently switch a TorBox job to another delivery method.
 
 Pause and resume from Downloads as usual. Disconnecting TorBox pauses its unfinished jobs and keeps their partial files. Reconnect the same account to resume them. Disconnecting does not remove files from your remote TorBox account.
 
@@ -326,8 +326,8 @@ Zero shows available space and the projected space after queued transfers, offer
 
 Orbit checks its catalogue on startup and every six hours. Use **App settings → Game catalogue → Refresh catalogue** for a manual check. You can browse the saved catalogue offline, and queued downloads keep the files you originally chose. New games and corrected release dates arrive without reinstalling Orbit, within the platforms supported by your app version. PS4 support itself requires the 1.1.0 app update.
 
-## Files, accounts and saved filters
+## Files and accounts
 
-Use [Vikingfile sign-in](vikingfile.md) to request links with your account session, [saved filters](saved-filters.md) to reuse searches, and [Files](files.md) to manage downloaded content. Zero can [stream a completed package to the PS5 installer](stream-install.md). The built-in archive password list also includes `pippo`; a custom password can still be entered when needed.
+Use [Vikingfile sign-in](vikingfile.md) to request links with your account session and [Files](files.md) to manage downloaded content. Zero can [stream a completed package to the PS5 installer](stream-install.md). The built-in archive password list also includes `pippo`; a custom password can still be entered when needed.
 
 [Getting started](getting-started.md) · [Troubleshooting](troubleshooting.md) · [Project home](../README.md)

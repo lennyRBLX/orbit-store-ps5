@@ -78,7 +78,14 @@ const FRANCHISES: &[&str] = &[
     "Little Nightmares",
     "Five Nights at Freddy's",
 ];
-use super::{Result, casefold, norm, pruning, read_json, save_json, slug};
+use super::{
+    pruning,
+    titles::{casefold, grouping_key, slug},
+};
+use crate::{
+    Result,
+    io::{read_json, save_json},
+};
 use regex::Regex;
 use serde_json::{Value, json};
 use std::{
@@ -103,10 +110,33 @@ pub fn build(root: &Path) -> Result<Value> {
             ));
         }
     }
+    let output = root.join(".tmp/collections");
+    fs::create_dir_all(&output)?;
+    let mut written = BTreeSet::new();
+    let mut member_count = 0;
+    for (id, name, members) in group_games(games) {
+        member_count += members.len();
+        let members: Vec<_> = members
+            .into_iter()
+            .map(|(id, title)| json!({"id":id,"title":title,"file":format!("games/{id}.json")}))
+            .collect();
+        save_json(
+            &output.join(format!("{id}.json")),
+            &json!({"id":id,"name":name,"games":members}),
+        )?;
+        written.insert(id);
+    }
+    pruning(&output, &written)?;
+    Ok(json!({"collections":written.len(),"gamesInCollections":member_count}))
+}
+
+type Group = (String, String, Vec<(String, String)>);
+
+pub(crate) fn group_games(mut games: Vec<(String, String)>) -> Vec<Group> {
     games.sort_by_cached_key(|(id, title)| (casefold(title), id.clone()));
     let mut counts = HashMap::new();
-    for (_, title) in &games {
-        let normal = norm(title);
+    let titles: BTreeSet<_> = games.iter().map(|(_, title)| grouping_key(title)).collect();
+    for normal in titles {
         let mut prefix = String::new();
         for word in normal.split_whitespace() {
             if !prefix.is_empty() {
@@ -119,14 +149,14 @@ pub fn build(root: &Path) -> Result<Value> {
     static SERIES: LazyLock<Vec<(String, &'static str)>> = LazyLock::new(|| {
         let mut names = FRANCHISES.to_vec();
         names.sort_by_key(|s| std::cmp::Reverse(s.len()));
-        names.iter().map(|s| (norm(s), *s)).collect()
+        names.iter().map(|s| (grouping_key(s), *s)).collect()
     });
     static BASE: LazyLock<Regex> = LazyLock::new(|| {
         Regex::new(r"(?i)^(.+?)\s*(?::|\s+[2-9]\b|\s+(?:ii|iii|iv|v|vi)\b)").unwrap()
     });
-    let mut groups: BTreeMap<String, (BTreeSet<String>, Vec<Value>)> = BTreeMap::new();
-    for (id, title) in &games {
-        let normalized = norm(title);
+    let mut groups: BTreeMap<String, (BTreeSet<String>, Vec<(String, String)>)> = BTreeMap::new();
+    for (id, title) in games {
+        let normalized = grouping_key(&title);
         let known = SERIES
             .iter()
             .find(|(prefix, _)| {
@@ -137,24 +167,25 @@ pub fn build(root: &Path) -> Result<Value> {
             })
             .map(|(_, name)| *name);
         let inferred = || {
-            let cap = BASE.captures(title)?;
+            let cap = BASE.captures(&title)?;
             let name = cap.get(1)?.as_str().trim_matches([' ', '-', ':']);
-            let key = norm(name);
+            let key = grouping_key(name);
             (key.chars().count() >= 5 && counts.get(&key).copied().unwrap_or(0) >= 2)
                 .then_some(name)
         };
         if let Some(name) = known.or_else(inferred) {
             let (names, members) = groups.entry(slug(name)).or_default();
             names.insert(name.to_owned());
-            members.push(json!({"id":id,"title":title,"file":format!("games/{id}.json")}));
+            members.push((id, title));
         }
     }
-    let output = root.join(".tmp/collections");
-    fs::create_dir_all(&output)?;
-    let mut written = BTreeSet::new();
-    let mut member_count = 0;
+    let mut franchises = Vec::new();
     for (id, (names, members)) in groups {
-        if members.len() < 2 {
+        let titles: BTreeSet<_> = members
+            .iter()
+            .map(|(_, title)| grouping_key(title))
+            .collect();
+        if titles.len() < 2 {
             continue;
         }
         let name = names
@@ -168,13 +199,7 @@ pub fn build(root: &Path) -> Result<Value> {
                 )
             })
             .unwrap();
-        member_count += members.len();
-        save_json(
-            &output.join(format!("{id}.json")),
-            &json!({"id":id,"name":name,"games":members}),
-        )?;
-        written.insert(id);
+        franchises.push((id, name.clone(), members));
     }
-    pruning(&output, &written)?;
-    Ok(json!({"collections":written.len(),"gamesInCollections":member_count}))
+    franchises
 }

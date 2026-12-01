@@ -59,13 +59,43 @@ pub struct Game {
     #[prost(string, tag = "10")]
     pub icon_url: String,
     #[prost(string, repeated, tag = "11")]
-    pub thumbnail_urls: Vec<String>,
+    pub preview_urls: Vec<String>,
     #[prost(string, tag = "12")]
     pub icon_fallback_url: String,
     #[prost(string, tag = "13")]
     pub metacritic_checked_at: String,
     #[prost(string, tag = "14")]
     pub completion_hours_checked_at: String,
+    #[prost(string, optional, tag = "15")]
+    pub text_logo: Option<String>,
+    #[prost(string, optional, tag = "16")]
+    pub theme_color: Option<String>,
+    #[prost(string, optional, tag = "17")]
+    pub key_art: Option<String>,
+    #[prost(string, optional, tag = "18")]
+    pub background_url: Option<String>,
+    #[prost(string, optional, tag = "19")]
+    pub developer_name: Option<String>,
+    #[prost(string, optional, tag = "20")]
+    pub maturity_label: Option<String>,
+    #[prost(float, optional, tag = "21")]
+    pub playstation_rating: Option<f32>,
+    #[prost(uint32, optional, tag = "22")]
+    pub playstation_rating_count: Option<u32>,
+    #[prost(string, optional, tag = "23")]
+    pub icon_alternate_url: Option<String>,
+    #[prost(string, optional, tag = "24")]
+    pub metacritic_platform: Option<String>,
+    #[prost(string, optional, tag = "25")]
+    pub metacritic_url: Option<String>,
+    #[prost(string, optional, tag = "26")]
+    pub how_long_to_beat_url: Option<String>,
+    #[prost(string, repeated, tag = "27")]
+    pub release_regions: Vec<String>,
+    #[prost(string, repeated, tag = "28")]
+    pub playstation_store_countries: Vec<String>,
+    #[prost(string, optional, tag = "29")]
+    pub playstation_store_url: Option<String>,
 }
 
 #[derive(Clone, PartialEq, Message)]
@@ -120,6 +150,8 @@ pub struct DownloadLinkInfo {
     pub alternate_game_versions: Vec<String>,
     #[prost(bool, tag = "12")]
     pub file_size_is_estimate: bool,
+    #[prost(string, tag = "13")]
+    pub playstation_title_id: String,
 }
 
 #[derive(Clone, PartialEq, Message)]

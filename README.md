@@ -34,7 +34,6 @@ Browse PS4 and PS5 games and add-ons, filter by platform, choose a source and sa
 - **Hide games you already have** installed or saved on a connected PS5 drive.
 - **Scores and playtimes.** See Metacritic scores and HowLongToBeat estimates, filter and sort Browse, or hide them on game cards in Appearance. [Guide](guides/downloads.md#scores-and-playtimes)
 - **Favourites.** Save games you want to return to and find them again quickly.
-- **Saved filters.** Name your filters once and apply them again in the browser, TV app or Orbit Zero. [Guide](guides/saved-filters.md)
 - **DLC and add-ons** from the Add-ons page or a game’s details. [DLC guide](guides/add-ons.md)
 - **Firmware requirements.** See the required firmware for each download option when that information is available.
 
@@ -297,9 +296,9 @@ If ShadowMount is absent or its API is incompatible, Library explains what is mi
 
 ## Finding and saving games
 
-In **Browse**, combine platform, source, format, genre, tag, region and download-size filters, then choose a sort order. Size sorting uses the smallest option matching your filters. **Release date (newest first)** is the default; **Recently added** shows the games added to the catalogue most recently first. Games without a recorded date appear afterward, alphabetically. **Reset filters** restores this order.
+In **Browse**, combine platform, franchise, format, genre, tag, region and download-size filters, then choose a sort order. **All franchises** lists each franchise with its matching game count. Size sorting uses the smallest option matching your filters. **Release date (newest first)** is the default; **Recently added** shows the games added to the catalogue most recently first. Games without a recorded date appear afterward, alphabetically. **Reset filters** restores this order.
 
-Browse shows one page of matching games at a time. Opening a page loads its card metadata and icons. Opening a game loads its thumbnails and download options. For games matched to a PSPKG listing, choose **Fetch PSPKG** in details to request the listing’s current links.
+Browse loads more matching games as you scroll, bringing in each batch’s card metadata and icons. Opening a game loads its details, available ratings and artwork, and download options. For games matched to a PSPKG listing, choose **Fetch PSPKG** in details to request the listing’s current links.
 
 Open a game's details and choose **Add to favourites**, or use the favourite shortcut on a selected game in native Browse or Discover: **Square** in Store, **Triangle** in Crossbar, Cinema or Panorama. Your favourites are shared between the console and paired devices and stay saved after restarting Orbit. Disabling a source hides its games without forgetting your favourites.
 

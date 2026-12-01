@@ -36,10 +36,34 @@ message Game {
   repeated PlayStationPackageIndex playstation_package_indices = 8;
   repeated string playstation_title_ids = 9;
   string icon_url = 10;
-  repeated string thumbnail_urls = 11;
+  // Ordered screenshots. New catalogues publish two or more or leave it empty.
+  // Keep the wire tag of the former thumbnail_urls field.
+  repeated string preview_urls = 11;
   string icon_fallback_url = 12;
   string metacritic_checked_at = 13;
   string completion_hours_checked_at = 14;
+  // HTTPS URL of a standalone title logo. Absent when no logo is available.
+  optional string text_logo = 15;
+  // RGB color of the game artwork in #RRGGBB form.
+  optional string theme_color = 16;
+  // Official PlayStation key art. Keep the wire tag of the former thumbnail_url.
+  optional string key_art = 17;
+  optional string background_url = 18;
+  optional string developer_name = 19;
+  optional string maturity_label = 20;
+  optional float playstation_rating = 21;
+  optional uint32 playstation_rating_count = 22;
+  optional string icon_alternate_url = 23;
+  optional string metacritic_platform = 24;
+  optional string metacritic_url = 25;
+  optional string how_long_to_beat_url = 26;
+  // Verified release markets: USA, EUR, JPN, ASIA, KOR, CHN, WORLD.
+  // An empty list means unknown. WORLD requires an explicit worldwide source.
+  repeated string release_regions = 27;
+  // ISO 3166-1 alpha-2 countries verified on the PlayStation Store.
+  repeated string playstation_store_countries = 28;
+  // Verified US Store product URL for one of the game's PlayStation title IDs.
+  optional string playstation_store_url = 29;
 }
 
 message GamesPackage {
@@ -72,6 +96,8 @@ message DownloadLinkInfo {
   repeated string alternate_file_names = 10;
   repeated string alternate_game_versions = 11;
   bool file_size_is_estimate = 12;
+  // Source title ID for a link whose game groups multiple title IDs.
+  string playstation_title_id = 13;
 }
 
 message ReleaseLocationGroup {

@@ -65,6 +65,8 @@ core.[0-9]*
 !/data/release_locations.pb.gz
 !/data/addons.pb.gz
 !/data/franchises.pb.gz
+# Keep the generated enrichment worklist local.
+/data/enrichment-ids.txt
 
 # Build directories, compiler outputs and release bundles
 build/

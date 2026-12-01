@@ -1,58 +1,691 @@
 {
   "counts": {
-    "addonLinks": 6640,
-    "addons": 1849,
-    "franchises": 278,
-    "games": 7102,
-    "gamesWithCompletionHours": 1323,
-    "gamesWithIcon": 3725,
-    "gamesWithMetacriticScore": 598,
-    "gamesWithThumbnails": 3725,
-    "playStationPackageIndexes": 6598,
-    "releaseLinks": 46012,
-    "releaseLocationGroups": 4311
+    "addonLinks": 6403,
+    "addons": 1718,
+    "franchises": 281,
+    "games": 6318,
+    "gamesWithBackground": 4370,
+    "gamesWithCompletionHours": 4473,
+    "gamesWithDeveloper": 4074,
+    "gamesWithIcon": 4805,
+    "gamesWithKeyArt": 1268,
+    "gamesWithMaturityLabel": 3036,
+    "gamesWithMetacriticScore": 3786,
+    "gamesWithPlayStationRating": 3037,
+    "gamesWithPlayStationStoreCountries": 36,
+    "gamesWithPreviews": 4151,
+    "gamesWithReleaseRegions": 4426,
+    "gamesWithTextLogo": 3870,
+    "gamesWithThemeColor": 3083,
+    "playStationPackageIndexes": 5884,
+    "releaseLinks": 44749,
+    "releaseLocationGroups": 4115
   },
   "files": {
     "addons.pb.gz": {
-      "bytes": 310233,
-      "sha256": "ee2410d6f752f4f00e1056f2cd8b21db9f0f1d120d80ef9a0b6e337163738676"
+      "bytes": 294328,
+      "sha256": "aef9c844ef5b621409b2ab6184fa305f862d4d7224ee52260a69ab4660ca0c35"
     },
     "franchises.pb.gz": {
-      "bytes": 14521,
-      "sha256": "a2f39e50708b1366fbfc14a55693ca5890bb6b6f7a17feaa2ec524f5360ab6a8"
+      "bytes": 13595,
+      "sha256": "1140849111adc7d04c714a529198f31751a3d3bbeeaf944489486dc3c2a7d13a"
     },
     "games.pb.gz": {
-      "bytes": 1056791,
-      "sha256": "f3911ac8910efe898951672d052f883fd53b1396deeedc74c67bae515c80a5bb"
+      "bytes": 2193129,
+      "sha256": "f2aed06cd7aa1e97378fa78ea2e379c6eb8612241ec8a87863b890d0a32d6a3b"
     },
     "release_locations.pb.gz": {
-      "bytes": 1693421,
-      "sha256": "1076ba89fe9a6a6951069b5414f0c4bae473cb641ed76b222bbabb6a0a51be33"
+      "bytes": 1646163,
+      "sha256": "f6c8648935e5442e8e52fcf732e50bfee9c7b959354c411125f33d693f1b800f"
     }
   },
-  "packagedAtUnixSeconds": 1795990857,
-  "probeCandidates": 44996,
-  "probeRecords": 44996,
-  "probeStatusCounts": {
-    "head_returned_html": 203,
-    "host_blocked": 14479,
-    "http_301": 1,
-    "http_401": 489,
-    "http_403": 1477,
-    "http_404": 5898,
-    "http_429": 10,
-    "http_500": 3651,
-    "network_error": 942,
-    "ok_head": 70,
-    "ok_html": 17776
+  "insightPageCache": {
+    "howLongToBeat": {
+      "invalidRecords": 0,
+      "pagesMatched": 1152,
+      "pagesRead": 1554,
+      "pagesWithData": 1329,
+      "recordsRefreshed": 1238,
+      "unmatchedPages": [
+        "howlongtobeat-10067.json",
+        "howlongtobeat-10090.json",
+        "howlongtobeat-10140.json",
+        "howlongtobeat-10178.json",
+        "howlongtobeat-10218.json",
+        "howlongtobeat-10290.json",
+        "howlongtobeat-10340.json",
+        "howlongtobeat-104107.json",
+        "howlongtobeat-10457.json",
+        "howlongtobeat-10461.json",
+        "howlongtobeat-10465.json",
+        "howlongtobeat-10489.json",
+        "howlongtobeat-10496.json",
+        "howlongtobeat-10503.json",
+        "howlongtobeat-10504.json",
+        "howlongtobeat-10544.json",
+        "howlongtobeat-10880.json",
+        "howlongtobeat-11022.json",
+        "howlongtobeat-11299.json",
+        "howlongtobeat-11304.json",
+        "howlongtobeat-11366.json",
+        "howlongtobeat-11376.json",
+        "howlongtobeat-118130.json",
+        "howlongtobeat-1189.json",
+        "howlongtobeat-1190.json",
+        "howlongtobeat-11965.json",
+        "howlongtobeat-12214.json",
+        "howlongtobeat-12313.json",
+        "howlongtobeat-12316.json",
+        "howlongtobeat-12981.json",
+        "howlongtobeat-12991.json",
+        "howlongtobeat-1314.json",
+        "howlongtobeat-13213.json",
+        "howlongtobeat-132925.json",
+        "howlongtobeat-1339.json",
+        "howlongtobeat-13612.json",
+        "howlongtobeat-1370.json",
+        "howlongtobeat-13705.json",
+        "howlongtobeat-14200.json",
+        "howlongtobeat-14283.json",
+        "howlongtobeat-1464.json",
+        "howlongtobeat-14783.json",
+        "howlongtobeat-14838.json",
+        "howlongtobeat-15041.json",
+        "howlongtobeat-1534.json",
+        "howlongtobeat-15683.json",
+        "howlongtobeat-15767.json",
+        "howlongtobeat-15802.json",
+        "howlongtobeat-15818.json",
+        "howlongtobeat-15849.json",
+        "howlongtobeat-16106.json",
+        "howlongtobeat-16155.json",
+        "howlongtobeat-16170.json",
+        "howlongtobeat-1624.json",
+        "howlongtobeat-16453.json",
+        "howlongtobeat-16644.json",
+        "howlongtobeat-16645.json",
+        "howlongtobeat-16913.json",
+        "howlongtobeat-17020.json",
+        "howlongtobeat-17131.json",
+        "howlongtobeat-1802.json",
+        "howlongtobeat-1837.json",
+        "howlongtobeat-1839.json",
+        "howlongtobeat-1886.json",
+        "howlongtobeat-19512.json",
+        "howlongtobeat-2008.json",
+        "howlongtobeat-20497.json",
+        "howlongtobeat-20942.json",
+        "howlongtobeat-20955.json",
+        "howlongtobeat-2120.json",
+        "howlongtobeat-2122.json",
+        "howlongtobeat-21229.json",
+        "howlongtobeat-21592.json",
+        "howlongtobeat-2251.json",
+        "howlongtobeat-2253.json",
+        "howlongtobeat-2256.json",
+        "howlongtobeat-23562.json",
+        "howlongtobeat-24179.json",
+        "howlongtobeat-2424.json",
+        "howlongtobeat-2455.json",
+        "howlongtobeat-24553.json",
+        "howlongtobeat-24574.json",
+        "howlongtobeat-2486.json",
+        "howlongtobeat-2511.json",
+        "howlongtobeat-2514.json",
+        "howlongtobeat-25900.json",
+        "howlongtobeat-26070.json",
+        "howlongtobeat-2612.json",
+        "howlongtobeat-26238.json",
+        "howlongtobeat-26302.json",
+        "howlongtobeat-2753.json",
+        "howlongtobeat-29254.json",
+        "howlongtobeat-2936.json",
+        "howlongtobeat-2998.json",
+        "howlongtobeat-31546.json",
+        "howlongtobeat-32129.json",
+        "howlongtobeat-32334.json",
+        "howlongtobeat-32341.json",
+        "howlongtobeat-3240.json",
+        "howlongtobeat-33026.json",
+        "howlongtobeat-33048.json",
+        "howlongtobeat-3323.json",
+        "howlongtobeat-338.json",
+        "howlongtobeat-36129.json",
+        "howlongtobeat-36130.json",
+        "howlongtobeat-3644.json",
+        "howlongtobeat-38054.json",
+        "howlongtobeat-3908.json",
+        "howlongtobeat-395.json",
+        "howlongtobeat-40258.json",
+        "howlongtobeat-4058.json",
+        "howlongtobeat-40723.json",
+        "howlongtobeat-4163.json",
+        "howlongtobeat-4312.json",
+        "howlongtobeat-4316.json",
+        "howlongtobeat-4317.json",
+        "howlongtobeat-4557.json",
+        "howlongtobeat-4644.json",
+        "howlongtobeat-47447.json",
+        "howlongtobeat-4818.json",
+        "howlongtobeat-4879.json",
+        "howlongtobeat-4978.json",
+        "howlongtobeat-5255.json",
+        "howlongtobeat-5257.json",
+        "howlongtobeat-52798.json",
+        "howlongtobeat-54632.json",
+        "howlongtobeat-5616.json",
+        "howlongtobeat-5676.json",
+        "howlongtobeat-56850.json",
+        "howlongtobeat-57574.json",
+        "howlongtobeat-5843.json",
+        "howlongtobeat-5889.json",
+        "howlongtobeat-612.json",
+        "howlongtobeat-615.json",
+        "howlongtobeat-618.json",
+        "howlongtobeat-62.json",
+        "howlongtobeat-6201.json",
+        "howlongtobeat-63715.json",
+        "howlongtobeat-63994.json",
+        "howlongtobeat-64219.json",
+        "howlongtobeat-6446.json",
+        "howlongtobeat-64716.json",
+        "howlongtobeat-6481.json",
+        "howlongtobeat-6486.json",
+        "howlongtobeat-6601.json",
+        "howlongtobeat-6839.json",
+        "howlongtobeat-709.json",
+        "howlongtobeat-7293.json",
+        "howlongtobeat-7355.json",
+        "howlongtobeat-74860.json",
+        "howlongtobeat-7612.json",
+        "howlongtobeat-7618.json",
+        "howlongtobeat-76542.json",
+        "howlongtobeat-7743.json",
+        "howlongtobeat-77626.json",
+        "howlongtobeat-7853.json",
+        "howlongtobeat-788.json",
+        "howlongtobeat-820.json",
+        "howlongtobeat-8206.json",
+        "howlongtobeat-83064.json",
+        "howlongtobeat-84829.json",
+        "howlongtobeat-8535.json",
+        "howlongtobeat-86476.json",
+        "howlongtobeat-8773.json",
+        "howlongtobeat-8830.json",
+        "howlongtobeat-8854.json",
+        "howlongtobeat-890.json",
+        "howlongtobeat-89173.json",
+        "howlongtobeat-893.json",
+        "howlongtobeat-9124.json",
+        "howlongtobeat-9522.json",
+        "howlongtobeat-9649.json",
+        "howlongtobeat-96820.json",
+        "howlongtobeat-9708.json",
+        "howlongtobeat-9772.json",
+        "howlongtobeat-9806.json",
+        "howlongtobeat-991.json"
+      ]
+    },
+    "metacritic": {
+      "invalidRecords": 0,
+      "pagesMatched": 951,
+      "pagesRead": 2134,
+      "pagesWithData": 974,
+      "recordsRefreshed": 0,
+      "unmatchedPages": [
+        "metacritic-2002-fifa-world-cup.json",
+        "metacritic-25-to-life.json",
+        "metacritic-aca-neogeo-world-heroes-perfect.json",
+        "metacritic-bloodrayne-2.json",
+        "metacritic-bloodrayne.json",
+        "metacritic-call-of-duty.json",
+        "metacritic-chicken-run.json",
+        "metacritic-crystar.json",
+        "metacritic-fairy-fencer-f.json",
+        "metacritic-football-manager-26-console.json",
+        "metacritic-gothic-classic.json",
+        "metacritic-killzone.json",
+        "metacritic-kingdom-hearts-iii-re-mind.json",
+        "metacritic-metal-gear-solid-4-guns-of-the-patriots.json",
+        "metacritic-metal-gear-solid-peace-walker.json",
+        "metacritic-shovel-knight.json",
+        "metacritic-star-wars-battlefront-2004.json",
+        "metacritic-star-wars-bounty-hunter.json",
+        "metacritic-super-comboman.json",
+        "metacritic-syphon-filter-3.json",
+        "metacritic-tekken-dark-resurrection.json",
+        "metacritic-the-caligula-effect-2.json",
+        "metacritic-the-walking-dead.json"
+      ]
+    },
+    "playtimesAdded": 9,
+    "playtimesCarriedForward": 1,
+    "scoresAdded": 0,
+    "scoresCarriedForward": 73
   },
-  "pspkgHighConfidenceMerges": 42,
+  "lastCatalogueFetchDate": "2026-11-29",
+  "packagedAtUnixSeconds": 1796082973,
+  "probeCandidates": 43852,
+  "probeRecords": 43852,
+  "probeStatusCounts": {
+    "head_returned_html": 254,
+    "host_blocked": 13904,
+    "http_301": 1,
+    "http_401": 266,
+    "http_403": 1592,
+    "http_404": 5710,
+    "http_429": 13,
+    "http_500": 3745,
+    "network_error": 896,
+    "ok_head": 55,
+    "ok_html": 17416
+  },
+  "pspkgHighConfidenceMerges": 790,
   "pspkgMatchedAliases": [
+    {
+      "canonicalGameId": "octopath-traveler-0",
+      "canonicalTitle": "Octopath Traveler 0",
+      "indexId": "14431",
+      "indexTitle": "OCTOPATH TRAVELER 0",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "deus-ex-the-conspiracy",
+      "canonicalTitle": "Deus Ex: The Conspiracy",
+      "indexId": "14429",
+      "indexTitle": "Deus Ex: The Conspiracy",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "kizuna-ai-touch-the-beat",
+      "canonicalTitle": "Kizuna AI - Touch the Beat!",
+      "indexId": "14428",
+      "indexTitle": "Kizuna AI – Touch the Beat!",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "onimusha-dawn-of-dreams",
+      "canonicalTitle": "Onimusha: Dawn of Dreams",
+      "indexId": "14427",
+      "indexTitle": "Onimusha Dawn of Dreams",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-mortuary-assistant",
+      "canonicalTitle": "The Mortuary Assistant",
+      "indexId": "14420",
+      "indexTitle": "The Mortuary Assistant",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "marvel-cosmic-invasion",
+      "canonicalTitle": "Marvel Cosmic Invasion",
+      "indexId": "14414",
+      "indexTitle": "MARVEL COSMIC INVASION",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "medieval-dynasty",
+      "canonicalTitle": "Medieval Dynasty",
+      "indexId": "14413",
+      "indexTitle": "Medieval Dynasty",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "totally-accurate-battle-simulator",
+      "canonicalTitle": "Totally Accurate Battle Simulator",
+      "indexId": "14412",
+      "indexTitle": "Totally Accurate Battle Simulator",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-wars-dark-forces-remaster",
+      "canonicalTitle": "Star Wars Dark Forces Remaster",
+      "indexId": "14410",
+      "indexTitle": "STAR WARS: Dark Forces Remaster",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "graveyard-keeper-2",
+      "canonicalTitle": "Graveyard Keeper 2",
+      "indexId": "14408",
+      "indexTitle": "Graveyard Keeper II",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "biped-2",
+      "canonicalTitle": "Biped 2",
+      "indexId": "14406",
+      "indexTitle": "Biped 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "humankind",
+      "canonicalTitle": "Humankind",
+      "indexId": "14405",
+      "indexTitle": "HUMANKIND",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mortal-kombat-legacy-kollection",
+      "canonicalTitle": "Mortal Kombat: Legacy Kollection",
+      "indexId": "14400",
+      "indexTitle": "Mortal Kombat: Legacy Kollection",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mega-man-star-force-legacy-collection",
+      "canonicalTitle": "Mega Man Star Force Legacy Collection",
+      "indexId": "14398",
+      "indexTitle": "Mega Man Star Force Legacy Collection",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hyperspace-neptunia-unlimited",
+      "canonicalTitle": "Hyperspace Neptunia Unlimited",
+      "indexId": "14391",
+      "indexTitle": "Hyperspace Neptunia Unlimited",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "q-u-b-e-10th-anniversary",
+      "canonicalTitle": "Q.U.B.E. 10th Anniversary",
+      "indexId": "14389",
+      "indexTitle": "Q.U.B.E. 10th Anniversary",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "god-of-war-sons-of-sparta",
+      "canonicalTitle": "God of War Sons of Sparta",
+      "indexId": "14119",
+      "indexTitle": "God of War: Sons of Sparta",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ea-sports-fc-27",
+      "canonicalTitle": "EA Sports FC 27",
+      "indexId": "13752",
+      "indexTitle": "EA Sports FC 27",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "call-of-duty-black-ops-ii",
+      "canonicalTitle": "Call of Duty: Black Ops II",
+      "indexId": "13721",
+      "indexTitle": "Call of Duty Black Ops II",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sly-3-honor-among-thieves",
+      "canonicalTitle": "Sly 3: Honor Among Thieves",
+      "indexId": "7597",
+      "indexTitle": "Sly 3: Honor Among Thieves",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "system-shock",
+      "canonicalTitle": "System Shock",
+      "indexId": "7587",
+      "indexTitle": "System Shock",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "yakuza-kiwami-3-dark-ties",
+      "canonicalTitle": "Yakuza Kiwami 3 & Dark Ties",
+      "indexId": "7572",
+      "indexTitle": "Yakuza Kiwami 3 & Dark Ties Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "my-first-gran-turismo",
+      "canonicalTitle": "My First Gran Turismo",
+      "indexId": "7564",
+      "indexTitle": "My First Gran Turismo",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "warriors-abyss",
+      "canonicalTitle": "Warriors: Abyss",
+      "indexId": "7547",
+      "indexTitle": "WARRIORS Abyss",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "art-of-rally",
+      "canonicalTitle": "art of rally",
+      "indexId": "7110",
+      "indexTitle": "art of rally",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "broken-sword-shadow-of-the-templars-reforged",
+      "canonicalTitle": "Broken Sword: Shadow of the Templars – Reforged",
+      "indexId": "7085",
+      "indexTitle": "Broken Sword Shadow of The Templars Reforged",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "revenge-of-the-savage-planet",
+      "canonicalTitle": "Revenge of The Savage Planet",
+      "indexId": "7080",
+      "indexTitle": "Revenge of The Savage Planet",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-house-of-the-dead-2-remake",
+      "canonicalTitle": "The House of the Dead 2: Remake",
+      "indexId": "7077",
+      "indexTitle": "The House of The Dead 2 Remake",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "lunar-lander-beyond",
+      "canonicalTitle": "Lunar Lander Beyond",
+      "indexId": "7070",
+      "indexTitle": "Lunar Lander Beyond",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "terminator-2d-no-fate",
+      "canonicalTitle": "Terminator 2D NO FATE",
+      "indexId": "7064",
+      "indexTitle": "Terminator 2D NO FATE",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-legend-of-heroes-trails-through-daybreak-ii",
+      "canonicalTitle": "The Legend of Heroes: Trails through Daybreak II",
+      "indexId": "7058",
+      "indexTitle": "The Legend of Heroes Trails through Daybreak 2 Ultimate Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "brok-natal-tail-a-new-christmas-special",
+      "canonicalTitle": "BROK: Natal Tail, A New Christmas Special",
+      "indexId": "7041",
+      "indexTitle": "BROK Natal Tale A New Christmas Special",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "rims-racing",
+      "canonicalTitle": "RiMS Racing",
+      "indexId": "7000",
+      "indexTitle": "RiMS Racing",
+      "platform": "ps4"
+    },
     {
       "canonicalGameId": "bestanden-dein-weg-zum-fuhrerschein-a2821caa",
       "canonicalTitle": "Bestanden! Dein Weg zum Führerschein",
       "indexId": "6997",
       "indexTitle": "Bestanden Dein Weg zum Fuhrerschein",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "yohane-the-parhelion-blaze-in-the-deepblue",
+      "canonicalTitle": "YOHANE THE PARHELION -BLAZE in the DEEPBLUE-",
+      "indexId": "6991",
+      "indexTitle": "Yohane The Parhelion Blaze in The Deepblue",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fearmonium",
+      "canonicalTitle": "Fearmonium",
+      "indexId": "6990",
+      "indexTitle": "Fearmonium",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fantasy-life-i-the-girl-who-steals-time",
+      "canonicalTitle": "Fantasy Life i: The Girl Who Steals Time",
+      "indexId": "6986",
+      "indexTitle": "Fantasy Life i The Girl Who Steals Time Digital Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fantasy-life-i-the-girl-who-steals-time",
+      "canonicalTitle": "Fantasy Life i: The Girl Who Steals Time",
+      "indexId": "6985",
+      "indexTitle": "Fantasy Life i The Girl Who Steals Time Digital Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "armored-core-project-phantasma",
+      "canonicalTitle": "Armored Core: Project Phantasma",
+      "indexId": "6983",
+      "indexTitle": "Armored Core Project Phantasma",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "worms-armageddon-anniversary-edition",
+      "canonicalTitle": "Worms Armageddon Anniversary Edition",
+      "indexId": "6980",
+      "indexTitle": "Worms Armageddon Anniversary Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "heretic-hexen",
+      "canonicalTitle": "Heretic + Hexen",
+      "indexId": "6978",
+      "indexTitle": "Heretic + Hexen",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fear-effect",
+      "canonicalTitle": "Fear Effect",
+      "indexId": "6976",
+      "indexTitle": "Fear Effect",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tomba-special-edition",
+      "canonicalTitle": "Tomba Special Edition",
+      "indexId": "6974",
+      "indexTitle": "Tombi Special Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "armored-core-master-of-arena",
+      "canonicalTitle": "Armored Core: Master of Arena",
+      "indexId": "6972",
+      "indexTitle": "Armored Core Master of Arena",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "assassins-creed-mirage",
+      "canonicalTitle": "Assassin’s Creed Mirage",
+      "indexId": "6952",
+      "indexTitle": "Assassins Creed Mirage",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "efootball",
+      "canonicalTitle": "eFootball",
+      "indexId": "6951",
+      "indexTitle": "EFootball",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sand-land",
+      "canonicalTitle": "SAND LAND",
+      "indexId": "6950",
+      "indexTitle": "SAND LAND Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "disney-dreamlight-valley",
+      "canonicalTitle": "Disney Dreamlight Valley",
+      "indexId": "6948",
+      "indexTitle": "Disney Dreamlight Valley",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "expeditions-a-mudrunner-game",
+      "canonicalTitle": "Expeditions A Mudrunner Game",
+      "indexId": "6946",
+      "indexTitle": "Expeditions A Mudrunner Game",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "final-fantasy-tactics-the-ivalice-chronicles",
+      "canonicalTitle": "Final Fantasy Tactics: The Ivalice Chronicles",
+      "indexId": "6938",
+      "indexTitle": "FINAL FANTASY TACTICS The Ivalice Chronicles",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "absolum",
+      "canonicalTitle": "Absolum",
+      "indexId": "6935",
+      "indexTitle": "Absolum",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "arcade-spirits-the-new-challengers",
+      "canonicalTitle": "Arcade Spirits The New Challengers",
+      "indexId": "6669",
+      "indexTitle": "Arcade Spirits The New Challengers",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dnf-duel",
+      "canonicalTitle": "DNF Duel",
+      "indexId": "6664",
+      "indexTitle": "DNF Duel",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "snowrunner",
+      "canonicalTitle": "SnowRunner",
+      "indexId": "6661",
+      "indexTitle": "SnowRunner",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "wwe-2k25",
+      "canonicalTitle": "WWE 2K25",
+      "indexId": "6660",
+      "indexTitle": "WWE 2K25",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "atomfall",
+      "canonicalTitle": "Atomfall",
+      "indexId": "6659",
+      "indexTitle": "Atomfall Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ea-sports-fc-26",
+      "canonicalTitle": "EA Sports FC 26",
+      "indexId": "6658",
+      "indexTitle": "EA SPORTS FC 26",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "little-nightmares-iii",
+      "canonicalTitle": "Little Nightmares III",
+      "indexId": "6656",
+      "indexTitle": "Little Nightmares 3 Deluxe Edition",
       "platform": "ps4"
     },
     {
@@ -63,10 +696,493 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "lego-2k-drive",
+      "canonicalTitle": "LEGO 2K Drive",
+      "indexId": "6653",
+      "indexTitle": "LEGO 2K Drive Awesome Rivals Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mighty-morphin-power-rangers-ritas-rewind",
+      "canonicalTitle": "Mighty Morphin Power Rangers Ritas Rewind",
+      "indexId": "6652",
+      "indexTitle": "Mighty Morphin Power Rangers Ritas Rewind",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-last-of-us-part-iitm",
+      "canonicalTitle": "The Last of Us Part II™",
+      "indexId": "6650",
+      "indexTitle": "The Last of Us Part 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "plants-vs-zombies-replanted",
+      "canonicalTitle": "Plants vs. Zombies: Replanted",
+      "indexId": "6647",
+      "indexTitle": "Plants vs Zombies Replanted",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "god-of-war-iii-remastered",
+      "canonicalTitle": "God of War® III Remastered",
+      "indexId": "6646",
+      "indexTitle": "God of War 3 Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "resident-evil-village",
+      "canonicalTitle": "Resident Evil Village",
+      "indexId": "6645",
+      "indexTitle": "Resident Evil Village Gold Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "god-of-war",
+      "canonicalTitle": "God of War",
+      "indexId": "6642",
+      "indexTitle": "God of War 2018",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "marvel-s-spider-man-miles-morales",
+      "canonicalTitle": "Marvel's Spider-Man: Miles Morales",
+      "indexId": "6637",
+      "indexTitle": "Marvels Spider Man Miles Morales",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ghost-of-tsushima-director-s-cut",
+      "canonicalTitle": "Ghost of Tsushima Director's Cut",
+      "indexId": "6636",
+      "indexTitle": "Ghost of Tsushima Directors Cut",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "cyberpunk-2077",
+      "canonicalTitle": "Cyberpunk 2077",
+      "indexId": "6635",
+      "indexTitle": "Cyberpunk 2077",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hollow-knight-silksong",
+      "canonicalTitle": "Hollow Knight: Silksong",
+      "indexId": "6634",
+      "indexTitle": "Hollow Knight Silksong",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "doom-eternal",
+      "canonicalTitle": "DOOM Eternal",
+      "indexId": "6633",
+      "indexTitle": "DOOM Eternal",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "god-of-war-ragnarok",
+      "canonicalTitle": "God of War Ragnarök",
+      "indexId": "6632",
+      "indexTitle": "God of War Ragnarok",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "elden-ring-nightreign",
+      "canonicalTitle": "Elden Ring Nightreign",
+      "indexId": "6631",
+      "indexTitle": "Elden Ring Nightreign",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tales-of-arise",
+      "canonicalTitle": "Tales of Arise",
+      "indexId": "6630",
+      "indexTitle": "Tales of Arise",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "atomfall",
+      "canonicalTitle": "Atomfall",
+      "indexId": "6616",
+      "indexTitle": "Atomfall Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "alan-wake-remastered",
+      "canonicalTitle": "Alan Wake Remastered",
+      "indexId": "6614",
+      "indexTitle": "Alan Wake Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dying-light-2-stay-human",
+      "canonicalTitle": "Dying Light 2: Stay Human",
+      "indexId": "6608",
+      "indexTitle": "Dying Light 2 Stay Human",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "gran-turismo-7",
+      "canonicalTitle": "Gran Turismo 7",
+      "indexId": "6607",
+      "indexTitle": "Gran Turismo 7",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "street-fighter-6",
+      "canonicalTitle": "Street Fighter 6",
+      "indexId": "6604",
+      "indexTitle": "Street Fighter 6",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "persona-3-reload",
+      "canonicalTitle": "Persona 3 Reload",
+      "indexId": "6599",
+      "indexTitle": "Persona 3 Reload Digital Premium Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "cat-quest-iii",
+      "canonicalTitle": "Cat Quest III",
+      "indexId": "6597",
+      "indexTitle": "Cat Quest 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "shin-hayarigami-2-adb37749",
+      "canonicalTitle": "Shin Hayarigami 2",
+      "indexId": "6594",
+      "indexTitle": "Shin Hayarigami 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sword-art-online-last-recollection",
+      "canonicalTitle": "Sword Art Online Last Recollection",
+      "indexId": "6593",
+      "indexTitle": "Sword Art Online Last Recollection Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tekken-2",
+      "canonicalTitle": "Tekken 2",
+      "indexId": "6592",
+      "indexTitle": "Tekken 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hades",
+      "canonicalTitle": "Hades",
+      "indexId": "6591",
+      "indexTitle": "Hades",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "lost-judgment",
+      "canonicalTitle": "Lost Judgment",
+      "indexId": "6588",
+      "indexTitle": "Lost Judgment Ultimate Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "subnautica",
+      "canonicalTitle": "Subnautica",
+      "indexId": "6587",
+      "indexTitle": "Subnautica",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "until-dawntm-rush-of-blood",
+      "canonicalTitle": "Until Dawn™: Rush of Blood",
+      "indexId": "6585",
+      "indexTitle": "Until Dawn Rush of Blood VR",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sackboy-a-big-adventure",
+      "canonicalTitle": "Sackboy: A Big Adventure",
+      "indexId": "6579",
+      "indexTitle": "Sackboy A Big Adventure",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "blasphemous-2",
+      "canonicalTitle": "Blasphemous 2",
+      "indexId": "6575",
+      "indexTitle": "Blasphemous 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dead-island-2",
+      "canonicalTitle": "Dead Island 2",
+      "indexId": "6574",
+      "indexTitle": "Dead Island 2 Gold Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "subnautica-below-zero",
+      "canonicalTitle": "Subnautica Below Zero",
+      "indexId": "6568",
+      "indexTitle": "Subnautica Below Zero",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "wolfenstein-ii-the-new-colossus",
+      "canonicalTitle": "Wolfenstein II: The New Colossus",
+      "indexId": "6561",
+      "indexTitle": "Wolfenstein 2 The New Colossus",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "doom",
       "canonicalTitle": "DOOM",
       "indexId": "6559",
       "indexTitle": "DOOM (2016)",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "aliens-dark-descent",
+      "canonicalTitle": "Aliens Dark Descent",
+      "indexId": "6551",
+      "indexTitle": "Aliens Dark Descent",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-last-guardiantm",
+      "canonicalTitle": "The Last Guardian™",
+      "indexId": "6545",
+      "indexTitle": "The Last Guardian",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "yakuza-like-a-dragon",
+      "canonicalTitle": "Yakuza: Like a Dragon",
+      "indexId": "6542",
+      "indexTitle": "Yakuza Like A Dragon",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fifa-21",
+      "canonicalTitle": "FIFA 21",
+      "indexId": "6539",
+      "indexTitle": "FIFA 21",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "control-ultimate-edition",
+      "canonicalTitle": "Control Ultimate Edition",
+      "indexId": "6538",
+      "indexTitle": "Control Ultimate Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mortal-kombat-11",
+      "canonicalTitle": "Mortal Kombat 11",
+      "indexId": "6533",
+      "indexTitle": "Mortal Kombat 11 Ultimate",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "wwe-2k23",
+      "canonicalTitle": "WWE 2K23",
+      "indexId": "6530",
+      "indexTitle": "WWE 2K23",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "wwe-2k22",
+      "canonicalTitle": "WWE 2K22",
+      "indexId": "6527",
+      "indexTitle": "WWE 2K22",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "far-cry-6",
+      "canonicalTitle": "Far Cry 6",
+      "indexId": "6524",
+      "indexTitle": "Far Cry 6",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "call-of-duty-black-ops-cold-war",
+      "canonicalTitle": "Call of Duty: Black Ops Cold War",
+      "indexId": "6523",
+      "indexTitle": "Call of Duty Black Ops Cold War",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "call-of-duty-vanguard",
+      "canonicalTitle": "Call of Duty: Vanguard",
+      "indexId": "6522",
+      "indexTitle": "Call of Duty Vanguard",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-callisto-protocol",
+      "canonicalTitle": "The Callisto Protocol",
+      "indexId": "6521",
+      "indexTitle": "The Callisto Protocol",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nba-2k23",
+      "canonicalTitle": "NBA 2K23",
+      "indexId": "6519",
+      "indexTitle": "NBA 2K23",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fifa-23",
+      "canonicalTitle": "FIFA 23",
+      "indexId": "6517",
+      "indexTitle": "FIFA 23",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "crash-bandicoot-4-its-about-time",
+      "canonicalTitle": "Crash Bandicoot 4: It’s About Time",
+      "indexId": "6511",
+      "indexTitle": "Crash Bandicoot 4 Its About Time",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "observer-system-redux",
+      "canonicalTitle": "Observer: System Redux",
+      "indexId": "6490",
+      "indexTitle": "Observer System Redux",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "lego-star-wars-the-skywalker-saga",
+      "canonicalTitle": "LEGO Star Wars: The Skywalker Saga",
+      "indexId": "6488",
+      "indexTitle": "LEGO Star Wars The Skywalker Saga",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "assassin-s-creed-valhalla",
+      "canonicalTitle": "Assassin's Creed Valhalla",
+      "indexId": "6485",
+      "indexTitle": "Assassins Creed Valhalla Ultimate Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ghostrunner",
+      "canonicalTitle": "Ghostrunner",
+      "indexId": "6483",
+      "indexTitle": "Ghostrunner",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fifa-22",
+      "canonicalTitle": "FIFA 22",
+      "indexId": "6480",
+      "indexTitle": "FIFA 22",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nba-2k22",
+      "canonicalTitle": "NBA 2K22",
+      "indexId": "6478",
+      "indexTitle": "NBA 2K22",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "deathsmiles-i-ii",
+      "canonicalTitle": "Deathsmiles I & II",
+      "indexId": "6476",
+      "indexTitle": "Deathsmiles 1 and 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "among-us",
+      "canonicalTitle": "Among Us",
+      "indexId": "6472",
+      "indexTitle": "Among Us",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "rustler",
+      "canonicalTitle": "Rustler",
+      "indexId": "6471",
+      "indexTitle": "Rustler",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nba-2k21",
+      "canonicalTitle": "NBA 2K21",
+      "indexId": "6462",
+      "indexTitle": "NBA 2K21",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "kakenuke-seishun-sparking-9d6a11db",
+      "canonicalTitle": "Kakenuke Seishun Sparking!",
+      "indexId": "6448",
+      "indexTitle": "Kakenuke Seishun Sparking",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "amamane-2-eaee9e4e",
+      "canonicalTitle": "Amamane 2",
+      "indexId": "6447",
+      "indexTitle": "Amamane 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sonic-racing-crossworlds",
+      "canonicalTitle": "Sonic Racing: CrossWorlds",
+      "indexId": "6444",
+      "indexTitle": "Sonic Racing CrossWorlds",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "watch-dogs-legion",
+      "canonicalTitle": "Watch Dogs: Legion",
+      "indexId": "6440",
+      "indexTitle": "Watch Dogs Legion",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nba-2k26",
+      "canonicalTitle": "NBA 2K26",
+      "indexId": "6439",
+      "indexTitle": "NBA 2K26",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tomb-raider-ivvi-remastered",
+      "canonicalTitle": "Tomb Raider IV–VI Remastered",
+      "indexId": "6438",
+      "indexTitle": "Tomb Raider IV-VI Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "deception-iv-the-nightmare-princess",
+      "canonicalTitle": "Deception IV: The Nightmare Princess",
+      "indexId": "6437",
+      "indexTitle": "Deception 4 The Nightmare Princess",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "kunitsu-gami-path-of-the-goddess",
+      "canonicalTitle": "Kunitsu-Gami: Path of the Goddess",
+      "indexId": "6434",
+      "indexTitle": "Kunitsu Gami Path of The Goddess",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "8-to-glory",
+      "canonicalTitle": "8 to Glory",
+      "indexId": "6432",
+      "indexTitle": "8 To Glory The Official Game of The PBR",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tomb-raider-legend",
+      "canonicalTitle": "Tomb Raider: Legend",
+      "indexId": "6425",
+      "indexTitle": "Tomb Raider Legend",
       "platform": "ps4"
     },
     {
@@ -77,10 +1193,661 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "bloodrayne-revamped",
+      "canonicalTitle": "BloodRayne: ReVamped",
+      "indexId": "6421",
+      "indexTitle": "BloodRayne ReVamped",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "legacy-of-kain-soul-reaver-1-and-2-remastered",
+      "canonicalTitle": "Legacy of Kain Soul Reaver 1 and 2 Remastered",
+      "indexId": "6420",
+      "indexTitle": "Legacy of Kain Soul Reaver 1 and 2 Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-thing-remastered",
+      "canonicalTitle": "The Thing Remastered",
+      "indexId": "6419",
+      "indexTitle": "The Thing Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sly-cooper-and-the-thievius-raccoonus",
+      "canonicalTitle": "Sly Cooper and the Thievius Raccoonus",
+      "indexId": "6417",
+      "indexTitle": "Sly Cooper and The Thievius Raccoonus",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ratchet-clank-size-matters",
+      "canonicalTitle": "Ratchet & Clank: Size Matters",
+      "indexId": "6416",
+      "indexTitle": "Ratchet and Clank Size Matters",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "raidou-remastered-the-mystery-of-the-soulless-army",
+      "canonicalTitle": "RAIDOU Remastered: The Mystery of the Soulless Army",
+      "indexId": "6411",
+      "indexTitle": "Raidou Remastered The Mystery of The Soulless Army",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sniper-elite-resistance",
+      "canonicalTitle": "Sniper Elite: Resistance",
+      "indexId": "6409",
+      "indexTitle": "Sniper Elite Resistance Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "scarlet-nexus",
+      "canonicalTitle": "Scarlet Nexus",
+      "indexId": "6407",
+      "indexTitle": "Scarlet Nexus",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "lego-brawls",
+      "canonicalTitle": "LEGO® Brawls",
+      "indexId": "6402",
+      "indexTitle": "LEGO Brawls",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "necromunda-hired-gun",
+      "canonicalTitle": "Necromunda: Hired Gun",
+      "indexId": "6400",
+      "indexTitle": "Necromunda Hired Gun",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "crow-country",
+      "canonicalTitle": "Crow Country",
+      "indexId": "6399",
+      "indexTitle": "Crow Country",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hanasaki-work-spring-057994ca",
+      "canonicalTitle": "Hanasaki Work Spring!",
+      "indexId": "6396",
+      "indexTitle": "Hanasaki Work Spring",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "rail-romanesque-origin-71b71c64",
+      "canonicalTitle": "Rail Romanesque Origin",
+      "indexId": "6395",
+      "indexTitle": "Rail Romanesque Origin",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "haruoto-alice-gram-snow-drop-c254f271",
+      "canonicalTitle": "Haruoto Alice * Gram: Snow Drop",
+      "indexId": "6390",
+      "indexTitle": "Haruoto Alice Gram Snow Drop",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "gori-cuddly-carnage",
+      "canonicalTitle": "Gori Cuddly Carnage",
+      "indexId": "6388",
+      "indexTitle": "Gori Cuddly Carnage",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mikagami-sumika-no-seifuku-katsudou-6ac89a0a",
+      "canonicalTitle": "Mikagami Sumika no Seifuku Katsudou",
+      "indexId": "6385",
+      "indexTitle": "Mikagami Sumika no Seifuku Katsudou",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "aerial-life-489fb3ac",
+      "canonicalTitle": "Aerial Life",
+      "indexId": "6384",
+      "indexTitle": "Aerial Life",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "foreclosed",
+      "canonicalTitle": "FORECLOSED",
+      "indexId": "6382",
+      "indexTitle": "FORECLOSED",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "night-slashers-remake",
+      "canonicalTitle": "Night Slashers Remake",
+      "indexId": "6381",
+      "indexTitle": "Night Slashers Remake",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nora-to-oujo-to-noraneko-heart-2-40ab34e3",
+      "canonicalTitle": "Nora to Oujo to Noraneko Heart 2",
+      "indexId": "6378",
+      "indexTitle": "Nora to Oujo to Noraneko Heart 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fuyu-kiss-f2be7248",
+      "canonicalTitle": "Fuyu Kiss",
+      "indexId": "6376",
+      "indexTitle": "Fuyu Kiss",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "boku-to-nurse-no-kenshuu-nisshi-45455489",
+      "canonicalTitle": "Boku to Nurse no Kenshuu Nisshi",
+      "indexId": "6375",
+      "indexTitle": "Boku to Nurse no Kenshuu Nisshi",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "disciples-liberation",
+      "canonicalTitle": "Disciples Liberation",
+      "indexId": "6373",
+      "indexTitle": "Disciples Liberation",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "diablo-iii-reaper-of-souls-ultimate-evil-edition",
+      "canonicalTitle": "Diablo III: Reaper of Souls – Ultimate Evil Edition",
+      "indexId": "6372",
+      "indexTitle": "Diablo 3 Reaper of Souls Ultimate Evil Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fairy-tail-2",
+      "canonicalTitle": "FAIRY TAIL 2",
+      "indexId": "6368",
+      "indexTitle": "Fairy Tail 2 Ultimate Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sea-of-stars",
+      "canonicalTitle": "Sea of Stars",
+      "indexId": "6361",
+      "indexTitle": "Sea of Stars",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nora-to-oujo-to-noraneko-heart-hd",
+      "canonicalTitle": "Nora to Oujo to Noraneko Heart HD",
+      "indexId": "6355",
+      "indexTitle": "Nora to Koujo to Noraneko Heart HD",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "death-end-re-quest-code-z",
+      "canonicalTitle": "Death end re;Quest: Code Z",
+      "indexId": "6342",
+      "indexTitle": "Death End reQuest Code Z",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "puyo-puyo-tetris-2",
+      "canonicalTitle": "Puyo Puyo Tetris 2",
+      "indexId": "6334",
+      "indexTitle": "Puyo Puyo Tetris 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "jagged-alliance-3",
+      "canonicalTitle": "Jagged Alliance 3",
+      "indexId": "6332",
+      "indexTitle": "Jagged Alliance 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ea-sports-fc-25",
+      "canonicalTitle": "EA Sports FC 25",
+      "indexId": "6328",
+      "indexTitle": "EA Sports FC 25",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "who-wants-to-be-a-millionaire",
+      "canonicalTitle": "Who Wants to Be a Millionaire?",
+      "indexId": "6324",
+      "indexTitle": "Who Wants To Be A Millionaire",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "esp-ra-de-psi-bf80b344",
+      "canonicalTitle": "ESP Ra.De. Psi",
+      "indexId": "6323",
+      "indexTitle": "ESP Ra De Psi",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "puyo-puyotm-tetris",
+      "canonicalTitle": "Puyo Puyo™ Tetris®",
+      "indexId": "6322",
+      "indexTitle": "Puyo Puyo Tetris",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fairy-fencer-f-refrain-chord",
+      "canonicalTitle": "Fairy Fencer F: Refrain Chord",
+      "indexId": "6321",
+      "indexTitle": "Fairy Fencer F Refrain Chord",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fatal-fury-city-of-the-wolves",
+      "canonicalTitle": "Fatal Fury: City of the Wolves",
+      "indexId": "6313",
+      "indexTitle": "Fatal Fury City of The Wolves",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "deathwish-enforcers",
+      "canonicalTitle": "Deathwish Enforcers",
+      "indexId": "6311",
+      "indexTitle": "Deathwish Enforcers",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-warstm-squadrons",
+      "canonicalTitle": "STAR WARS™: Squadrons",
+      "indexId": "6305",
+      "indexTitle": "Star Wars Squadrons",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "transport-fever-2-console-edition",
+      "canonicalTitle": "Transport Fever 2: Console Edition",
+      "indexId": "6304",
+      "indexTitle": "Transport Fever 2 Console Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-trek-prodigy-supernova",
+      "canonicalTitle": "Star Trek Prodigy: Supernova",
+      "indexId": "6303",
+      "indexTitle": "Star Trek Prodigy Supernova",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-bard-s-tale-iv-directors-cut",
+      "canonicalTitle": "The Bard's Tale IV: Directors Cut",
+      "indexId": "6299",
+      "indexTitle": "The Bards Tale 4 Directors Cut",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dreamworks-all-star-kart-racing",
+      "canonicalTitle": "DreamWorks All-Star Kart Racing",
+      "indexId": "6298",
+      "indexTitle": "DreamWorks All Star Kart Racing",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "atelier-yumia-the-alchemist-of-memories-the-envisioned-land",
+      "canonicalTitle": "Atelier Yumia: The Alchemist of Memories & the Envisioned Land",
+      "indexId": "6290",
+      "indexTitle": "Atelier Yumia The Alchemist of Memories and The Envisioned Land",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "armored-core-vi-fires-of-rubicon",
+      "canonicalTitle": "Armored Core VI: Fires of Rubicon",
+      "indexId": "6283",
+      "indexTitle": "Armored Core 6 Fires of Rubicon",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-trek-resurgence",
+      "canonicalTitle": "Star Trek Resurgence",
+      "indexId": "6280",
+      "indexTitle": "Star Trek Resurgence",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dave-the-diver",
+      "canonicalTitle": "Dave the Diver",
+      "indexId": "6278",
+      "indexTitle": "Dave The Diver",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "guilty-gear-strive",
+      "canonicalTitle": "Guilty Gear Strive",
+      "indexId": "6277",
+      "indexTitle": "Guilty Gear Strive",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "venus-vacation-prism-dead-or-alive-xtreme",
+      "canonicalTitle": "Venus Vacation Prism: Dead or Alive Xtreme",
+      "indexId": "6275",
+      "indexTitle": "Venus Vacation PRISM DEAD OR ALIVE Xtreme",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bleach-rebirth-of-souls",
+      "canonicalTitle": "BLEACH Rebirth of Souls",
+      "indexId": "6274",
+      "indexTitle": "BLEACH Rebirth of Souls Ultimate Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "gundam-breaker-4",
+      "canonicalTitle": "Gundam Breaker 4",
+      "indexId": "6272",
+      "indexTitle": "Gundam Breaker 4",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "evil-west",
+      "canonicalTitle": "Evil West",
+      "indexId": "6269",
+      "indexTitle": "Evil West",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hatsujou-sprinkle-5ccc4bcb",
+      "canonicalTitle": "Hatsujou Sprinkle",
+      "indexId": "6268",
+      "indexTitle": "Hatsujou Sprinkle",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "life-is-strange-true-colors",
+      "canonicalTitle": "Life is Strange True Colors",
+      "indexId": "6266",
+      "indexTitle": "Life is Strange True Colors",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tony-hawks-pro-skater-1-2",
+      "canonicalTitle": "Tony Hawk’s Pro Skater 1 + 2",
+      "indexId": "6264",
+      "indexTitle": "Tony Hawks Pro Skater 1 + 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ghostbusters-spirits-unleashed",
+      "canonicalTitle": "Ghostbusters: Spirits Unleashed",
+      "indexId": "6263",
+      "indexTitle": "Ghostbusters Spirits Unleashed",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tiny-tinas-wonderlands",
+      "canonicalTitle": "Tiny Tina’s Wonderlands",
+      "indexId": "6261",
+      "indexTitle": "Tiny Tinas Wonderlands",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "f1-manager-2022",
+      "canonicalTitle": "F1 Manager 2022",
+      "indexId": "6260",
+      "indexTitle": "F1 Manager 2022",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-dark-pictures-anthology-little-hope",
+      "canonicalTitle": "The Dark Pictures Anthology Little Hope",
+      "indexId": "6259",
+      "indexTitle": "The Dark Pictures Anthology Little Hope",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "little-big-adventure-twinsens-quest",
+      "canonicalTitle": "Little Big Adventure: Twinsen’s Quest",
+      "indexId": "6256",
+      "indexTitle": "Little Big Adventure Twinsens Quest",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "avatar-the-last-airbender-quest-for-balance",
+      "canonicalTitle": "Avatar The Last Airbender Quest for Balance",
+      "indexId": "6254",
+      "indexTitle": "Avatar The Last Airbender Quest for Balance",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "raiden-iii-x-mikado-maniax",
+      "canonicalTitle": "Raiden III x MIKADO MANIAX",
+      "indexId": "6253",
+      "indexTitle": "Raiden III x MIKADO MANIAX",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "like-a-dragon-ishin",
+      "canonicalTitle": "Like A Dragon Ishin",
+      "indexId": "6248",
+      "indexTitle": "Like A Dragon Ishin Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-knight-witch",
+      "canonicalTitle": "The Knight Witch",
+      "indexId": "6246",
+      "indexTitle": "The Knight Witch",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "metal-slug-tactics",
+      "canonicalTitle": "Metal Slug Tactics",
+      "indexId": "6244",
+      "indexTitle": "Metal Slug Tactics",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nhl-23",
+      "canonicalTitle": "NHL 23",
+      "indexId": "6242",
+      "indexTitle": "NHL 23",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "blood-bowl-3",
+      "canonicalTitle": "Blood Bowl 3",
+      "indexId": "6241",
+      "indexTitle": "Blood Bowl 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "space-hulk-deathwing",
+      "canonicalTitle": "Space Hulk Deathwing",
+      "indexId": "6239",
+      "indexTitle": "Space Hulk Deathwing Enhanced Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tails-of-iron",
+      "canonicalTitle": "Tails of Iron",
+      "indexId": "6234",
+      "indexTitle": "Tails of Iron",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "f1-24",
+      "canonicalTitle": "F1 24",
+      "indexId": "6227",
+      "indexTitle": "F1 24",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "in-nightmare",
+      "canonicalTitle": "In Nightmare",
+      "indexId": "6225",
+      "indexTitle": "In Nightmare",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "disgaea-4-complete",
+      "canonicalTitle": "Disgaea 4 Complete+",
+      "indexId": "6224",
+      "indexTitle": "Disgaea 4 Complete Plus",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "deep-rock-galactic",
+      "canonicalTitle": "Deep Rock Galactic",
+      "indexId": "6209",
+      "indexTitle": "Deep Rock Galactic Ultimate Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nascar-arcade-rush",
+      "canonicalTitle": "NASCAR Arcade Rush",
+      "indexId": "6208",
+      "indexTitle": "NASCAR Arcade Rush",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "evil-inside",
+      "canonicalTitle": "Evil Inside",
+      "indexId": "6207",
+      "indexTitle": "Evil Inside",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "like-a-dragon-pirate-yakuza-in-hawaii",
+      "canonicalTitle": "Like a Dragon: Pirate Yakuza in Hawaii",
+      "indexId": "6202",
+      "indexTitle": "Like a Dragon Pirate Yakuza in Hawaii Digital Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-legend-of-heroes-trails-through-daybreak-ii",
+      "canonicalTitle": "The Legend of Heroes: Trails through Daybreak II",
+      "indexId": "6201",
+      "indexTitle": "The Legend of Heroes Trails through Daybreak 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-dark-pictures-anthology-house-of-ashes",
+      "canonicalTitle": "The Dark Pictures Anthology House of Ashes",
+      "indexId": "6198",
+      "indexTitle": "The Dark Pictures Anthology House of Ashes",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "under-night-in-birth-2-sysceles",
+      "canonicalTitle": "Under Night In Birth 2 SysCeles",
+      "indexId": "6195",
+      "indexTitle": "Under Night In Birth II Sys Celes",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "corpse-party-11e5e505",
+      "canonicalTitle": "Corpse Party",
+      "indexId": "6192",
+      "indexTitle": "Corpse Party",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nobody-saves-the-world",
+      "canonicalTitle": "Nobody Saves the World",
+      "indexId": "6190",
+      "indexTitle": "Nobody Saves The World",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "not-for-broadcast-vr",
+      "canonicalTitle": "Not For Broadcast: VR",
+      "indexId": "6175",
+      "indexTitle": "Not For Broadcast VR",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "creed-rise-to-glorytm",
+      "canonicalTitle": "Creed: Rise to Glory™",
+      "indexId": "6173",
+      "indexTitle": "Creed Rise To Glory",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "the-eternal-castle",
       "canonicalTitle": "The Eternal Castle",
       "indexId": "6172",
       "indexTitle": "The Eternal Castle [Remastered]",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "death-s-door",
+      "canonicalTitle": "Death's Door",
+      "indexId": "6158",
+      "indexTitle": "Deaths Door",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "chernobylite",
+      "canonicalTitle": "Chernobylite",
+      "indexId": "6156",
+      "indexTitle": "Chernobylite",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "floral-flowlove-40101cd1",
+      "canonicalTitle": "Floral Flowlove",
+      "indexId": "6155",
+      "indexTitle": "Floral Flowlove",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "oxide-room-104",
+      "canonicalTitle": "Oxide Room 104",
+      "indexId": "6154",
+      "indexTitle": "Oxide Room 104",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "l-a-noire",
+      "canonicalTitle": "L.A. Noire",
+      "indexId": "6151",
+      "indexTitle": "LA Noire",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "madden-nfl-23",
+      "canonicalTitle": "Madden NFL 23",
+      "indexId": "6148",
+      "indexTitle": "Madden NFL 23",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-lego-ninjago-movie-video-game",
+      "canonicalTitle": "The LEGO® NINJAGO® Movie Video Game",
+      "indexId": "6146",
+      "indexTitle": "The LEGO Ninjago Movie Videogame",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "unknown-9-awakening",
+      "canonicalTitle": "Unknown 9 Awakening",
+      "indexId": "6145",
+      "indexTitle": "Unknown 9 Awakening",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-walking-dead-saints-sinners-chapter-2-retribution",
+      "canonicalTitle": "The Walking Dead: Saints & Sinners – Chapter 2: Retribution",
+      "indexId": "6143",
+      "indexTitle": "The Walking Dead Saints and Sinners Chapter 2 Retribution",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "atomic-heart",
+      "canonicalTitle": "Atomic Heart",
+      "indexId": "6140",
+      "indexTitle": "Atomic Heart Premium Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "harvest-moon-the-winds-of-anthos",
+      "canonicalTitle": "Harvest Moon: The Winds of Anthos",
+      "indexId": "6139",
+      "indexTitle": "Harvest Moon The winds of Anthos",
       "platform": "ps4"
     },
     {
@@ -91,6 +1858,69 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "syphon-filter-logans-shadow",
+      "canonicalTitle": "Syphon Filter: Logan’s Shadow",
+      "indexId": "6132",
+      "indexTitle": "Syphon Filter Logans Shadow",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "puzzle-bobble-3d-vacation-odyssey",
+      "canonicalTitle": "Puzzle Bobble 3D Vacation Odyssey",
+      "indexId": "6130",
+      "indexTitle": "Puzzle Bobble 3D Vacation Odyssey",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "doom-3-vr",
+      "canonicalTitle": "Doom 3 VR",
+      "indexId": "6128",
+      "indexTitle": "DOOM 3 VR Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "raspberry-cube-3c9cd35d",
+      "canonicalTitle": "Raspberry Cube",
+      "indexId": "6116",
+      "indexTitle": "Raspberry Cube",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "neva",
+      "canonicalTitle": "Neva",
+      "indexId": "6114",
+      "indexTitle": "Neva",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "aaa-dynamic-scenes",
+      "canonicalTitle": "AAA Dynamic Scenes",
+      "indexId": "6112",
+      "indexTitle": "AAA Dynamic Scenes",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "monster-jam-showdown",
+      "canonicalTitle": "Monster Jam Showdown",
+      "indexId": "6110",
+      "indexTitle": "Monster Jam Showdown",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "disney-epic-mickey-rebrushed",
+      "canonicalTitle": "Disney Epic Mickey: Rebrushed",
+      "indexId": "6106",
+      "indexTitle": "Disney Epic Mickey Rebrushed",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "you-suck-at-parking",
+      "canonicalTitle": "You Suck at Parking",
+      "indexId": "6105",
+      "indexTitle": "You Suck At Parking",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "pro-evolution-soccer-2015",
       "canonicalTitle": "Pro Evolution Soccer 2015",
       "indexId": "6104",
@@ -98,10 +1928,318 @@
       "platform": "ps4"
     },
     {
-      "canonicalGameId": "sid-meier-s-civilization-vii",
-      "canonicalTitle": "Sid Meier's Civilization VII",
+      "canonicalGameId": "yo-kai-watch-4",
+      "canonicalTitle": "Yo kai Watch 4++",
+      "indexId": "6095",
+      "indexTitle": "Yo kai Watch 4 Plus Plus",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "asterix-and-obelix-slap-them-all",
+      "canonicalTitle": "Asterix and Obelix Slap Them All",
+      "indexId": "6093",
+      "indexTitle": "Asterix and Obelix Slap Them All",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tunic",
+      "canonicalTitle": "Tunic",
+      "indexId": "6087",
+      "indexTitle": "Tunic",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dishonored-death-of-the-outsidertm",
+      "canonicalTitle": "Dishonored®: Death of the Outsider™",
+      "indexId": "6086",
+      "indexTitle": "Dishonored Death of The Outsider",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-stanley-parable-ultra-deluxe",
+      "canonicalTitle": "The Stanley Parable Ultra Deluxe",
+      "indexId": "6080",
+      "indexTitle": "The Stanley Parable Ultra Deluxe",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "quake",
+      "canonicalTitle": "Quake",
+      "indexId": "6079",
+      "indexTitle": "Quake",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "trials-risingtm",
+      "canonicalTitle": "Trials Rising™",
+      "indexId": "6078",
+      "indexTitle": "Trials Rising",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-legend-of-heroes-trails-to-azure",
+      "canonicalTitle": "The Legend of Heroes: Trails to Azure",
+      "indexId": "6071",
+      "indexTitle": "The Legend of Heroes Trails to Azure",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "transformers-earthspark-expedition",
+      "canonicalTitle": "Transformers Earthspark Expedition",
+      "indexId": "6065",
+      "indexTitle": "Transformers Earthspark Expedition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-ascent",
+      "canonicalTitle": "The Ascent",
+      "indexId": "6062",
+      "indexTitle": "The Ascent",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-long-dark",
+      "canonicalTitle": "The Long Dark",
+      "indexId": "6061",
+      "indexTitle": "The Long Dark",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dolmen",
+      "canonicalTitle": "Dolmen",
+      "indexId": "6058",
+      "indexTitle": "DOLMEN",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bloodrayne-2-revamped",
+      "canonicalTitle": "BloodRayne 2: ReVamped",
+      "indexId": "6056",
+      "indexTitle": "BloodRayne 2 ReVamped",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "cobra-kai-2-dojos-rising",
+      "canonicalTitle": "Cobra Kai 2 Dojos Rising",
+      "indexId": "6044",
+      "indexTitle": "Cobra Kai 2 Dojos Rising",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pac-mantm-championship-edition-2-arcade-game-seriestm",
+      "canonicalTitle": "PAC-MAN™ Championship Edition 2 + Arcade Game Series™",
+      "indexId": "6036",
+      "indexTitle": "Pac Man Championship Edition 2 + Arcade Game Series",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ghost-song",
+      "canonicalTitle": "Ghost Song",
+      "indexId": "6033",
+      "indexTitle": "Ghost Song",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "demoniaca-everlasting-night",
+      "canonicalTitle": "Demoniaca: Everlasting Night",
+      "indexId": "6029",
+      "indexTitle": "Demoniaca Everlasting Night",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "marsupilami-hoobadventure",
+      "canonicalTitle": "Marsupilami: Hoobadventure",
+      "indexId": "6028",
+      "indexTitle": "Marsupilami Hoobadventure",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "looney-tunes-wacky-world-of-sports",
+      "canonicalTitle": "Looney Tunes Wacky World of Sports",
+      "indexId": "6026",
+      "indexTitle": "Looney Tunes Wacky World of Sports",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-dungeon-of-naheulbeuk-the-amulet-of-chaos",
+      "canonicalTitle": "The Dungeon of Naheulbeuk The Amulet of Chaos",
+      "indexId": "6025",
+      "indexTitle": "The Dungeon of Naheulbeuk The Amulet of Chaos",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "far-cry-3-blood-dragon",
+      "canonicalTitle": "Far Cry® 3 Blood Dragon",
+      "indexId": "6024",
+      "indexTitle": "Far Cry 3 Blood Dragon Classic Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "teenage-mutant-ninja-turtles-mutants-unleashed",
+      "canonicalTitle": "Teenage Mutant Ninja Turtles: Mutants Unleashed",
+      "indexId": "6023",
+      "indexTitle": "Teenage Mutant Ninja Turtles Mutants Unleashed",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "lego-star-warstm-the-force-awakens",
+      "canonicalTitle": "LEGO® STAR WARS™: The Force Awakens",
+      "indexId": "6020",
+      "indexTitle": "LEGO Star Wars The Force Awakens",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "super-monkey-ball-banana-mania",
+      "canonicalTitle": "Super Monkey Ball Banana Mania",
+      "indexId": "6017",
+      "indexTitle": "Super Monkey Ball Banana Mania",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "paleo-pines",
+      "canonicalTitle": "Paleo Pines",
+      "indexId": "6016",
+      "indexTitle": "Paleo Pines",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "samurai-maiden",
+      "canonicalTitle": "Samurai Maiden",
+      "indexId": "6003",
+      "indexTitle": "Samurai Maiden",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hello-neighbor-2",
+      "canonicalTitle": "Hello Neighbor 2",
+      "indexId": "6002",
+      "indexTitle": "Hello Neighbor 2 Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "demon-slayer-kimetsu-no-yaiba-the-hinokami-chronicles-2",
+      "canonicalTitle": "Demon Slayer: Kimetsu no Yaiba – The Hinokami Chronicles 2",
+      "indexId": "6001",
+      "indexTitle": "Demon Slayer Kimetsu no Yaiba The Hinokami Chronicles 2 Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mister-mosquito",
+      "canonicalTitle": "Mister Mosquito",
+      "indexId": "5995",
+      "indexTitle": "Mister Mosquito",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sid-meiers-civilization-vii",
+      "canonicalTitle": "Sid Meier’s Civilization VII",
       "indexId": "5986",
       "indexTitle": "Sid Meiers Civilization 7",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "funko-fusion",
+      "canonicalTitle": "Funko Fusion",
+      "indexId": "5984",
+      "indexTitle": "Funko Fusion",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "zorro-the-chronicles",
+      "canonicalTitle": "Zorro: The Chronicles",
+      "indexId": "5983",
+      "indexTitle": "Zorro The Chronicles",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "balatro",
+      "canonicalTitle": "Balatro",
+      "indexId": "5981",
+      "indexTitle": "Balatro",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "unpacking",
+      "canonicalTitle": "Unpacking",
+      "indexId": "5979",
+      "indexTitle": "Unpacking",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "charon-s-staircase",
+      "canonicalTitle": "Charon's Staircase",
+      "indexId": "5978",
+      "indexTitle": "Charons Staircase",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tad-the-lost-explorer",
+      "canonicalTitle": "Tad the Lost Explorer",
+      "indexId": "5976",
+      "indexTitle": "Tad The Lost Explorer",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "timesplitters",
+      "canonicalTitle": "TimeSplitters",
+      "indexId": "5972",
+      "indexTitle": "TimeSplitters",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "turbo-overkill",
+      "canonicalTitle": "Turbo Overkill",
+      "indexId": "5970",
+      "indexTitle": "Turbo Overkill",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ninja-gaiden-ragebound",
+      "canonicalTitle": "NINJA GAIDEN: Ragebound",
+      "indexId": "5959",
+      "indexTitle": "Ninja Gaiden Ragebound",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bendy-and-the-dark-revival",
+      "canonicalTitle": "Bendy and The Dark Revival",
+      "indexId": "5952",
+      "indexTitle": "Bendy and The Dark Revival",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "alfred-hitchcock-vertigo",
+      "canonicalTitle": "Alfred Hitchcock: Vertigo",
+      "indexId": "5943",
+      "indexTitle": "Alfred Hitchcock Vertigo",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "cladun-x3",
+      "canonicalTitle": "Cladun X3",
+      "indexId": "5940",
+      "indexTitle": "Cladun X3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "puzzmix",
+      "canonicalTitle": "PuzzMiX",
+      "indexId": "5934",
+      "indexTitle": "PuzzMix",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "shin-hayarigami-3-4a88adcb",
+      "canonicalTitle": "Shin Hayarigami 3",
+      "indexId": "5933",
+      "indexTitle": "Shin Hayarigami 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tour-de-france-2023",
+      "canonicalTitle": "Tour de France 2023",
+      "indexId": "5928",
+      "indexTitle": "Tour de France 2023",
       "platform": "ps4"
     },
     {
@@ -112,10 +2250,500 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "skautfold-into-the-fray",
+      "canonicalTitle": "Skautfold: Into the Fray",
+      "indexId": "5924",
+      "indexTitle": "Skautfold Into The Fray",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "suikoden-i-ii-hd-remaster-gate-rune-and-dunan-unification-wars",
+      "canonicalTitle": "Suikoden I & II HD Remaster: Gate Rune and Dunan Unification Wars",
+      "indexId": "5922",
+      "indexTitle": "Suikoden I&II HD Remaster Gate Rune and Dunan Unification Wars",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nikoderiko-the-magical-world-directors-cut",
+      "canonicalTitle": "Nikoderiko The Magical World Directors Cut",
+      "indexId": "5920",
+      "indexTitle": "Nikoderiko The Magical World Directors Cut",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "endless-dungeon",
+      "canonicalTitle": "ENDLESS Dungeon",
+      "indexId": "5918",
+      "indexTitle": "Endless Dungeon",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "medievil-ii",
+      "canonicalTitle": "MediEvil II",
+      "indexId": "5912",
+      "indexTitle": "MediEvil 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "warhammer-40-000-boltgun",
+      "canonicalTitle": "Warhammer 40,000: Boltgun",
+      "indexId": "5907",
+      "indexTitle": "Warhammer 40000 Boltgun",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "freddy-spaghetti",
+      "canonicalTitle": "Freddy Spaghetti",
+      "indexId": "5904",
+      "indexTitle": "Freddy Spaghetti",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "train-sim-world-5",
+      "canonicalTitle": "Train Sim World 5",
+      "indexId": "5901",
+      "indexTitle": "Train Sim World 5",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "granblue-fantasy-versus-rising",
+      "canonicalTitle": "Granblue Fantasy Versus: Rising",
+      "indexId": "5900",
+      "indexTitle": "Granblue Fantasy Versus Rising Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "system-shock",
+      "canonicalTitle": "System Shock",
+      "indexId": "5899",
+      "indexTitle": "System Shock",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "farming-simulator-22",
+      "canonicalTitle": "Farming Simulator 22",
+      "indexId": "5897",
+      "indexTitle": "Farming Simulator 22",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ape-escape",
+      "canonicalTitle": "Ape Escape",
+      "indexId": "5896",
+      "indexTitle": "Ape Escape",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bang-on-balls-chronicles",
+      "canonicalTitle": "Bang-On Balls: Chronicles",
+      "indexId": "5887",
+      "indexTitle": "Bang On Balls Chronicles",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "we-love-katamari-reroll-royal-reverie",
+      "canonicalTitle": "We Love Katamari Reroll + Royal Reverie",
+      "indexId": "5884",
+      "indexTitle": "We Love Katamari REROLL+ Royal Reverie",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ape-escape-academy",
+      "canonicalTitle": "Ape Escape Academy",
+      "indexId": "5883",
+      "indexTitle": "Ape Escape Academy",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ape-escape-on-the-loose",
+      "canonicalTitle": "Ape Escape: On the Loose",
+      "indexId": "5882",
+      "indexTitle": "Ape Escape On The Loose",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ape-academy-2",
+      "canonicalTitle": "Ape Academy 2",
+      "indexId": "5880",
+      "indexTitle": "Ape Academy 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "achilles-legends-untold",
+      "canonicalTitle": "Achilles: Legends Untold",
+      "indexId": "5878",
+      "indexTitle": "Achilles Legends Untold",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-wars-rebel-assault-ii-the-hidden-empire",
+      "canonicalTitle": "Star Wars: Rebel Assault II — The Hidden Empire",
+      "indexId": "5877",
+      "indexTitle": "Star Wars Rebel Assault 2 The Hidden Empire",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mobile-suit-gundam-battle-operation-code-fairy",
+      "canonicalTitle": "Mobile Suit Gundam Battle Operation Code Fairy",
+      "indexId": "5876",
+      "indexTitle": "Mobile Suit Gundam Battle Operation Code Fairy",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "horizon-chase-2",
+      "canonicalTitle": "Horizon Chase 2",
+      "indexId": "5875",
+      "indexTitle": "Horizon Chase 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "vampire-survivors",
+      "canonicalTitle": "Vampire Survivors",
+      "indexId": "5874",
+      "indexTitle": "Vampire Survivors",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "jeanne-d-arc",
+      "canonicalTitle": "Jeanne d'Arc",
+      "indexId": "5871",
+      "indexTitle": "Jeanne DArc",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tony-hawks-pro-skater-3-4",
+      "canonicalTitle": "Tony Hawk’s Pro Skater 3 + 4",
+      "indexId": "5867",
+      "indexTitle": "Tony Hawks Pro Skater 3 + 4",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "siren",
+      "canonicalTitle": "Siren",
+      "indexId": "5866",
+      "indexTitle": "Siren",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "patapon-3",
+      "canonicalTitle": "Patapon 3",
+      "indexId": "5864",
+      "indexTitle": "Patapon 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "daxter",
+      "canonicalTitle": "Daxter",
+      "indexId": "5863",
+      "indexTitle": "Daxter",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "afterimage",
+      "canonicalTitle": "Afterimage",
+      "indexId": "5861",
+      "indexTitle": "Afterimage",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "secret-agent-clank",
+      "canonicalTitle": "Secret Agent Clank",
+      "indexId": "5856",
+      "indexTitle": "Secret Agent Clank",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-wars-the-clone-wars",
+      "canonicalTitle": "Star Wars: The Clone Wars",
+      "indexId": "5852",
+      "indexTitle": "Star Wars The Clone Wars",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dino-crisis",
+      "canonicalTitle": "Dino Crisis",
+      "indexId": "5851",
+      "indexTitle": "Dino Crisis",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "slitterhead",
+      "canonicalTitle": "Slitterhead",
+      "indexId": "5850",
+      "indexTitle": "Slitterhead",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "disney-pixar-buzz-lightyear-of-star-command",
+      "canonicalTitle": "Disney Pixar Buzz Lightyear of Star Command",
+      "indexId": "5848",
+      "indexTitle": "Disney Pixar Buzz Lightyear of Star Command",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "indiana-jones-and-the-staff-of-kings",
+      "canonicalTitle": "Indiana Jones and the Staff of Kings",
+      "indexId": "5847",
+      "indexTitle": "Indiana Jones and The Staff of Kings",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-wars-demolition",
+      "canonicalTitle": "Star Wars: Demolition",
+      "indexId": "5845",
+      "indexTitle": "Star Wars Demolition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ghosthunter",
+      "canonicalTitle": "Ghosthunter",
+      "indexId": "5842",
+      "indexTitle": "Ghosthunter",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "shadows-of-the-damned-hella-remastered",
+      "canonicalTitle": "Shadows of The Damned Hella Remastered",
+      "indexId": "5840",
+      "indexTitle": "Shadows of The Damned Hella Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "aikano-yukizora-no-triangle-8b2e8522",
+      "canonicalTitle": "Aikano: Yukizora no Triangle",
+      "indexId": "5838",
+      "indexTitle": "Aikano Yukizora no Triangle",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-warstm-battlefront-classic-collection",
+      "canonicalTitle": "STAR WARS™ Battlefront Classic Collection",
+      "indexId": "5837",
+      "indexTitle": "Star Wars Battlefront Classic Collection",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "grounded",
+      "canonicalTitle": "Grounded",
+      "indexId": "5836",
+      "indexTitle": "Grounded",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "coffee-talk-episode-2-hibiscus-butterfly",
+      "canonicalTitle": "Coffee Talk Episode 2: Hibiscus & Butterfly",
+      "indexId": "5831",
+      "indexTitle": "Coffee Talk Episode 2 Hibiscus and Butterfly",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sonic-x-shadow-generations",
+      "canonicalTitle": "Sonic X Shadow Generations",
+      "indexId": "5827",
+      "indexTitle": "Sonic X Shadow Generations Digital Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "disgaea-6-complete",
+      "canonicalTitle": "Disgaea 6 Complete",
+      "indexId": "5821",
+      "indexTitle": "Disgaea 6 Complete",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "grimgrimoire-oncemore",
+      "canonicalTitle": "GrimGrimoire OnceMore",
+      "indexId": "5813",
+      "indexTitle": "GrimGrimoire OnceMore",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-king-of-fighters-xv",
+      "canonicalTitle": "The King of Fighters XV",
+      "indexId": "5801",
+      "indexTitle": "The King of Fighters XV",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "battlefieldtm-hardline",
+      "canonicalTitle": "Battlefield™ Hardline",
+      "indexId": "5799",
+      "indexTitle": "Battlefield Hardline",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nba-2k25",
+      "canonicalTitle": "NBA 2K25",
+      "indexId": "5796",
+      "indexTitle": "NBA 2K25",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "wordhunterstm",
+      "canonicalTitle": "Wordhunters™",
+      "indexId": "5795",
+      "indexTitle": "Wordhunters",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "matterfalltm",
+      "canonicalTitle": "Matterfall™",
+      "indexId": "5792",
+      "indexTitle": "Matterfall",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "marvel-s-guardians-of-the-galaxy",
+      "canonicalTitle": "Marvel's Guardians of the Galaxy",
+      "indexId": "5791",
+      "indexTitle": "Marvels Guardians of The Galaxy",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pac-man-world-re-pac",
+      "canonicalTitle": "PAC-MAN WORLD Re-PAC",
+      "indexId": "5789",
+      "indexTitle": "Pac Man World Re PAC",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nine-sols",
+      "canonicalTitle": "Nine Sols",
+      "indexId": "5788",
+      "indexTitle": "Nine Sols",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "knowledge-is-powertm-decades",
+      "canonicalTitle": "Knowledge is Power™: Decades",
+      "indexId": "5786",
+      "indexTitle": "Knowledge is Power Decades",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "heavenly-bodies",
+      "canonicalTitle": "Heavenly Bodies",
+      "indexId": "5784",
+      "indexTitle": "Heavenly Bodies",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bugsnax",
+      "canonicalTitle": "Bugsnax",
+      "indexId": "5782",
+      "indexTitle": "Bugsnax",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "retrorealms-double-feature-halloween-and-ash-vs-evil-dead",
+      "canonicalTitle": "RetroRealms Double Feature: Halloween and Ash vs Evil Dead",
+      "indexId": "5781",
+      "indexTitle": "RetroRealms Double Feature Halloween and Ash vs Evil Dead",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "resident-evil",
+      "canonicalTitle": "Resident Evil®",
+      "indexId": "5779",
+      "indexTitle": "Resident Evil HD Remaster",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "south-parktm-the-fractured-but-wholetm",
+      "canonicalTitle": "South Park™: The Fractured but Whole™",
+      "indexId": "5776",
+      "indexTitle": "South Park The Fractured But Whole",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "demon-slayer-kimetsu-no-yaiba-the-hinokami-chronicles",
+      "canonicalTitle": "Demon Slayer: Kimetsu no Yaiba – The Hinokami Chronicles",
+      "indexId": "5772",
+      "indexTitle": "Demon Slayer Kimetsu no Yaiba The Hinokami Chronicles",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-legend-of-nayuta-boundless-trails-9190d82e",
+      "canonicalTitle": "The Legend of Nayuta: Boundless Trails",
+      "indexId": "5762",
+      "indexTitle": "The Legend of Nayuta Boundless Trails",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "batmantm-arkham-vr",
+      "canonicalTitle": "Batman™: Arkham VR",
+      "indexId": "5756",
+      "indexTitle": "Batman Arkham VR",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "maneater",
+      "canonicalTitle": "Maneater",
+      "indexId": "5753",
+      "indexTitle": "Maneater",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "cricket-24",
+      "canonicalTitle": "Cricket 24",
+      "indexId": "5751",
+      "indexTitle": "Cricket 24",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "monster-energy-supercross-the-official-videogame-6",
+      "canonicalTitle": "Monster Energy Supercross – The Official Videogame 6",
+      "indexId": "5750",
+      "indexTitle": "Monster Energy Supercross The Official Videogame 6",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-legend-of-heroes-trails-into-reverie",
+      "canonicalTitle": "The Legend of Heroes: Trails into Reverie",
+      "indexId": "5748",
+      "indexTitle": "The Legend of Heroes Trails Into Reverie",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "disco-elysium-the-final-cut",
+      "canonicalTitle": "Disco Elysium The Final Cut",
+      "indexId": "5745",
+      "indexTitle": "Disco Elysium The Final Cut",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "prince-of-persia-the-lost-crown",
+      "canonicalTitle": "Prince of Persia: The Lost Crown",
+      "indexId": "5742",
+      "indexTitle": "Prince of Persia The Lost Crown Complete Edition",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "shenmue-ii",
       "canonicalTitle": "Shenmue II",
       "indexId": "5741",
       "indexTitle": "Shenmue 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "cult-of-the-lamb",
+      "canonicalTitle": "Cult Of The Lamb",
+      "indexId": "5735",
+      "indexTitle": "Cult of The Lamb",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "shadow-of-the-ninja-reborn",
+      "canonicalTitle": "Shadow of the Ninja: Reborn",
+      "indexId": "5734",
+      "indexTitle": "Shadow of The Ninja Reborn",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hot-wheels-monster-trucks-stunt-mayhem",
+      "canonicalTitle": "Hot Wheels Monster Trucks Stunt Mayhem",
+      "indexId": "5733",
+      "indexTitle": "Hot Wheels Monster Trucks Stunt Mayhem",
       "platform": "ps4"
     },
     {
@@ -126,10 +2754,241 @@
       "platform": "ps4"
     },
     {
-      "canonicalGameId": "senua-s-saga-hellblade-ii",
-      "canonicalTitle": "Senua's Saga: Hellblade II",
-      "indexId": "5714",
-      "indexTitle": "Senuas Saga Hellblade 2 [HomeBrew]",
+      "canonicalGameId": "raiden-iv-x-mikado-remix",
+      "canonicalTitle": "Raiden IV x Mikado Remix",
+      "indexId": "5721",
+      "indexTitle": "Raiden IV x Mikado Remix",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "romancing-saga-2-revenge-of-the-seven",
+      "canonicalTitle": "Romancing SaGa 2 Revenge of The Seven",
+      "indexId": "5720",
+      "indexTitle": "Romancing SaGa 2 Revenge of The Seven",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "blazing-strike",
+      "canonicalTitle": "Blazing Strike",
+      "indexId": "5719",
+      "indexTitle": "Blazing Strike",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dragon-agetm-inquisition",
+      "canonicalTitle": "Dragon Age™: Inquisition",
+      "indexId": "5711",
+      "indexTitle": "Dragon Age Inquisition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "double-dragon-gaiden-rise-of-the-dragons",
+      "canonicalTitle": "Double Dragon Gaiden: Rise of the Dragons",
+      "indexId": "5710",
+      "indexTitle": "Double Dragon Gaiden Rise of The Dragons",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "death-end-re-quest",
+      "canonicalTitle": "Death end re;Quest",
+      "indexId": "5706",
+      "indexTitle": "Death End reQuest",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "minecraft-legends",
+      "canonicalTitle": "Minecraft Legends",
+      "indexId": "5705",
+      "indexTitle": "Minecraft Legends",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tomb-raider-i-iii",
+      "canonicalTitle": "Tomb Raider I-III",
+      "indexId": "5701",
+      "indexTitle": "Tomb Raider I-III Remastered Starring Lara Croft",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pixeljunktm-monsters-2",
+      "canonicalTitle": "PixelJunk™ Monsters 2",
+      "indexId": "5697",
+      "indexTitle": "PixelJunk Monsters 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tintin-reporter-cigars-of-the-pharaoh",
+      "canonicalTitle": "Tintin Reporter - Cigars of the Pharaoh",
+      "indexId": "5694",
+      "indexTitle": "Tintin Reporter Cigars of The Pharaoh",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hot-wheels-unleashed-2-turbocharged",
+      "canonicalTitle": "Hot Wheels Unleashed 2 Turbocharged",
+      "indexId": "5690",
+      "indexTitle": "Hot Wheels Unleashed 2 Turbocharged",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "slay-the-princess-the-pristine-cut",
+      "canonicalTitle": "Slay the Princess: The Pristine Cut",
+      "indexId": "5687",
+      "indexTitle": "Slay The Princess The Pristine Cut",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dolphin-spirit-ocean-mission",
+      "canonicalTitle": "Dolphin Spirit Ocean Mission",
+      "indexId": "5686",
+      "indexTitle": "Dolphin Spirit Ocean Mission",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "oxenfree-ii-lost-signals",
+      "canonicalTitle": "OXENFREE II: Lost Signals",
+      "indexId": "5685",
+      "indexTitle": "Oxenfree 2 Lost Signals",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "paw-patrol-grand-prix",
+      "canonicalTitle": "PAW Patrol Grand Prix",
+      "indexId": "5676",
+      "indexTitle": "PAW Patrol Grand Prix",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "teenage-mutant-ninja-turtles-arcade-wrath-of-the-mutants",
+      "canonicalTitle": "Teenage Mutant Ninja Turtles Arcade Wrath of The Mutants",
+      "indexId": "5670",
+      "indexTitle": "Teenage Mutant Ninja Turtles Arcade Wrath of The Mutants",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-suicide-of-rachel-foster",
+      "canonicalTitle": "The Suicide of Rachel Foster",
+      "indexId": "5669",
+      "indexTitle": "The Suicide of Rachel Foster",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dragon-quest-x-rise-of-the-five-tribes-offline",
+      "canonicalTitle": "Dragon Quest X Rise of the Five Tribes Offline",
+      "indexId": "5668",
+      "indexTitle": "Dragon Quest X Rise of The Five Tribes Offline",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "unicorn-overlord",
+      "canonicalTitle": "Unicorn Overlord",
+      "indexId": "5667",
+      "indexTitle": "Unicorn Overlord",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "transformers-galactic-trials",
+      "canonicalTitle": "Transformers: Galactic Trials",
+      "indexId": "5666",
+      "indexTitle": "Transformers Galactic Trials",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "front-mission-1st-remake",
+      "canonicalTitle": "Front Mission 1st: Remake",
+      "indexId": "5663",
+      "indexTitle": "Front Mission 1st Remake",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "octopath-traveler-ii",
+      "canonicalTitle": "OCTOPATH TRAVELER II",
+      "indexId": "5661",
+      "indexTitle": "Octopath Traveler 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-wars-jedi-survivor",
+      "canonicalTitle": "Star Wars Jedi: Survivor",
+      "indexId": "5660",
+      "indexTitle": "Star Wars Jedi Survivor",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "spongebob-squarepantstm-the-patrick-star-game",
+      "canonicalTitle": "SpongeBob SquarePants™: The Patrick Star Game",
+      "indexId": "5659",
+      "indexTitle": "SpongeBob SquarePants The Patrick Star Game",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "matchbox-driving-adventures",
+      "canonicalTitle": "Matchbox Driving Adventures",
+      "indexId": "5658",
+      "indexTitle": "Matchbox Driving Adventures",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "aew-fight-forever",
+      "canonicalTitle": "AEW Fight Forever",
+      "indexId": "5656",
+      "indexTitle": "AEW Fight Forever",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "clive-n-wrench",
+      "canonicalTitle": "Clive N Wrench",
+      "indexId": "5654",
+      "indexTitle": "Clive N Wrench",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nickelodeon-all-star-brawl-2",
+      "canonicalTitle": "Nickelodeon All Star Brawl 2",
+      "indexId": "5653",
+      "indexTitle": "Nickelodeon All Star Brawl 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "motogp-24",
+      "canonicalTitle": "MotoGP 24",
+      "indexId": "5651",
+      "indexTitle": "MotoGP 24",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-karate-kid-street-rumble",
+      "canonicalTitle": "The Karate Kid: Street Rumble",
+      "indexId": "5645",
+      "indexTitle": "The Karate Kid Street Rumble",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "port-royale-4",
+      "canonicalTitle": "Port Royale 4",
+      "indexId": "5642",
+      "indexTitle": "Port Royale 4",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "naruto-x-boruto-ultimate-ninja-storm-connections",
+      "canonicalTitle": "Naruto x Boruto: Ultimate Ninja Storm Connections",
+      "indexId": "5636",
+      "indexTitle": "Naruto x Boruto Ultimate Ninja Storm Connections Ultimate Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-last-stand-aftermath",
+      "canonicalTitle": "The Last Stand Aftermath",
+      "indexId": "5635",
+      "indexTitle": "The Last Stand Aftermath",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "teenage-mutant-ninja-turtles-shredders-revenge",
+      "canonicalTitle": "Teenage Mutant Ninja Turtles Shredders Revenge",
+      "indexId": "5633",
+      "indexTitle": "Teenage Mutant Ninja Turtles Shredders Revenge",
       "platform": "ps4"
     },
     {
@@ -140,10 +2999,850 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "five-nights-at-freddy-s-security-breach",
+      "canonicalTitle": "Five Nights at Freddy's: Security Breach",
+      "indexId": "5621",
+      "indexTitle": "Five Nights at Freddys Security Breach",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "gigabash",
+      "canonicalTitle": "GigaBash",
+      "indexId": "5617",
+      "indexTitle": "GigaBash",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "a-plague-tale-innocence",
+      "canonicalTitle": "A Plague Tale: Innocence",
+      "indexId": "5615",
+      "indexTitle": "A Plague Tale Innocence",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "s-t-a-l-k-e-r-legends-of-the-zone-trilogy",
+      "canonicalTitle": "S.T.A.L.K.E.R. Legends of The Zone Trilogy",
+      "indexId": "5614",
+      "indexTitle": "STALKER Legends of The Zone Trilogy",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "planet-coaster-console-edition",
+      "canonicalTitle": "Planet Coaster Console Edition",
+      "indexId": "5603",
+      "indexTitle": "Planet Coaster Console Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "atari-50-the-anniversary-celebration",
+      "canonicalTitle": "Atari 50 The Anniversary Celebration",
+      "indexId": "5601",
+      "indexTitle": "Atari 50 The Anniversary Celebration",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pac-man-museum",
+      "canonicalTitle": "PAC-MAN MUSEUM+",
+      "indexId": "5596",
+      "indexTitle": "Pac Man Museum Plus",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "topspin-2k25",
+      "canonicalTitle": "TopSpin 2K25",
+      "indexId": "5584",
+      "indexTitle": "TopSpin 2K25",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dredge",
+      "canonicalTitle": "DREDGE",
+      "indexId": "5579",
+      "indexTitle": "DREDGE",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "away-the-survival-series",
+      "canonicalTitle": "AWAY: The Survival Series",
+      "indexId": "5571",
+      "indexTitle": "AWAY The Survival Series",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "super-bomberman-r-2",
+      "canonicalTitle": "Super Bomberman R 2",
+      "indexId": "5570",
+      "indexTitle": "Super Bomberman R 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-simstm-4",
+      "canonicalTitle": "The Sims™ 4",
+      "indexId": "5567",
+      "indexTitle": "The Sims 4",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "resistance-retribution",
+      "canonicalTitle": "Resistance: Retribution",
+      "indexId": "5566",
+      "indexTitle": "Resistance Retribution",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "source-of-madness",
+      "canonicalTitle": "Source of Madness",
+      "indexId": "5565",
+      "indexTitle": "Source of Madness",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-eternal-cylinder",
+      "canonicalTitle": "The Eternal Cylinder",
+      "indexId": "5564",
+      "indexTitle": "The Eternal Cylinder",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pinball-fx",
+      "canonicalTitle": "Pinball FX",
+      "indexId": "5560",
+      "indexTitle": "Pinball FX",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "wild-armstm-3",
+      "canonicalTitle": "Wild Arms™ 3",
+      "indexId": "5559",
+      "indexTitle": "Wild Arms 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sonic-frontiers",
+      "canonicalTitle": "Sonic Frontiers",
+      "indexId": "5553",
+      "indexTitle": "Sonic Frontiers",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "metro-exodus",
+      "canonicalTitle": "Metro Exodus",
+      "indexId": "5551",
+      "indexTitle": "Metro Exodus Gold Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nhltm-19",
+      "canonicalTitle": "NHL™ 19",
+      "indexId": "5549",
+      "indexTitle": "NHL 19",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ea-sports-fc-24",
+      "canonicalTitle": "EA SPORTS FC 24",
+      "indexId": "5541",
+      "indexTitle": "EA Sports FC 24",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "solaris-offworld-combattm",
+      "canonicalTitle": "Solaris: Offworld Combat™",
+      "indexId": "5537",
+      "indexTitle": "Solaris Offworld Combat",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hunting-simulator-2",
+      "canonicalTitle": "Hunting Simulator 2",
+      "indexId": "5528",
+      "indexTitle": "Hunting Simulator 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dnf-duel",
+      "canonicalTitle": "DNF Duel",
+      "indexId": "5525",
+      "indexTitle": "DNF Duel",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "aeterna-noctis",
+      "canonicalTitle": "Aeterna Noctis",
+      "indexId": "5524",
+      "indexTitle": "Aeterna Noctis",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-last-faith",
+      "canonicalTitle": "The Last Faith",
+      "indexId": "5521",
+      "indexTitle": "The Last Faith",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "kao-the-kangaroo",
+      "canonicalTitle": "Kao The Kangaroo",
+      "indexId": "5520",
+      "indexTitle": "Kao The Kangaroo",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "powerwash-simulator",
+      "canonicalTitle": "PowerWash Simulator",
+      "indexId": "5516",
+      "indexTitle": "PowerWash Simulator",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "resident-evil-director-s-cut",
+      "canonicalTitle": "Resident Evil: Director's Cut",
+      "indexId": "5503",
+      "indexTitle": "Resident Evil Directors Cut",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "formula-retro-racing-world-tour-special-edition",
+      "canonicalTitle": "Formula Retro Racing: World Tour - Special Edition",
+      "indexId": "5501",
+      "indexTitle": "Formula Retro Racing World Tour Special Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bloodrayne-betrayal-fresh-bites",
+      "canonicalTitle": "BloodRayne Betrayal: Fresh Bites",
+      "indexId": "5496",
+      "indexTitle": "BloodRayne Betrayal Fresh Bites",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pursuit-force",
+      "canonicalTitle": "Pursuit Force",
+      "indexId": "5495",
+      "indexTitle": "Pursuit Force",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pursuit-force-extreme-justice",
+      "canonicalTitle": "Pursuit Force: Extreme Justice",
+      "indexId": "5494",
+      "indexTitle": "Pursuit Force Extreme Justice",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bassmaster-fishing-2022",
+      "canonicalTitle": "Bassmaster Fishing 2022",
+      "indexId": "5484",
+      "indexTitle": "Bassmaster Fishing 2022",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "police-simulator-patrol-officers",
+      "canonicalTitle": "Police Simulator: Patrol Officers",
+      "indexId": "5482",
+      "indexTitle": "Police Simulator Patrol Officers",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "graven",
+      "canonicalTitle": "Graven",
+      "indexId": "5479",
+      "indexTitle": "Graven",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "new-joe-and-mac-caveman-ninja",
+      "canonicalTitle": "New Joe and Mac Caveman Ninja",
+      "indexId": "5478",
+      "indexTitle": "New Joe and Mac Caveman Ninja",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dusk-diver-2",
+      "canonicalTitle": "Dusk Diver 2",
+      "indexId": "5471",
+      "indexTitle": "Dusk Diver 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-house-of-the-dead-remake",
+      "canonicalTitle": "The House of the Dead Remake",
+      "indexId": "5470",
+      "indexTitle": "The House of The Dead Remake",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "train-sim-world-4",
+      "canonicalTitle": "Train Sim World 4",
+      "indexId": "5469",
+      "indexTitle": "Train Sim World 4",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "saints-row",
+      "canonicalTitle": "Saints Row",
+      "indexId": "5462",
+      "indexTitle": "Saints Row",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "beyond-good-and-evil-20th-anniversary-edition",
+      "canonicalTitle": "Beyond Good and Evil 20th Anniversary Edition",
+      "indexId": "5461",
+      "indexTitle": "Beyond Good and Evil 20th Anniversary Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-dark-pictures-anthology-the-devil-in-me",
+      "canonicalTitle": "The Dark Pictures Anthology The Devil in Me",
+      "indexId": "5460",
+      "indexTitle": "The Dark Pictures Anthology The Devil in Me",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tour-de-france-2024",
+      "canonicalTitle": "Tour de France 2024",
+      "indexId": "5459",
+      "indexTitle": "Tour de France 2024",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-legend-of-heroes-trails-of-cold-steel-iii-ps4",
+      "canonicalTitle": "The Legend of Heroes Trails of Cold Steel III",
+      "indexId": "5457",
+      "indexTitle": "The Legend of Heroes Trails of Cold Steel 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-smurfs-2-the-prisoner-of-the-green-stone",
+      "canonicalTitle": "The Smurfs 2: The Prisoner of the Green Stone",
+      "indexId": "5454",
+      "indexTitle": "The Smurfs 2 The Prisoner of The Green Stone",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "train-sim-world-3",
+      "canonicalTitle": "Train Sim World 3",
+      "indexId": "5451",
+      "indexTitle": "Train Sim World 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sifu",
+      "canonicalTitle": "Sifu",
+      "indexId": "5450",
+      "indexTitle": "SIFU",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fatal-frame-maiden-of-black-water",
+      "canonicalTitle": "FATAL FRAME: Maiden of Black Water",
+      "indexId": "5445",
+      "indexTitle": "Fatal Frame Maiden of Black Water",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "super-crazy-rhythm-castle",
+      "canonicalTitle": "Super Crazy Rhythm Castle",
+      "indexId": "5442",
+      "indexTitle": "Super Crazy Rhythm Castle",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "neon-white",
+      "canonicalTitle": "Neon White",
+      "indexId": "5441",
+      "indexTitle": "Neon White",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "seed-of-life",
+      "canonicalTitle": "Seed of Life",
+      "indexId": "5440",
+      "indexTitle": "Seed of Life",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "jojos-bizarre-adventure-all-star-battle-r",
+      "canonicalTitle": "JoJo's Bizarre Adventure: All-Star Battle R",
+      "indexId": "5437",
+      "indexTitle": "JoJos Bizarre Adventure All Star Battle R",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hogwarts-legacy",
+      "canonicalTitle": "Hogwarts Legacy",
+      "indexId": "5432",
+      "indexTitle": "Hogwarts Legacy",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "under-the-waves",
+      "canonicalTitle": "Under the Waves",
+      "indexId": "5429",
+      "indexTitle": "Under The Waves",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "viewfinder",
+      "canonicalTitle": "VIEWFINDER",
+      "indexId": "5417",
+      "indexTitle": "Viewfinder",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "contra-operation-galuga",
+      "canonicalTitle": "Contra: Operation Galuga",
+      "indexId": "5416",
+      "indexTitle": "Contra Operation Galuga",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nhl-24",
+      "canonicalTitle": "NHL 24",
+      "indexId": "5413",
+      "indexTitle": "NHL 24",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "knowledge-is-powertm",
+      "canonicalTitle": "Knowledge is Power™",
+      "indexId": "5410",
+      "indexTitle": "Knowledge is Power​",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "granblue-fantasy-relink",
+      "canonicalTitle": "Granblue Fantasy: Relink",
+      "indexId": "5391",
+      "indexTitle": "Granblue Fantasy Relink Digital Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "motogp-23",
+      "canonicalTitle": "MotoGP 23",
+      "indexId": "5388",
+      "indexTitle": "MotoGP 23",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "world-war-z-aftermath",
+      "canonicalTitle": "World War Z Aftermath",
+      "indexId": "5387",
+      "indexTitle": "World War Z Aftermath",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ride-4",
+      "canonicalTitle": "Ride 4",
+      "indexId": "5386",
+      "indexTitle": "Ride 4",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "red-dead-redemption",
+      "canonicalTitle": "Red Dead Redemption",
+      "indexId": "5381",
+      "indexTitle": "Red Dead Redemption",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tekken-6",
+      "canonicalTitle": "Tekken 6",
+      "indexId": "5377",
+      "indexTitle": "Tekken 6",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "killzone-liberation",
+      "canonicalTitle": "Killzone: Liberation",
+      "indexId": "5368",
+      "indexTitle": "Killzone Liberation",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "post-void",
+      "canonicalTitle": "POST VOID",
+      "indexId": "5353",
+      "indexTitle": "Post Void",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-legend-of-nayuta-boundless-trails-9190d82e",
+      "canonicalTitle": "The Legend of Nayuta: Boundless Trails",
+      "indexId": "5346",
+      "indexTitle": "Nayuta no Kiseki KAI",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "teenage-mutant-ninja-turtlestm-mutants-in-manhattan",
+      "canonicalTitle": "Teenage Mutant Ninja Turtles™: Mutants in Manhattan",
+      "indexId": "5345",
+      "indexTitle": "Teenage Mutant Ninja Turtles Mutants in Manhattan",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dungeons-dragons-dark-alliance",
+      "canonicalTitle": "Dungeons & Dragons: Dark Alliance",
+      "indexId": "5340",
+      "indexTitle": "Dungeons and Dragons Dark Alliance",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "mafia-ii-definitive-edition",
       "canonicalTitle": "Mafia II: Definitive Edition",
       "indexId": "5336",
       "indexTitle": "Mafia 2 Definitive Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "medievil-resurrection",
+      "canonicalTitle": "MediEvil Resurrection",
+      "indexId": "5334",
+      "indexTitle": "MediEvil Resurrection",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mafia-definitive-edition",
+      "canonicalTitle": "Mafia Definitive Edition",
+      "indexId": "5329",
+      "indexTitle": "Mafia Definitive Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "twisted-metal-2",
+      "canonicalTitle": "Twisted Metal 2",
+      "indexId": "5328",
+      "indexTitle": "Twisted Metal 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "twisted-metal",
+      "canonicalTitle": "Twisted Metal",
+      "indexId": "5327",
+      "indexTitle": "Twisted Metal",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "override-2-super-mech-league",
+      "canonicalTitle": "Override 2: Super Mech League",
+      "indexId": "5325",
+      "indexTitle": "Override 2 Super Mech League",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "on-the-road-the-truck-simulator",
+      "canonicalTitle": "On The Road The Truck Simulator",
+      "indexId": "5323",
+      "indexTitle": "On The Road The Truck Simulator",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "f1-23",
+      "canonicalTitle": "F1 23",
+      "indexId": "5320",
+      "indexTitle": "F1 23",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "planet-of-lana",
+      "canonicalTitle": "Planet of Lana",
+      "indexId": "5319",
+      "indexTitle": "Planet of Lana",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-saviors-gang",
+      "canonicalTitle": "The Saviors Gang",
+      "indexId": "5306",
+      "indexTitle": "The Saviors Gang",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "exfat-sherlock-holmes-the-awakened-deluxe-edition",
+      "canonicalTitle": "Sherlock Holmes The Awakened",
+      "indexId": "5299",
+      "indexTitle": "Sherlock Holmes The Awakened Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "summum-aeterna",
+      "canonicalTitle": "Summum Aeterna",
+      "indexId": "5277",
+      "indexTitle": "Summum Aeterna",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-enigma-machine",
+      "canonicalTitle": "The Enigma Machine",
+      "indexId": "5269",
+      "indexTitle": "The Enigma Machine",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "touhou-luna-nights",
+      "canonicalTitle": "Touhou Luna Nights",
+      "indexId": "5257",
+      "indexTitle": "Touhou Luna Nights",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hellboy-web-of-wyrd",
+      "canonicalTitle": "Hellboy: Web of Wyrd",
+      "indexId": "5237",
+      "indexTitle": "Hellboy Web of Wyrd",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-ocean-the-second-story-r",
+      "canonicalTitle": "Star Ocean The Second Story R",
+      "indexId": "5235",
+      "indexTitle": "Star Ocean The Second Story R",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "it-takes-two",
+      "canonicalTitle": "It Takes Two",
+      "indexId": "5232",
+      "indexTitle": "It Takes Two",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "asterix-obelix-xxxl-the-ram-from-hibernia",
+      "canonicalTitle": "Asterix & Obelix XXXL: The Ram From Hibernia",
+      "indexId": "5231",
+      "indexTitle": "Asterix and Obelix XXXL The Ram From Hibernia",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "paper-cut-mansion",
+      "canonicalTitle": "Paper Cut Mansion",
+      "indexId": "5228",
+      "indexTitle": "Paper Cut Mansion",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "arcade-paradise",
+      "canonicalTitle": "Arcade Paradise",
+      "indexId": "5178",
+      "indexTitle": "Arcade Paradise",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "assassin-s-creed-iii-remastered",
+      "canonicalTitle": "Assassin's Creed III Remastered",
+      "indexId": "5161",
+      "indexTitle": "Assassins Creed 3 Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "call-of-the-sea",
+      "canonicalTitle": "Call of the Sea",
+      "indexId": "5157",
+      "indexTitle": "Call of The Sea",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "lego-jurassic-worldtm",
+      "canonicalTitle": "LEGO® Jurassic World™",
+      "indexId": "5148",
+      "indexTitle": "LEGO Jurassic World",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "riders-republic",
+      "canonicalTitle": "Riders Republic",
+      "indexId": "5139",
+      "indexTitle": "Riders Republic",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dragon-quest-xi",
+      "canonicalTitle": "Dragon Quest XI",
+      "indexId": "5131",
+      "indexTitle": "Dragon Quest XI Sugisarishi Toki o Motomete",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-oceantm-the-last-hope-tm-4k-full-hd-remaster",
+      "canonicalTitle": "STAR OCEAN™ - THE LAST HOPE -™ 4K & Full HD Remaster",
+      "indexId": "5129",
+      "indexTitle": "Star Ocean The Last Hope 4K and Full HD Remaster",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "superliminal",
+      "canonicalTitle": "Superliminal",
+      "indexId": "5125",
+      "indexTitle": "Superliminal",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "jet-moto-2",
+      "canonicalTitle": "Jet Moto 2",
+      "indexId": "5123",
+      "indexTitle": "Jet Moto 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "rally-cross",
+      "canonicalTitle": "Rally Cross",
+      "indexId": "5122",
+      "indexTitle": "Rally Cross",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "r4-ridge-racer-type-4",
+      "canonicalTitle": "R4: Ridge Racer Type 4",
+      "indexId": "5121",
+      "indexTitle": "R4 Ridge Racer Type 4",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "syphon-filter-2",
+      "canonicalTitle": "Syphon Filter 2",
+      "indexId": "5120",
+      "indexTitle": "Syphon Filter 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "el-hijo",
+      "canonicalTitle": "El Hijo",
+      "indexId": "5116",
+      "indexTitle": "El Hijo A Wild West Tale",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "aliens-fireteam-elite",
+      "canonicalTitle": "Aliens Fireteam Elite",
+      "indexId": "5111",
+      "indexTitle": "Aliens Fireteam Elite",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "daymare-1994-sandcastle",
+      "canonicalTitle": "Daymare 1994 Sandcastle",
+      "indexId": "5108",
+      "indexTitle": "Daymare 1994 Sandcastle",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "wo-long-fallen-dynasty",
+      "canonicalTitle": "Wo Long: Fallen Dynasty",
+      "indexId": "5096",
+      "indexTitle": "Wo Long Fallen Dynasty",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mlb-the-show-23",
+      "canonicalTitle": "MLB The Show 23",
+      "indexId": "5094",
+      "indexTitle": "MLB The Show 23",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mlb-the-show-21",
+      "canonicalTitle": "MLB The Show 21",
+      "indexId": "5088",
+      "indexTitle": "MLB The Show 21",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "madden-nfl-24",
+      "canonicalTitle": "Madden NFL 24",
+      "indexId": "5085",
+      "indexTitle": "Madden NFL 24",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-wars-episode-i-the-phantom-menace",
+      "canonicalTitle": "Star Wars: Episode I — The Phantom Menace",
+      "indexId": "5077",
+      "indexTitle": "Star Wars Episode I The Phantom Menace",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "soulcalibur-broken-destiny",
+      "canonicalTitle": "Soulcalibur: Broken Destiny",
+      "indexId": "5073",
+      "indexTitle": "SoulCalibur Broken Destiny",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "far-changing-tides",
+      "canonicalTitle": "FAR: Changing Tides",
+      "indexId": "5069",
+      "indexTitle": "FAR Changing Tides",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "inscryption",
+      "canonicalTitle": "Inscryption",
+      "indexId": "5068",
+      "indexTitle": "Inscryption",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "alex-kidd-in-miracle-world-dx",
+      "canonicalTitle": "Alex Kidd in Miracle World DX",
+      "indexId": "5059",
+      "indexTitle": "Alex Kidd in Miracle World DX",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mlb-the-showtm-20",
+      "canonicalTitle": "MLB® The Show™ 20",
+      "indexId": "5056",
+      "indexTitle": "MLB The Show 20",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "metal-gear-metal-gear-2-solid-snake",
+      "canonicalTitle": "Metal Gear & Metal Gear 2: Solid Snake",
+      "indexId": "5055",
+      "indexTitle": "Metal Gear and Metal Gear 2 Solid Snake",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "god-of-rock",
+      "canonicalTitle": "God of Rock",
+      "indexId": "5046",
+      "indexTitle": "God of Rock",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "cocoon",
+      "canonicalTitle": "COCOON",
+      "indexId": "5045",
+      "indexTitle": "Cocoon",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "quake-ii",
+      "canonicalTitle": "Quake II",
+      "indexId": "5033",
+      "indexTitle": "Quake 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ultros",
+      "canonicalTitle": "Ultros",
+      "indexId": "5032",
+      "indexTitle": "Ultros",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "high-on-life",
+      "canonicalTitle": "High on Life",
+      "indexId": "5031",
+      "indexTitle": "High on Life",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "south-parktm-the-stick-of-truthtm",
+      "canonicalTitle": "South Park™: The Stick of Truth™",
+      "indexId": "5024",
+      "indexTitle": "South Park The Stick of Truth",
       "platform": "ps4"
     },
     {
@@ -154,6 +3853,48 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "like-a-dragon-infinite-wealth",
+      "canonicalTitle": "Like a Dragon: Infinite Wealth",
+      "indexId": "5011",
+      "indexTitle": "Like A Dragon Infinite Wealth Ultimate Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "lies-of-p",
+      "canonicalTitle": "Lies of P",
+      "indexId": "5010",
+      "indexTitle": "Lies of P",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "alisa-developer-s-cut",
+      "canonicalTitle": "Alisa Developer's Cut",
+      "indexId": "5007",
+      "indexTitle": "Alisa Developers Cut",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dakar-desert-rally",
+      "canonicalTitle": "Dakar Desert Rally",
+      "indexId": "5005",
+      "indexTitle": "Dakar Desert Rally",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "stray",
+      "canonicalTitle": "Stray",
+      "indexId": "5000",
+      "indexTitle": "Stray",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "after-the-fall",
+      "canonicalTitle": "After The Fall",
+      "indexId": "4995",
+      "indexTitle": "After The Fall",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "pro-evolution-soccer-2019",
       "canonicalTitle": "PRO EVOLUTION SOCCER 2019",
       "indexId": "4991",
@@ -161,10 +3902,101 @@
       "platform": "ps4"
     },
     {
-      "canonicalGameId": "moss-book-2-vr",
-      "canonicalTitle": "Moss Book 2 VR",
-      "indexId": "4921",
-      "indexTitle": "Moss Book 2",
+      "canonicalGameId": "kena-bridge-of-spirits",
+      "canonicalTitle": "Kena: Bridge of Spirits",
+      "indexId": "4963",
+      "indexTitle": "Kena Bridge of Spirits",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "metal-hellsinger",
+      "canonicalTitle": "Metal Hellsinger",
+      "indexId": "4962",
+      "indexTitle": "Metal Hellsinger",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "call-of-duty-modern-warfare-iii",
+      "canonicalTitle": "Call of Duty: Modern Warfare III",
+      "indexId": "4959",
+      "indexTitle": "Call of Duty Modern Warfare 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "gnosia",
+      "canonicalTitle": "GNOSIA",
+      "indexId": "4957",
+      "indexTitle": "Gnosia",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-caligula-effect-2",
+      "canonicalTitle": "The Caligula Effect 2",
+      "indexId": "4954",
+      "indexTitle": "The Caligula Effect 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pumpkin-jack",
+      "canonicalTitle": "Pumpkin Jack",
+      "indexId": "4952",
+      "indexTitle": "Pumpkin Jack",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "humanity",
+      "canonicalTitle": "HUMANITY",
+      "indexId": "4947",
+      "indexTitle": "HUMANITY",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "infinity-strash-dragon-quest-the-adventure-of-dai",
+      "canonicalTitle": "Infinity Strash DRAGON QUEST The Adventure of Dai",
+      "indexId": "4935",
+      "indexTitle": "Infinity Strash Dragon Quest The Adventure of Dai",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "have-a-nice-death",
+      "canonicalTitle": "Have a Nice Death",
+      "indexId": "4930",
+      "indexTitle": "Have a Nice Death",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "war-mongrels",
+      "canonicalTitle": "War Mongrels",
+      "indexId": "4929",
+      "indexTitle": "War Mongrels",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "trine-5-a-clockwork-conspiracy",
+      "canonicalTitle": "Trine 5: A Clockwork Conspiracy",
+      "indexId": "4928",
+      "indexTitle": "Trine 5 A Clockwork Conspiracy",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-walking-dead-destinies",
+      "canonicalTitle": "The Walking Dead: Destinies",
+      "indexId": "4924",
+      "indexTitle": "The Walking Dead Destinies",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "yuoni",
+      "canonicalTitle": "Yuoni",
+      "indexId": "4923",
+      "indexTitle": "Yuoni",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ufo-robot-grendizer-the-feast-of-the-wolves",
+      "canonicalTitle": "UFO Robot Grendizer: The Feast of the Wolves",
+      "indexId": "4917",
+      "indexTitle": "UFO Robot Grendizer The Feast of The Wolves",
       "platform": "ps4"
     },
     {
@@ -175,10 +4007,304 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "jitsu-squad",
+      "canonicalTitle": "Jitsu Squad",
+      "indexId": "4912",
+      "indexTitle": "Jitsu Squad",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "eternights",
+      "canonicalTitle": "Eternights",
+      "indexId": "4909",
+      "indexTitle": "Eternights",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "rollercoaster-tycoon-adventures-deluxe",
+      "canonicalTitle": "RollerCoaster Tycoon Adventures Deluxe",
+      "indexId": "4898",
+      "indexTitle": "RollerCoaster Tycoon Adventures Deluxe",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "persona-5-tactica",
+      "canonicalTitle": "Persona 5 Tactica",
+      "indexId": "4897",
+      "indexTitle": "Persona 5 Tactica Digital Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "construction-simulator",
+      "canonicalTitle": "Construction Simulator",
+      "indexId": "4896",
+      "indexTitle": "Construction Simulator",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "like-a-dragon-gaiden-the-man-who-erased-his-name",
+      "canonicalTitle": "Like a Dragon Gaiden: The Man Who Erased His Name",
+      "indexId": "4892",
+      "indexTitle": "Like A Dragon Gaiden The Man Who Erased His Name",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "paw-patrol-world",
+      "canonicalTitle": "PAW Patrol World",
+      "indexId": "4891",
+      "indexTitle": "PAW Patrol World",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "megaton-musashi-41f383b1",
+      "canonicalTitle": "Megaton Musashi",
+      "indexId": "4885",
+      "indexTitle": "Megaton Musashi",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "smurfs-kart",
+      "canonicalTitle": "Smurfs Kart",
+      "indexId": "4865",
+      "indexTitle": "Smurfs Kart",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nba-2k24",
+      "canonicalTitle": "NBA 2K24",
+      "indexId": "4862",
+      "indexTitle": "NBA 2K24",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-grinch-christmas-adventures",
+      "canonicalTitle": "The Grinch: Christmas Adventures",
+      "indexId": "4861",
+      "indexTitle": "The Grinch Christmas Adventures",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "apsulov-end-of-gods",
+      "canonicalTitle": "Apsulov: End of Gods",
+      "indexId": "4857",
+      "indexTitle": "Apsulov End of Gods",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "syberia-the-world-before",
+      "canonicalTitle": "Syberia The World Before",
+      "indexId": "4853",
+      "indexTitle": "Syberia The World Before",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "gylt",
+      "canonicalTitle": "GYLT",
+      "indexId": "4846",
+      "indexTitle": "GYLT",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "resoguntm",
+      "canonicalTitle": "RESOGUN™",
+      "indexId": "4841",
+      "indexTitle": "Resogun",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "madison",
+      "canonicalTitle": "MADiSON",
+      "indexId": "4837",
+      "indexTitle": "MADiSON",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "arcadegeddon",
+      "canonicalTitle": "Arcadegeddon",
+      "indexId": "4836",
+      "indexTitle": "Arcadegeddon",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "soulstice",
+      "canonicalTitle": "Soulstice",
+      "indexId": "4831",
+      "indexTitle": "Soulstice",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "gravity-crash-portable",
+      "canonicalTitle": "Gravity Crash Portable",
+      "indexId": "4827",
+      "indexTitle": "Gravity Crash Portable",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "endling-extinction-is-forever",
+      "canonicalTitle": "Endling: Extinction is Forever",
+      "indexId": "4823",
+      "indexTitle": "Endling Extinction is Forever",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "martha-is-dead",
+      "canonicalTitle": "Martha is Dead",
+      "indexId": "4820",
+      "indexTitle": "Martha is Dead",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ikai",
+      "canonicalTitle": "Ikai",
+      "indexId": "4818",
+      "indexTitle": "Ikai",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "redout-2",
+      "canonicalTitle": "Redout 2",
+      "indexId": "4811",
+      "indexTitle": "Redout 2 Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fobia-st-dinfna-hotel",
+      "canonicalTitle": "Fobia – St. Dinfna Hotel",
+      "indexId": "4806",
+      "indexTitle": "Fobia St Dinfna Hotel",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "orcs-must-die-3",
+      "canonicalTitle": "Orcs Must Die 3",
+      "indexId": "4802",
+      "indexTitle": "Orcs Must Die 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "deadcraft",
+      "canonicalTitle": "DEADCRAFT",
+      "indexId": "4794",
+      "indexTitle": "DEADCRAFT",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ridge-racer-2",
+      "canonicalTitle": "Ridge Racer 2",
+      "indexId": "4789",
+      "indexTitle": "Ridge Racer 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "scars-above",
+      "canonicalTitle": "Scars Above",
+      "indexId": "4788",
+      "indexTitle": "Scars Above",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "neptunia-sisters-vs-sisters",
+      "canonicalTitle": "Neptunia: Sisters VS Sisters",
+      "indexId": "4783",
+      "indexTitle": "Neptunia Sisters Vs Sisters",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pga-tour-2k23",
+      "canonicalTitle": "PGA TOUR 2K23",
+      "indexId": "4778",
+      "indexTitle": "PGA Tour 2K23",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mayhem-brawler",
+      "canonicalTitle": "Mayhem Brawler",
+      "indexId": "4769",
+      "indexTitle": "Mayhem Brawler",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sniper-elite-5",
+      "canonicalTitle": "Sniper Elite 5",
+      "indexId": "4766",
+      "indexTitle": "Sniper Elite 5",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "syphon-filter-3",
+      "canonicalTitle": "Syphon Filter 3",
+      "indexId": "4753",
+      "indexTitle": "Syphon Filter 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-forgotten-city",
+      "canonicalTitle": "The Forgotten City",
+      "indexId": "4751",
+      "indexTitle": "The Forgotten City",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sir-lovelot",
+      "canonicalTitle": "Sir Lovelot",
+      "indexId": "4748",
+      "indexTitle": "Sir Lovelot",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ace-combattm-7-skies-unknown",
+      "canonicalTitle": "ACE COMBAT™ 7: SKIES UNKNOWN",
+      "indexId": "4744",
+      "indexTitle": "Ace Combat 7 Skies Unknown",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "star-wars-battlefront-ii",
       "canonicalTitle": "Star Wars Battlefront II",
       "indexId": "4741",
       "indexTitle": "Star Wars Battlefront 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "red-faction-guerrilla",
+      "canonicalTitle": "Red Faction Guerrilla",
+      "indexId": "4723",
+      "indexTitle": "Red Faction Guerrilla Re Mars Tered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bloody-roar-2",
+      "canonicalTitle": "Bloody Roar 2",
+      "indexId": "4717",
+      "indexTitle": "Bloody Roar 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "resident-evil-3-nemesis",
+      "canonicalTitle": "Resident Evil 3: Nemesis",
+      "indexId": "4638",
+      "indexTitle": "Resident Evil 3 Nemesis",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "disney-s-atlantis-the-lost-empire",
+      "canonicalTitle": "Disney's Atlantis: The Lost Empire",
+      "indexId": "4621",
+      "indexTitle": "Disneys Atlantis The Lost Empire",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "resident-evil-2-classic",
+      "canonicalTitle": "Resident Evil 2 (Classic)",
+      "indexId": "4524",
+      "indexTitle": "Resident Evil 2 (1998)",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "metal-gear-solid-master-collection-version",
+      "canonicalTitle": "Metal Gear Solid",
+      "indexId": "4487",
+      "indexTitle": "Metal Gear Solid",
       "platform": "ps4"
     },
     {
@@ -189,10 +4315,164 @@
       "platform": "ps4"
     },
     {
-      "canonicalGameId": "tchia",
-      "canonicalTitle": "Tchia",
-      "indexId": "3572",
-      "indexTitle": "Tchia Oleti Edition",
+      "canonicalGameId": "blood-omen-legacy-of-kain",
+      "canonicalTitle": "Blood Omen: Legacy of Kain",
+      "indexId": "4384",
+      "indexTitle": "Blood Omen Legacy of Kain",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mafia-definitive-edition",
+      "canonicalTitle": "Mafia Definitive Edition",
+      "indexId": "4383",
+      "indexTitle": "Mafia",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "parappa-the-rapper-remastered",
+      "canonicalTitle": "PaRappa the Rapper Remastered",
+      "indexId": "4364",
+      "indexTitle": "PaRappa The Rapper",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "plants-vs-zombies-replanted",
+      "canonicalTitle": "Plants vs. Zombies: Replanted",
+      "indexId": "4363",
+      "indexTitle": "Plants vs Zombies",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ridge-racer",
+      "canonicalTitle": "Ridge Racer",
+      "indexId": "4315",
+      "indexTitle": "Ridge Racer",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "cool-boarders",
+      "canonicalTitle": "Cool Boarders",
+      "indexId": "4304",
+      "indexTitle": "Cool Boarders",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "2xtreme",
+      "canonicalTitle": "2Xtreme",
+      "indexId": "4229",
+      "indexTitle": "2Xtreme",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "jet-moto",
+      "canonicalTitle": "Jet Moto",
+      "indexId": "4163",
+      "indexTitle": "Jet Moto",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "disney-pixar-toy-story-2-buzz-lightyear-to-the-rescue",
+      "canonicalTitle": "Disney Pixar Toy Story 2 Buzz Lightyear to the Rescue",
+      "indexId": "4049",
+      "indexTitle": "Disney Pixar Toy Story 2 Buzz Lightyear To The Rescue",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "disney-pixar-toy-story-2-buzz-lightyear-to-the-rescue",
+      "canonicalTitle": "Disney Pixar Toy Story 2 Buzz Lightyear to the Rescue",
+      "indexId": "4026",
+      "indexTitle": "Disney Pixar Toy Story 2 Buzz Lightyear To The Rescue",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "g-police",
+      "canonicalTitle": "G-Police",
+      "indexId": "3983",
+      "indexTitle": "G Police",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tomba-special-edition",
+      "canonicalTitle": "Tomba Special Edition",
+      "indexId": "3620",
+      "indexTitle": "TOMBI",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-diofield-chronicle",
+      "canonicalTitle": "The DioField Chronicle",
+      "indexId": "3585",
+      "indexTitle": "The DioField Chronicle",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "teenage-mutant-ninja-turtles-the-cowabunga-collection",
+      "canonicalTitle": "Teenage Mutant Ninja Turtles: The Cowabunga Collection",
+      "indexId": "3584",
+      "indexTitle": "Teenage Mutant Ninja Turtles Cowabunga Collection",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "one-piece-odyssey",
+      "canonicalTitle": "One Piece Odyssey",
+      "indexId": "3581",
+      "indexTitle": "One Piece Odyssey",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "biomutant",
+      "canonicalTitle": "Biomutant",
+      "indexId": "3570",
+      "indexTitle": "Biomutant",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "grid-legends",
+      "canonicalTitle": "GRID Legends",
+      "indexId": "3565",
+      "indexTitle": "GRID Legends",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "balan-wonderworld",
+      "canonicalTitle": "Balan Wonderworld",
+      "indexId": "3554",
+      "indexTitle": "Balan Wonderworld",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "spacebase-startopia",
+      "canonicalTitle": "Spacebase Startopia",
+      "indexId": "3552",
+      "indexTitle": "Spacebase Startopia",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "chicken-police",
+      "canonicalTitle": "Chicken Police",
+      "indexId": "3550",
+      "indexTitle": "Chicken Police Paint it RED",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sonic-origins-plus",
+      "canonicalTitle": "Sonic Origins Plus",
+      "indexId": "3549",
+      "indexTitle": "Sonic Origins Plus",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tactics-ogre-reborn",
+      "canonicalTitle": "Tactics Ogre: Reborn",
+      "indexId": "3547",
+      "indexTitle": "Tactics Ogre Reborn",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "cris-tales",
+      "canonicalTitle": "Cris Tales",
+      "indexId": "3528",
+      "indexTitle": "Cris Tales",
       "platform": "ps4"
     },
     {
@@ -203,10 +4483,591 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "ark-survival-evolved",
+      "canonicalTitle": "ARK: Survival Evolved",
+      "indexId": "3498",
+      "indexTitle": "ARK Ultimate Survivor Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "gear-club-unlimited-2-ultimate-edition",
+      "canonicalTitle": "Gear.Club Unlimited 2 - Ultimate Edition",
+      "indexId": "3488",
+      "indexTitle": "Gear Club Unlimited 2 Ultimate Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ghostbusters-the-video-game",
+      "canonicalTitle": "Ghostbusters: The Video Game",
+      "indexId": "3463",
+      "indexTitle": "Ghostbusters The Video Game Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dungeons-3",
+      "canonicalTitle": "Dungeons 3",
+      "indexId": "3460",
+      "indexTitle": "Dungeons 3 Complete Collection",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "crisis-core-final-fantasy-vii-reunion",
+      "canonicalTitle": "Crisis Core: Final Fantasy VII Reunion",
+      "indexId": "3459",
+      "indexTitle": "Crisis Core Final Fantasy VII Reunion",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-ocean-the-divine-force",
+      "canonicalTitle": "Star Ocean The Divine Force",
+      "indexId": "3456",
+      "indexTitle": "Star Ocean The Divine Force",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "wreckfest",
+      "canonicalTitle": "Wreckfest",
+      "indexId": "3454",
+      "indexTitle": "Wreckfest Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "stranger-of-paradise-final-fantasy-origin",
+      "canonicalTitle": "Stranger of Paradise: Final Fantasy Origin",
+      "indexId": "3448",
+      "indexTitle": "Stranger of Paradise Final Fantasy Origin",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "destroy-all-humans",
+      "canonicalTitle": "Destroy All Humans!",
+      "indexId": "3447",
+      "indexTitle": "Destroy All Humans 2020",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bramble-the-mountain-king",
+      "canonicalTitle": "Bramble The Mountain King",
+      "indexId": "3446",
+      "indexTitle": "Bramble The Mountain King",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "motogp-22",
+      "canonicalTitle": "MotoGP 22",
+      "indexId": "3445",
+      "indexTitle": "MotoGP 22",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "darksiders",
+      "canonicalTitle": "Darksiders",
+      "indexId": "3443",
+      "indexTitle": "Darksiders Warmastered Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "shing",
+      "canonicalTitle": "Shing!",
+      "indexId": "3440",
+      "indexTitle": "SHING!",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "trek-to-yomi",
+      "canonicalTitle": "Trek To Yomi",
+      "indexId": "3433",
+      "indexTitle": "Trek to Yomi",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nerf-legends",
+      "canonicalTitle": "NERF Legends",
+      "indexId": "3421",
+      "indexTitle": "Nerf Legends",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nickelodeon-all-star-brawl",
+      "canonicalTitle": "Nickelodeon All-Star Brawl",
+      "indexId": "3415",
+      "indexTitle": "Nickelodeon All Star Brawl",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ys-ix-monstrum-nox",
+      "canonicalTitle": "Ys IX: Monstrum Nox",
+      "indexId": "3402",
+      "indexTitle": "Ys IX Monstrum Nox",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "a-fisherman-s-tale",
+      "canonicalTitle": "A Fisherman's Tale",
+      "indexId": "3394",
+      "indexTitle": "A Fishermans Tale",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "no-more-heroes-3",
+      "canonicalTitle": "No More Heroes 3",
+      "indexId": "3387",
+      "indexTitle": "No More Heroes 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "melbitstm-world",
+      "canonicalTitle": "Melbits™ World",
+      "indexId": "3385",
+      "indexTitle": "Melbits World",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "train-life-a-railway-simulator",
+      "canonicalTitle": "Train Life: A Railway Simulator",
+      "indexId": "3383",
+      "indexTitle": "Train Life A Railway Simulator",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "elex-ii",
+      "canonicalTitle": "ELEX II",
+      "indexId": "3375",
+      "indexTitle": "ELEX 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "new-tales-from-the-borderlands",
+      "canonicalTitle": "New Tales from the Borderlands",
+      "indexId": "3358",
+      "indexTitle": "New Tales From The Borderlands",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "severed-steel",
+      "canonicalTitle": "Severed Steel",
+      "indexId": "3344",
+      "indexTitle": "Severed Steel",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "final-vendetta",
+      "canonicalTitle": "Final Vendetta",
+      "indexId": "3339",
+      "indexTitle": "Final Vendetta",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "soul-hackers-2",
+      "canonicalTitle": "Soul Hackers 2",
+      "indexId": "3331",
+      "indexTitle": "Soul Hackers 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "keywe",
+      "canonicalTitle": "KeyWe",
+      "indexId": "3325",
+      "indexTitle": "KeyWe",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "world-war-z",
+      "canonicalTitle": "World War Z",
+      "indexId": "3303",
+      "indexTitle": "World War Z",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "two-point-campus",
+      "canonicalTitle": "Two Point Campus",
+      "indexId": "3302",
+      "indexTitle": "Two Point Campus",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "oddworld-soulstorm",
+      "canonicalTitle": "Oddworld: Soulstorm",
+      "indexId": "3281",
+      "indexTitle": "Oddworld Soulstorm",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "arkanoid-eternal-battle",
+      "canonicalTitle": "Arkanoid: Eternal Battle",
+      "indexId": "3222",
+      "indexTitle": "Arkanoid Eternal Battle",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "wytchwood",
+      "canonicalTitle": "Wytchwood",
+      "indexId": "3213",
+      "indexTitle": "Wytchwood",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "aragami-2",
+      "canonicalTitle": "Aragami 2",
+      "indexId": "3209",
+      "indexTitle": "Aragami 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ty-the-tasmanian-tigertm-2-bush-rescuetm-hd",
+      "canonicalTitle": "TY the Tasmanian Tiger™ 2: Bush Rescue™ HD",
+      "indexId": "3208",
+      "indexTitle": "Ty The Tasmanian Tiger 2 Bush Rescue HD",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "greak-memories-of-azur",
+      "canonicalTitle": "Greak Memories of Azur",
+      "indexId": "3206",
+      "indexTitle": "Greak Memories of Azur",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "potion-permit",
+      "canonicalTitle": "Potion Permit",
+      "indexId": "3198",
+      "indexTitle": "Potion Permit",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "olliolli-world",
+      "canonicalTitle": "OlliOlli World",
+      "indexId": "3194",
+      "indexTitle": "OlliOlli World",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "treasures-of-the-aegean",
+      "canonicalTitle": "Treasures of The Aegean",
+      "indexId": "3186",
+      "indexTitle": "Treasures of The Aegean",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "shantae-and-the-seven-sirens",
+      "canonicalTitle": "Shantae and The Seven Sirens",
+      "indexId": "3173",
+      "indexTitle": "Shantae and The Seven Sirens",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "monster-energy-supercross-the-official-videogame-5",
+      "canonicalTitle": "Monster Energy Supercross: The Official Videogame 5",
+      "indexId": "3164",
+      "indexTitle": "Monster Energy Supercross The Official Videogame 5",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "infliction-extended-cut",
+      "canonicalTitle": "Infliction: Extended Cut",
+      "indexId": "3158",
+      "indexTitle": "Infliction Extended Cut",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tormented-souls",
+      "canonicalTitle": "Tormented Souls",
+      "indexId": "3156",
+      "indexTitle": "Tormented Souls",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "locoroco-2-remastered",
+      "canonicalTitle": "LocoRoco 2 Remastered",
+      "indexId": "3154",
+      "indexTitle": "LocoRoco 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "assetto-corsa-competizione",
+      "canonicalTitle": "Assetto Corsa Competizione",
+      "indexId": "3153",
+      "indexTitle": "Assetto Corsa Competizione",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "persona-4-arena",
+      "canonicalTitle": "Persona 4 Arena Ultimax",
+      "indexId": "3148",
+      "indexTitle": "Persona 4 Arena Ultimax",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mlb-the-showtm-22",
+      "canonicalTitle": "MLB® The Show™ 22",
+      "indexId": "3145",
+      "indexTitle": "MLB The Show 22",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mx-vs-atv-legends",
+      "canonicalTitle": "MX vs ATV Legends",
+      "indexId": "3131",
+      "indexTitle": "MX vs ATV Legends",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "persona-4-arena",
+      "canonicalTitle": "Persona 4 Arena Ultimax",
+      "indexId": "3122",
+      "indexTitle": "Persona 4 The Ultimax Ultra Suplex Hold Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "turok-2-seeds-of-evil",
+      "canonicalTitle": "Turok 2 Seeds of Evil",
+      "indexId": "3120",
+      "indexTitle": "Turok 2 Seeds of Evil",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "madden-nfl-22",
+      "canonicalTitle": "Madden NFL 22",
+      "indexId": "3116",
+      "indexTitle": "Madden NFL 22",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "desperados-iii",
       "canonicalTitle": "Desperados III",
       "indexId": "3099",
       "indexTitle": "Desperados 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "curved-space",
+      "canonicalTitle": "Curved Space",
+      "indexId": "3095",
+      "indexTitle": "Curved Space",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "spongebob-squarepants-battle-for-bikini-bottom",
+      "canonicalTitle": "SpongeBob SquarePants: Battle For Bikini Bottom",
+      "indexId": "3092",
+      "indexTitle": "Spongebob Squarepants Battle for Bikini Bottom Rehydrated",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "motogp-21",
+      "canonicalTitle": "MotoGP 21",
+      "indexId": "3091",
+      "indexTitle": "MotoGP 21",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "astria-ascending",
+      "canonicalTitle": "Astria Ascending",
+      "indexId": "3082",
+      "indexTitle": "Astria Ascending",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "record-of-lodoss-war-deedlit-in-wonder-labyrinth",
+      "canonicalTitle": "Record of Lodoss War: Deedlit in Wonder Labyrinth",
+      "indexId": "3046",
+      "indexTitle": "Record of Lodoss War Deedlit in Wonder Labyrinth",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "vacation-simulator",
+      "canonicalTitle": "Vacation Simulator",
+      "indexId": "3045",
+      "indexTitle": "Vacation Simulator",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "my-friend-peppa-pig",
+      "canonicalTitle": "My Friend Peppa Pig",
+      "indexId": "3036",
+      "indexTitle": "My Friend Peppa Pig",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "little-nightmares-ii",
+      "canonicalTitle": "Little Nightmares II",
+      "indexId": "3035",
+      "indexTitle": "Little Nightmares 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "need-for-speedtm-hot-pursuit-remastered",
+      "canonicalTitle": "Need For Speed™ Hot Pursuit Remastered",
+      "indexId": "3031",
+      "indexTitle": "Need for Speed Hot Pursuit Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "mechwarrior-5-mercenaries",
+      "canonicalTitle": "MechWarrior 5: Mercenaries",
+      "indexId": "3030",
+      "indexTitle": "MechWarrior 5 Mercenaries",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "power-rangers-battle-for-the-grid",
+      "canonicalTitle": "Power Rangers Battle For The Grid",
+      "indexId": "3024",
+      "indexTitle": "Power Rangers Battle For The Grid Super Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "overcooked-all-you-can-eat",
+      "canonicalTitle": "Overcooked! All You Can Eat",
+      "indexId": "3023",
+      "indexTitle": "Overcooked All You Can Eat",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "breathedge",
+      "canonicalTitle": "Breathedge",
+      "indexId": "3011",
+      "indexTitle": "Breathedge",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bibi-and-tina-at-the-horse-farm",
+      "canonicalTitle": "Bibi and Tina At The Horse Farm",
+      "indexId": "2996",
+      "indexTitle": "Bibi and Tina At The Horse Farm",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "fightn-rage",
+      "canonicalTitle": "FightN Rage",
+      "indexId": "2992",
+      "indexTitle": "FightN Rage",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "unbound-worlds-apart",
+      "canonicalTitle": "Unbound: Worlds Apart",
+      "indexId": "2985",
+      "indexTitle": "Unbound Worlds Apart",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "kitaria-fables",
+      "canonicalTitle": "Kitaria Fables",
+      "indexId": "2969",
+      "indexTitle": "Kitaria Fables",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "kentucky-route-zero",
+      "canonicalTitle": "Kentucky Route Zero",
+      "indexId": "2965",
+      "indexTitle": "Kentucky Route Zero TV Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ever-forward",
+      "canonicalTitle": "Ever Forward",
+      "indexId": "2954",
+      "indexTitle": "Ever Forward",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "aca-neogeo-spin-master",
+      "canonicalTitle": "ACA NEOGEO Spin Master",
+      "indexId": "2920",
+      "indexTitle": "ACA NeoGeo SpinMaster",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-smurfs-mission-vileaf",
+      "canonicalTitle": "The Smurfs: Mission Vileaf",
+      "indexId": "2910",
+      "indexTitle": "The Smurfs Mission Vileaf",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-pathless",
+      "canonicalTitle": "The Pathless",
+      "indexId": "2866",
+      "indexTitle": "The Pathless",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "visage",
+      "canonicalTitle": "Visage",
+      "indexId": "2863",
+      "indexTitle": "Visage",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "q-bert-rebooted",
+      "canonicalTitle": "Q*bert: Rebooted",
+      "indexId": "2853",
+      "indexTitle": "Qbert Rebooted",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "beyond-a-steel-sky",
+      "canonicalTitle": "Beyond a Steel Sky",
+      "indexId": "2852",
+      "indexTitle": "Beyond A Steel Sky",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "evil-genius-2-world-domination",
+      "canonicalTitle": "Evil Genius 2 World Domination",
+      "indexId": "2851",
+      "indexTitle": "Evil Genius 2 World Domination",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dark-cloudtm-2",
+      "canonicalTitle": "Dark Cloud™ 2",
+      "indexId": "2840",
+      "indexTitle": "Dark Cloud 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "lost-in-random",
+      "canonicalTitle": "Lost in Random",
+      "indexId": "2834",
+      "indexTitle": "Lost In Random",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ty-the-tasmanian-tigertm",
+      "canonicalTitle": "TY the Tasmanian Tiger™",
+      "indexId": "2830",
+      "indexTitle": "Ty The Tasmanian Tiger HD",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "f1-2021",
+      "canonicalTitle": "F1 2021",
+      "indexId": "2820",
+      "indexTitle": "F1 2021",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hoa",
+      "canonicalTitle": "HOA",
+      "indexId": "2812",
+      "indexTitle": "HOA",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "werewolf-the-apocalypse-earthblood",
+      "canonicalTitle": "Werewolf: The Apocalypse – Earthblood",
+      "indexId": "2803",
+      "indexTitle": "Werewolf The Apocalypse Earthblood",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "sniper-ghost-warrior-contracts-2",
+      "canonicalTitle": "Sniper Ghost Warrior Contracts 2",
+      "indexId": "2800",
+      "indexTitle": "Sniper Ghost Warrior Contracts 2",
       "platform": "ps4"
     },
     {
@@ -217,10 +5078,185 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "mobile-suit-gundam-extreme-vs-maxiboost-on",
+      "canonicalTitle": "MOBILE SUIT GUNDAM EXTREME VS. MAXIBOOST ON",
+      "indexId": "2743",
+      "indexTitle": "Mobile Suit Gundam Extreme VS MaxiBoost ON Premium Sound Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "aikagi-2-2b49d85c",
+      "canonicalTitle": "Aikagi 2",
+      "indexId": "2728",
+      "indexTitle": "Aikagi 2",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "cat-quest-ii",
       "canonicalTitle": "Cat Quest II",
       "indexId": "2700",
       "indexTitle": "Cat Quest 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "violetti-goottii",
+      "canonicalTitle": "Violetti Goottii",
+      "indexId": "2681",
+      "indexTitle": "Violetti Goottii",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "lady-in-a-leotard-with-a-gun",
+      "canonicalTitle": "Lady in a Leotard With a Gun",
+      "indexId": "2680",
+      "indexTitle": "Lady in A Leotard With A Gun",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "train-sim-world-2",
+      "canonicalTitle": "Train Sim World 2",
+      "indexId": "2679",
+      "indexTitle": "Train Sim World 2 Collectors Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "persona-5-strikers",
+      "canonicalTitle": "Persona 5 Strikers",
+      "indexId": "2675",
+      "indexTitle": "Persona 5 Scramble The Phantom Strikers",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "death-end-re-quest2",
+      "canonicalTitle": "Death end re;Quest2",
+      "indexId": "2672",
+      "indexTitle": "Death End reQuest 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "kizumonogatari-vr-c48eb8c9",
+      "canonicalTitle": "Kizumonogatari VR",
+      "indexId": "2657",
+      "indexTitle": "Kizumonogatari VR",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "monster-truck-championship",
+      "canonicalTitle": "Monster Truck Championship",
+      "indexId": "2650",
+      "indexTitle": "Monster Truck Championship",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "new-super-luckys-tale",
+      "canonicalTitle": "New Super Luckys Tale",
+      "indexId": "2628",
+      "indexTitle": "New Super Luckys Tale",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "carly-and-the-reaperman",
+      "canonicalTitle": "Carly and the Reaperman",
+      "indexId": "2625",
+      "indexTitle": "Carly and The Reaperman Escape From The Underworld",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pixel-ripped-1995",
+      "canonicalTitle": "Pixel Ripped 1995",
+      "indexId": "2599",
+      "indexTitle": "Pixel Ripped 1995",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "madden-nfl-21",
+      "canonicalTitle": "Madden NFL 21",
+      "indexId": "2549",
+      "indexTitle": "Madden NFL 21",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dirt-5",
+      "canonicalTitle": "DIRT 5",
+      "indexId": "2544",
+      "indexTitle": "DIRT 5",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "immortals-fenyx-rising",
+      "canonicalTitle": "Immortals Fenyx Rising",
+      "indexId": "2541",
+      "indexTitle": "Immortals Fenyx Rising",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "final-fantasy-viii",
+      "canonicalTitle": "Final Fantasy VIII Remastered",
+      "indexId": "2538",
+      "indexTitle": "Final Fantasy VIII Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "baldurs-gate-and-baldurs-gate-ii-enhanced-editions",
+      "canonicalTitle": "Baldur’s Gate and Baldur’s Gate II: Enhanced Editions",
+      "indexId": "2531",
+      "indexTitle": "Baldurs Gate and Baldurs Gate 2 Enhanced Editions",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "crystar",
+      "canonicalTitle": "CRYSTAR",
+      "indexId": "2529",
+      "indexTitle": "Crystar",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "super-robot-wars-30",
+      "canonicalTitle": "Super Robot Wars 30",
+      "indexId": "2500",
+      "indexTitle": "Super Robot Wars 30 Digital Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "river-city-girls",
+      "canonicalTitle": "River City Girls",
+      "indexId": "2494",
+      "indexTitle": "River City Girls",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "jak-3tm",
+      "canonicalTitle": "Jak 3™",
+      "indexId": "2476",
+      "indexTitle": "Jak 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "need-for-speedtm-heat",
+      "canonicalTitle": "Need for Speed™ Heat",
+      "indexId": "2450",
+      "indexTitle": "Need for Speed Heat Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "end-of-eternity-4k-hd-edition",
+      "canonicalTitle": "End of Eternity 4K HD Edition",
+      "indexId": "2446",
+      "indexTitle": "End of Eternity 4K HD Edtion",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "saints-row-the-third-remastered",
+      "canonicalTitle": "Saints Row: The Third Remastered",
+      "indexId": "2423",
+      "indexTitle": "Saints Row The Third Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "megamantm-zero-zx-legacy-collection",
+      "canonicalTitle": "MEGAMAN™ ZERO/ZX LEGACY COLLECTION",
+      "indexId": "2410",
+      "indexTitle": "Mega Man Zero ZX Legacy Collection",
       "platform": "ps4"
     },
     {
@@ -231,10 +5267,129 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "red-matter",
+      "canonicalTitle": "Red Matter",
+      "indexId": "2366",
+      "indexTitle": "Red Matter",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-wars-jedi-fallen-order",
+      "canonicalTitle": "Star Wars Jedi: Fallen Order",
+      "indexId": "2325",
+      "indexTitle": "Star Wars Jedi Fallen Order Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-wars-jedi-fallen-order",
+      "canonicalTitle": "Star Wars Jedi: Fallen Order",
+      "indexId": "2311",
+      "indexTitle": "Star Wars Jedi Fallen Order Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "chimpartytm",
+      "canonicalTitle": "Chimparty™",
+      "indexId": "2308",
+      "indexTitle": "Chimparty",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "need-for-speedtm-payback",
+      "canonicalTitle": "Need for Speed™ Payback",
+      "indexId": "2305",
+      "indexTitle": "Need for Speed Payback Deluxe Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "rogue-galaxytm",
+      "canonicalTitle": "Rogue Galaxy™",
+      "indexId": "2246",
+      "indexTitle": "Rogue Galaxy",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dark-chronicletm",
+      "canonicalTitle": "Dark Chronicle™",
+      "indexId": "2243",
+      "indexTitle": "Dark Chronicle",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "primaltm",
+      "canonicalTitle": "Primal™",
+      "indexId": "2241",
+      "indexTitle": "Primal",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dark-cloudtm",
+      "canonicalTitle": "Dark Cloud™",
+      "indexId": "2231",
+      "indexTitle": "Dark Cloud",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ys-memories-of-celceta",
+      "canonicalTitle": "Ys: Memories of Celceta",
+      "indexId": "2215",
+      "indexTitle": "Ys Memories of Celceta Kai",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "star-warstm-racer-revengetm",
+      "canonicalTitle": "Star Wars™: Racer Revenge™",
+      "indexId": "2204",
+      "indexTitle": "Star Wars Racer Revenge",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "jumanji-the-video-game",
+      "canonicalTitle": "Jumanji: The Video Game",
+      "indexId": "2175",
+      "indexTitle": "Jumanji The Video Game",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "hello-neighbor",
+      "canonicalTitle": "Hello Neighbor",
+      "indexId": "2145",
+      "indexTitle": "Hello Neighbor",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "vasara-collection-c7284311",
+      "canonicalTitle": "VASARA Collection",
+      "indexId": "2129",
+      "indexTitle": "Vasara Collection",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "judgment",
+      "canonicalTitle": "Judgment",
+      "indexId": "2123",
+      "indexTitle": "Judgment",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-sinking-city",
+      "canonicalTitle": "The Sinking City",
+      "indexId": "2110",
+      "indexTitle": "The Sinking City",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "kingdom-hearts-iii",
       "canonicalTitle": "KINGDOM HEARTS Ⅲ",
       "indexId": "2108",
       "indexTitle": "Kingdom Hearts 3",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "moss-vr",
+      "canonicalTitle": "Moss VR",
+      "indexId": "2087",
+      "indexTitle": "Moss VR",
       "platform": "ps4"
     },
     {
@@ -245,10 +5400,38 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "the-crewtm",
+      "canonicalTitle": "The Crew™",
+      "indexId": "2042",
+      "indexTitle": "The Crew",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "let-s-sing-2018-germany",
       "canonicalTitle": "Let's Sing 2018 (Germany)",
       "indexId": "2039",
       "indexTitle": "Lets Sing 2018",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "nex-machina",
+      "canonicalTitle": "Nex Machina",
+      "indexId": "2024",
+      "indexTitle": "Nex Machina Death Machine",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "shantae-risky-s-revenge-director-s-cut",
+      "canonicalTitle": "Shantae: Risky's Revenge - Director's Cut",
+      "indexId": "1992",
+      "indexTitle": "Shantae Riskys Revenge Directors Cut",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-bunker",
+      "canonicalTitle": "The Bunker",
+      "indexId": "1984",
+      "indexTitle": "The Bunker",
       "platform": "ps4"
     },
     {
@@ -259,6 +5442,69 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "kyoei-toshi-city-shrouded-in-shadow",
+      "canonicalTitle": "Kyoei Toshi: City Shrouded in Shadow",
+      "indexId": "1931",
+      "indexTitle": "Kyoei Toshi",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tropico-5",
+      "canonicalTitle": "Tropico 5",
+      "indexId": "1905",
+      "indexTitle": "Tropico 5 Complete Collection",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "dragon-quest-heroes-ii",
+      "canonicalTitle": "DRAGON QUEST HEROES II",
+      "indexId": "1897",
+      "indexTitle": "Dragon Quest Heroes 2 Futago no Ou to Yogen no Owari",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "armagallant-decks-of-destiny-eu",
+      "canonicalTitle": "ArmaGallant: Decks of Destiny EU",
+      "indexId": "1875",
+      "indexTitle": "ArmaGallant Decks of Destiny",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "white-day-a-labyrinth-named-school",
+      "canonicalTitle": "White Day: A Labyrinth Named School",
+      "indexId": "1850",
+      "indexTitle": "White Day A Labyrinth Named School",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "unchartedtm-drake-s-fortune-remastered",
+      "canonicalTitle": "Uncharted™: Drake's Fortune Remastered",
+      "indexId": "1839",
+      "indexTitle": "Uncharted Drakes Fortune Remastered",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "f1tm-2017",
+      "canonicalTitle": "F1™ 2017",
+      "indexId": "1835",
+      "indexTitle": "F1 2017",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ni-no-kuni-ii-revenant-kingdom",
+      "canonicalTitle": "Ni no Kuni II: Revenant Kingdom",
+      "indexId": "1798",
+      "indexTitle": "Ni no Kuni 2 Revenant Kingdom",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "darksiders-2-deathinitive-edition",
+      "canonicalTitle": "Darksiders 2 Deathinitive Edition",
+      "indexId": "1794",
+      "indexTitle": "Darksiders 2 Deathinitive Edition",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "call-of-duty-black-ops-iii",
       "canonicalTitle": "Call of Duty®: Black Ops III",
       "indexId": "1792",
@@ -266,10 +5512,108 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "dark-souls-ii-scholar-of-the-first-sin",
+      "canonicalTitle": "Dark Souls II: Scholar of the First Sin",
+      "indexId": "1790",
+      "indexTitle": "Dark Souls 2 Scholar of The First Sin",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "bulletstorm",
+      "canonicalTitle": "Bulletstorm",
+      "indexId": "1789",
+      "indexTitle": "Bulletstorm Full Clip Edition",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "pro-evolution-soccer-2017",
       "canonicalTitle": "Pro Evolution Soccer 2017",
       "indexId": "1784",
       "indexTitle": "Pro Evolution Soccer 2017 [PES 2017]",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "job-simulator",
+      "canonicalTitle": "Job Simulator",
+      "indexId": "1747",
+      "indexTitle": "Job Simulator",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tour-de-france-2014",
+      "canonicalTitle": "Tour de France 2014",
+      "indexId": "1740",
+      "indexTitle": "Le Tour De France 2014",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "eagle-flight",
+      "canonicalTitle": "Eagle Flight",
+      "indexId": "1714",
+      "indexTitle": "Eagle Flight VR",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "driveclubtm-vr",
+      "canonicalTitle": "DRIVECLUB™ VR",
+      "indexId": "1702",
+      "indexTitle": "DRIVECLUB VR",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "final-fantasy-x-x-2",
+      "canonicalTitle": "Final Fantasy X/X-2 HD Remaster",
+      "indexId": "1692",
+      "indexTitle": "Final Fantasy X X-2 HD Remaster",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ys-viii-lacrimosa-of-dana",
+      "canonicalTitle": "Ys VIII: Lacrimosa of DANA",
+      "indexId": "1672",
+      "indexTitle": "Ys VIII Lacrimosa of Dana",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "attack-on-titan",
+      "canonicalTitle": "Attack on Titan",
+      "indexId": "1669",
+      "indexTitle": "Attack on Titan Wings of Freedom",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "that-s-you-tm",
+      "canonicalTitle": "That's You!™",
+      "indexId": "1668",
+      "indexTitle": "Thats You",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-last-tinker",
+      "canonicalTitle": "The Last Tinker",
+      "indexId": "1663",
+      "indexTitle": "The Last Tinker City of Colors",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "robinson-the-journey",
+      "canonicalTitle": "Robinson: The Journey",
+      "indexId": "1649",
+      "indexTitle": "Robinson The Journey VR",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "the-amazing-spider-man-2tm",
+      "canonicalTitle": "The Amazing Spider-Man 2™",
+      "indexId": "1624",
+      "indexTitle": "The Amazing Spider Man 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "gravity-rushtm-2",
+      "canonicalTitle": "GRAVITY RUSH™ 2",
+      "indexId": "1619",
+      "indexTitle": "Gravity Rush 2",
       "platform": "ps4"
     },
     {
@@ -287,10 +5631,52 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "gone-home",
+      "canonicalTitle": "Gone Home",
+      "indexId": "1574",
+      "indexTitle": "Gone Home Console Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "tour-de-france-2015",
+      "canonicalTitle": "Tour de France 2015",
+      "indexId": "1567",
+      "indexTitle": "Le Tour De France 2015",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pupil-wandering-vr-c921368f",
+      "canonicalTitle": "Pupil: Wandering VR",
+      "indexId": "1534",
+      "indexTitle": "Pupil Wandering VR",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "ace-banana-3babefb4",
+      "canonicalTitle": "Ace Banana",
+      "indexId": "1530",
+      "indexTitle": "Ace Banana",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "dungeon-defenders-ii",
       "canonicalTitle": "Dungeon Defenders II",
       "indexId": "1521",
       "indexTitle": "Dungeon Defenders 2",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "invisible-inc",
+      "canonicalTitle": "Invisible Inc.",
+      "indexId": "1504",
+      "indexTitle": "Invisible Inc Console Edition",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "disc-jamtm",
+      "canonicalTitle": "Disc Jam™",
+      "indexId": "1501",
+      "indexTitle": "Disc Jam",
       "platform": "ps4"
     },
     {
@@ -301,10 +5687,66 @@
       "platform": "ps4"
     },
     {
+      "canonicalGameId": "starblood-arenatm",
+      "canonicalTitle": "StarBlood Arena™",
+      "indexId": "1491",
+      "indexTitle": "Starblood Arena VR",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "warhammer-40-000-deathwatch",
+      "canonicalTitle": "Warhammer 40,000: Deathwatch",
+      "indexId": "1432",
+      "indexTitle": "Warhammer 40000 Deathwatch",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "yonder-the-cloud-catcher-chronicles",
+      "canonicalTitle": "Yonder The Cloud Catcher Chronicles",
+      "indexId": "1410",
+      "indexTitle": "Yonder The Cloud Catcher Chronicles",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pure-pooltm",
+      "canonicalTitle": "Pure Pool™",
+      "indexId": "1381",
+      "indexTitle": "Pure Pool",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "school-girl-zombie-hunter",
+      "canonicalTitle": "School Girl Zombie Hunter",
+      "indexId": "1372",
+      "indexTitle": "SG/ZH School Girl Zombie Hunter",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "pixel-gear",
+      "canonicalTitle": "Pixel Gear",
+      "indexId": "1369",
+      "indexTitle": "Pixel Gear VR",
+      "platform": "ps4"
+    },
+    {
+      "canonicalGameId": "parappa-the-rapper-2tm",
+      "canonicalTitle": "PaRappa The Rapper 2™",
+      "indexId": "1353",
+      "indexTitle": "PaRappa The Rapper 2",
+      "platform": "ps4"
+    },
+    {
       "canonicalGameId": "grand-theft-auto-vi",
       "canonicalTitle": "Grand Theft Auto VI",
       "indexId": "14552",
       "indexTitle": "Grand Theft Auto VI (GTA 6)",
+      "platform": "ps5"
+    },
+    {
+      "canonicalGameId": "f1-22-championship-edition",
+      "canonicalTitle": "F1 22 Championship Edition",
+      "indexId": "14546",
+      "indexTitle": "F1 22 Champions Edition",
       "platform": "ps5"
     },
     {
@@ -315,10 +5757,38 @@
       "platform": "ps5"
     },
     {
+      "canonicalGameId": "graveyard-keeper-2",
+      "canonicalTitle": "Graveyard Keeper 2",
+      "indexId": "14508",
+      "indexTitle": "Graveyard Keeper II",
+      "platform": "ps5"
+    },
+    {
       "canonicalGameId": "redout-2",
       "canonicalTitle": "Redout 2",
       "indexId": "7810",
       "indexTitle": "Redout II",
+      "platform": "ps5"
+    },
+    {
+      "canonicalGameId": "bud-spencer-terence-hill-slaps-and-beans-2-22e151c6",
+      "canonicalTitle": "Bud Spencer Terence Hill Slaps And Beans 2",
+      "indexId": "7762",
+      "indexTitle": "Bud Spencer & Terence Hill: Slaps and Beans 2",
+      "platform": "ps5"
+    },
+    {
+      "canonicalGameId": "s-t-a-l-k-e-r-2-heart-of-chornobyl",
+      "canonicalTitle": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+      "indexId": "7524",
+      "indexTitle": "S.T.A.L.K.E.R. 2 Heart of Chernobyl",
+      "platform": "ps5"
+    },
+    {
+      "canonicalGameId": "the-witcher-3-wild-hunt-ps5",
+      "canonicalTitle": "The Witcher 3: Wild Hunt (PS5)",
+      "indexId": "7504",
+      "indexTitle": "The Witcher III Wild Hunt Complete Edition",
       "platform": "ps5"
     },
     {
@@ -343,13 +5813,13 @@
       "platform": "ps5"
     }
   ],
-  "schemaSha256": "c8cffbba9df3741211de43d9555793a71cc2c737cbe6cbde904bfd92d1ed35fe",
+  "schemaSha256": "68baaa1494be86c9cc0b7584d803c5e94d7d1b09d6cff6d7725e214a62f06d2f",
   "schemaVersion": 1,
-  "sourceManifestSha256": "84eacdf57433d43ad66aa8c875f2ba8498ce362d178d57c992118adaa03a2c69",
+  "sourceManifestSha256": "a0d5fba5b6fa1103c52c9275264642c79ea20721e002968752367b7b1dc31c6b",
   "unresolvedReleaseFields": {
-    "fileExtension": 21397,
-    "fileName": 21396,
-    "fileSize": 24963,
-    "gameVersion": 29171
+    "fileExtension": 21057,
+    "fileName": 21056,
+    "fileSize": 24234,
+    "gameVersion": 29107
   }
 }

@@ -8,7 +8,9 @@ use std::sync::{
     atomic::{AtomicUsize, Ordering},
 };
 use std::thread;
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::Duration;
+
+use crate::now_unix;
 
 use regex::Regex;
 use reqwest::blocking::Client;
@@ -16,19 +18,19 @@ use reqwest::header::{ACCEPT, CONTENT_DISPOSITION, CONTENT_TYPE, RANGE};
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum ProbeKind {
+pub(super) enum ProbeKind {
     Html,
     Head,
 }
 
 #[derive(Clone, Debug)]
-pub struct ProbeTask {
+pub(super) struct ProbeTask {
     pub url: String,
     pub kind: ProbeKind,
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
-pub struct Probe {
+pub(crate) struct Probe {
     pub url: String,
     pub status: String,
     pub http_status: u16,
@@ -41,14 +43,14 @@ pub struct Probe {
     pub evidence: String,
 }
 
-pub fn host(url: &str) -> String {
+pub(super) fn host(url: &str) -> String {
     url.split_once("://")
         .map(|(_, rest)| rest.split('/').next().unwrap_or(""))
         .unwrap_or("")
         .to_ascii_lowercase()
 }
 
-pub fn direct_extension(value: &str) -> Option<String> {
+pub(super) fn direct_extension(value: &str) -> Option<String> {
     let path = value.split(['?', '#']).next().unwrap_or(value);
     let extension = path.rsplit_once('.')?.1.to_ascii_lowercase();
     if matches!(
@@ -61,7 +63,7 @@ pub fn direct_extension(value: &str) -> Option<String> {
     }
 }
 
-pub fn read_cache(path: &Path) -> Result<HashMap<String, Probe>, String> {
+fn read_cache(path: &Path) -> Result<HashMap<String, Probe>, String> {
     if !path.exists() {
         return Ok(HashMap::new());
     }
@@ -77,12 +79,6 @@ pub fn read_cache(path: &Path) -> Result<HashMap<String, Probe>, String> {
         cache.insert(probe.url.clone(), probe);
     }
     Ok(cache)
-}
-
-fn now_unix() -> u64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_or(0, |time| time.as_secs())
 }
 
 fn clean_html_text(value: &str) -> String {
@@ -254,7 +250,7 @@ fn probe_one(task: &ProbeTask, client: &Client) -> Probe {
     probe
 }
 
-pub fn collect(
+pub(super) fn refresh(
     tasks: Vec<ProbeTask>,
     cache_path: &Path,
     fetch: bool,

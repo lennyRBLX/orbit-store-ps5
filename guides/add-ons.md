@@ -10,7 +10,7 @@ The catalogue has **667 add-ons for 207 games**, with **670 download options**. 
 
 Open **Add-ons**, after **Browse** in navigation, or choose **Add-ons (count)** on a game's details page to see its extras. The page works in the browser, native app and Orbit Zero, in Store, Crossbar, Cinema and Panorama.
 
-Search by the DLC name or base-game name. Filter by **Platform**, **Type**, **Source** and **Region**; **Recently added** is the default order. Enabled source settings also apply to add-ons.
+Search by the DLC name or base-game name. Filter by **Platform**, **Type** and **Region**; **Recently added** is the default order. Enabled source settings also apply to add-ons.
 
 Each tile identifies the add-on, its base game and its type. When separate DLC artwork is unavailable, Orbit uses the base game's artwork.
 
