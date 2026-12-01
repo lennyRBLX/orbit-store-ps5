@@ -1,6 +1,8 @@
 # Orbit Store Community Fork (Beta)
 
-The Community Fork release provides the PS5 service and browser interface. The native TV app and Orbit Zero are distributed upstream.
+The Community Fork release provides the PS5 service and browser interface. The native TV app is distributed upstream.
+
+> **Orbit Zero is not supported by the Community Fork.** From 1.9.7 Community Fork .10, the payload no longer accepts Orbit Zero connections, computer-to-PS5 transfers or streaming installs from a computer. The Orbit Zero sections below describe the upstream release.
 
 Orbit runs on your PS5. Pick a game, choose its source and format, and Orbit downloads it straight to the console or a drive plugged into it. Use it on your TV with a controller from the Games row, or open the PS5’s Orbit address on a phone or computer on your home network.
 
