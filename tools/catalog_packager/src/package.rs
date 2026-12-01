@@ -85,7 +85,7 @@ pub(crate) fn filter_packaged_games(
     sources: &mut Vec<Value>,
     entries: &mut Vec<PspkgEntry>,
 ) -> BTreeSet<String> {
-    let mut reviewed_game_ids = BTreeSet::new();
+    let mut reviewed_game_ids = crate::reviewed_bundles::game_ids().clone();
     let mut reviewed_package_indexes = BTreeSet::new();
     for line in include_str!("reviewed-game-exclusions.tsv").lines() {
         if line.is_empty() || line.starts_with('#') {
@@ -118,6 +118,7 @@ pub(crate) fn filter_packaged_games(
         !entry.title.eq_ignore_ascii_case(EXCLUDED_GAME_TITLE)
             && !reviewed_package_indexes
                 .contains(&(entry.platform.as_str(), entry.index_id.as_str()))
+            && !crate::reviewed_bundles::contains_index(&entry.platform, &entry.index_id)
             && !excluded_source_refs
                 .contains(&format!("pspkg-{}:{}", entry.platform, entry.ordinal))
     });
@@ -209,7 +210,7 @@ pub fn write_catalog(options: Options) -> Result<()> {
     fs::create_dir_all(&cache_dir)?;
     inherit_canonical_insights(&mut sources, &canonical)?;
     let archive_path = output_dir.join("games.pb.gz");
-    let archived = archive_path
+    let mut archived = archive_path
         .try_exists()?
         .then(|| -> Result<_> { Ok(GamesPackage::decode(read_gzip(&archive_path)?.as_slice())?) })
         .transpose()?;
@@ -231,6 +232,14 @@ pub fn write_catalog(options: Options) -> Result<()> {
         .as_ref()
         .map(|_| Locations::read(&output_dir))
         .transpose()?;
+    // The corrected stage can republish verified standalone routes even when
+    // their former bundle links are older than the incremental fetch cutoff.
+    let (bundle_links, bundle_indexes) = archived
+        .as_mut()
+        .zip(locations.as_mut())
+        .map_or_else(Default::default, |(previous, locations)| {
+            locations.prune_bundles(previous)
+        });
     let mut published_games = BTreeMap::new();
     let owner_ids: Vec<_> =
         if let Some((update, locations)) = update.as_ref().zip(locations.as_ref()) {
@@ -262,9 +271,11 @@ pub fn write_catalog(options: Options) -> Result<()> {
                 .collect();
             for indexes in &mut indexes_by_game {
                 indexes.retain(|index| {
-                    selected_indexes
+                    (selected_indexes
                         .get(&index.platform)
                         .is_some_and(|ids| ids.contains(&index.index_id))
+                        || bundle_indexes
+                            .contains(&(index.platform.clone(), index.index_id.clone())))
                         && !known_indexes.contains(&index_key(index))
                 });
             }
@@ -272,7 +283,7 @@ pub fn write_catalog(options: Options) -> Result<()> {
                 if let Some(rows) = source["releases"].as_array_mut() {
                     let owner = owner_ids[canonical[i]].as_str();
                     rows.retain(|row| {
-                        update.matches(row)
+                        (update.matches(row) || bundle_links.contains(url(row)))
                             && !known_links.contains(&(owner, string(row, "platform"), url(row)))
                     });
                 }

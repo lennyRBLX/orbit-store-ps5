@@ -1,42 +1,42 @@
 {
   "counts": {
     "addonLinks": 6403,
-    "addons": 1718,
+    "addons": 1723,
     "franchises": 281,
-    "games": 6318,
-    "gamesWithBackground": 4370,
-    "gamesWithCompletionHours": 4473,
-    "gamesWithDeveloper": 4074,
-    "gamesWithIcon": 4805,
-    "gamesWithKeyArt": 1268,
-    "gamesWithMaturityLabel": 3036,
-    "gamesWithMetacriticScore": 3786,
-    "gamesWithPlayStationRating": 3037,
+    "games": 6296,
+    "gamesWithBackground": 4367,
+    "gamesWithCompletionHours": 4464,
+    "gamesWithDeveloper": 4070,
+    "gamesWithIcon": 4799,
+    "gamesWithKeyArt": 1267,
+    "gamesWithMaturityLabel": 3035,
+    "gamesWithMetacriticScore": 3783,
+    "gamesWithPlayStationRating": 3036,
     "gamesWithPlayStationStoreCountries": 36,
-    "gamesWithPreviews": 4151,
-    "gamesWithReleaseRegions": 4426,
-    "gamesWithTextLogo": 3870,
-    "gamesWithThemeColor": 3083,
-    "playStationPackageIndexes": 5884,
-    "releaseLinks": 44749,
-    "releaseLocationGroups": 4115
+    "gamesWithPreviews": 4147,
+    "gamesWithReleaseRegions": 4420,
+    "gamesWithTextLogo": 3869,
+    "gamesWithThemeColor": 3082,
+    "playStationPackageIndexes": 5863,
+    "releaseLinks": 44731,
+    "releaseLocationGroups": 4116
   },
   "files": {
     "addons.pb.gz": {
-      "bytes": 294328,
-      "sha256": "aef9c844ef5b621409b2ab6184fa305f862d4d7224ee52260a69ab4660ca0c35"
+      "bytes": 291111,
+      "sha256": "d914e5303ed821e9ac41262ef4b778babc2ac9c85c18dcf8553406f3e920364e"
     },
     "franchises.pb.gz": {
-      "bytes": 13595,
-      "sha256": "1140849111adc7d04c714a529198f31751a3d3bbeeaf944489486dc3c2a7d13a"
+      "bytes": 13469,
+      "sha256": "8618bb95844500da2ac27b47c64ea7011ff06a3741cead2f9b5a4cb08350c1b8"
     },
     "games.pb.gz": {
-      "bytes": 2193129,
-      "sha256": "f2aed06cd7aa1e97378fa78ea2e379c6eb8612241ec8a87863b890d0a32d6a3b"
+      "bytes": 2150624,
+      "sha256": "a958a909ba8724f05685f3d90e8167675ed15c3b71c78b11a8ef2024b3f70608"
     },
     "release_locations.pb.gz": {
-      "bytes": 1646163,
-      "sha256": "f6c8648935e5442e8e52fcf732e50bfee9c7b959354c411125f33d693f1b800f"
+      "bytes": 1628582,
+      "sha256": "27e93db695dea7a4fde1f75ed7e9bccdda37af2f4f9fab93a02e328f8a37798c"
     }
   },
   "insightPageCache": {
@@ -264,7 +264,7 @@
     "scoresCarriedForward": 73
   },
   "lastCatalogueFetchDate": "2026-11-29",
-  "packagedAtUnixSeconds": 1796082973,
+  "packagedAtUnixSeconds": 1796099433,
   "probeCandidates": 43852,
   "probeRecords": 43852,
   "probeStatusCounts": {
@@ -280,7 +280,7 @@
     "ok_head": 55,
     "ok_html": 17416
   },
-  "pspkgHighConfidenceMerges": 790,
+  "pspkgHighConfidenceMerges": 788,
   "pspkgMatchedAliases": [
     {
       "canonicalGameId": "octopath-traveler-0",
@@ -2026,13 +2026,6 @@
       "platform": "ps4"
     },
     {
-      "canonicalGameId": "pac-mantm-championship-edition-2-arcade-game-seriestm",
-      "canonicalTitle": "PAC-MAN™ Championship Edition 2 + Arcade Game Series™",
-      "indexId": "6036",
-      "indexTitle": "Pac Man Championship Edition 2 + Arcade Game Series",
-      "platform": "ps4"
-    },
-    {
       "canonicalGameId": "ghost-song",
       "canonicalTitle": "Ghost Song",
       "indexId": "6033",
@@ -3017,13 +3010,6 @@
       "canonicalTitle": "A Plague Tale: Innocence",
       "indexId": "5615",
       "indexTitle": "A Plague Tale Innocence",
-      "platform": "ps4"
-    },
-    {
-      "canonicalGameId": "s-t-a-l-k-e-r-legends-of-the-zone-trilogy",
-      "canonicalTitle": "S.T.A.L.K.E.R. Legends of The Zone Trilogy",
-      "indexId": "5614",
-      "indexTitle": "STALKER Legends of The Zone Trilogy",
       "platform": "ps4"
     },
     {
@@ -5817,9 +5803,9 @@
   "schemaVersion": 1,
   "sourceManifestSha256": "a0d5fba5b6fa1103c52c9275264642c79ea20721e002968752367b7b1dc31c6b",
   "unresolvedReleaseFields": {
-    "fileExtension": 21057,
-    "fileName": 21056,
-    "fileSize": 24234,
-    "gameVersion": 29107
+    "fileExtension": 21053,
+    "fileName": 21052,
+    "fileSize": 24225,
+    "gameVersion": 29095
   }
 }

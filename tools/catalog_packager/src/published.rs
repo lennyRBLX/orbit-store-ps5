@@ -6,7 +6,7 @@ use crate::{
     qualify::game_metadata::title_ids,
     schema::{
         AddonLocationGroup, AddonsPackage, FranchiseGroup, FranchisesPackage, GamesPackage,
-        PackageIndexKey, PlayStationPackageIndex, ReleaseLocationsPackage,
+        PackageIndexKey, PackageIndexKind, PlayStationPackageIndex, ReleaseLocationsPackage,
     },
 };
 use prost::Message;
@@ -30,6 +30,87 @@ impl Locations {
             addons: AddonsPackage::decode(read("addons.pb.gz")?.as_slice())?,
             franchises: FranchisesPackage::decode(read("franchises.pb.gz")?.as_slice())?,
         })
+    }
+
+    pub fn prune_bundles(
+        &mut self,
+        package: &mut GamesPackage,
+    ) -> (BTreeSet<String>, BTreeSet<(String, String)>) {
+        const GTA_III: &str = "grand-theft-auto-iii-the-definitive-edition";
+        let legacy_gta = package.games.iter().any(|game| {
+            game.orbit_id == GTA_III
+                && game
+                    .playstation_title_ids
+                    .iter()
+                    .any(|id| id == "PPSA03524")
+        });
+        let mut links = BTreeSet::new();
+        let mut indexes = BTreeSet::new();
+        let ids = crate::reviewed_bundles::game_ids();
+        let mut removed_titles = BTreeSet::new();
+        package.games.retain_mut(|game| {
+            if ids.contains(game.orbit_id.as_str()) {
+                removed_titles.insert(game.title.clone());
+                indexes.extend(
+                    game.playstation_package_indices
+                        .iter()
+                        .map(|index| (index.platform.clone(), index.index_id.clone())),
+                );
+                return false;
+            }
+            let normalize_gta = legacy_gta && game.orbit_id == GTA_III;
+            if normalize_gta {
+                game.playstation_title_ids.retain(|id| {
+                    matches!(
+                        id.as_str(),
+                        "CUSA23501" | "CUSA26613" | "PPSA03527" | "PPSA03528"
+                    )
+                });
+            }
+            game.playstation_package_indices.retain(|index| {
+                if normalize_gta && matches!(index.index_id.as_str(), "6689" | "7305") {
+                    indexes.insert((index.platform.clone(), index.index_id.clone()));
+                    return false;
+                }
+                !crate::reviewed_bundles::contains_index(&index.platform, &index.index_id)
+            });
+            true
+        });
+        let retained_titles: BTreeSet<_> = package
+            .games
+            .iter()
+            .map(|game| game.title.as_str())
+            .collect();
+        removed_titles.retain(|title| !retained_titles.contains(title.as_str()));
+
+        let removed_key = |index: Option<&PackageIndexKey>| {
+            let (kind, id, platform) = location_key(index);
+            match PackageIndexKind::try_from(kind) {
+                Ok(PackageIndexKind::Orbit) => ids.contains(id),
+                Ok(PackageIndexKind::PlayStation) => {
+                    crate::reviewed_bundles::contains_index(platform, id)
+                }
+                _ => false,
+            }
+        };
+        self.releases.groups.retain(|group| {
+            let owner = group.orbit_game_id.as_str();
+            if ids.contains(owner) || (legacy_gta && owner == GTA_III) {
+                links.extend(group.download_links.iter().map(|link| link.link.clone()));
+                return false;
+            }
+            !removed_key(group.package_index.as_ref())
+        });
+        self.addons
+            .groups
+            .retain(|group| !removed_key(group.package_index.as_ref()));
+        self.franchises.groups.retain_mut(|group| {
+            group
+                .game_titles
+                .retain(|title| !removed_titles.contains(title));
+            !group.game_titles.is_empty()
+        });
+        (links, indexes)
     }
 }
 

@@ -162,6 +162,8 @@ impl Entity {
         // The PS5 classic and remake share an unqualified storefront title.
         let title = if title.is_empty() {
             title
+        } else if let Some(standalone) = crate::reviewed_bundles::standalone_title(id) {
+            standalone
         } else {
             match id {
                 "PPSA07813" => "Resident Evil 2 (1998)",
@@ -454,11 +456,14 @@ impl Library {
     fn load(data: &Data) -> Result<Self> {
         let mut lib = Self::default();
         for (i, row) in list(&data["orbit-games"]).iter().enumerate() {
-            let platform = platform(s(row, "titleId"), s(row, "platform"));
+            let title_id = s(row, "titleId");
+            let platform = platform(title_id, s(row, "platform"));
             let key = format!("orbit:{}:{platform}", s(row, "id"));
+            let reviewed_title_id =
+                crate::reviewed_bundles::standalone_title(title_id).map_or("", |_| title_id);
             lib.entities.entry(key).or_default().add(
                 s(row, "title"),
-                "",
+                reviewed_title_id,
                 platform,
                 "orbit-games",
                 &format!("orbit-games:{i}"),
@@ -548,7 +553,39 @@ impl Library {
                 );
                 if section == "releases" {
                     for (i, link) in list(row).iter().enumerate() {
-                        e.link(link, src, &format!("{r}:{i}"), id, "");
+                        let link_id = match (id.as_str(), s(link, "id"), s(link, "titleId")) {
+                            // This opaque mirror is paired with the FileKeeper package
+                            // for Black Ops II in the source's PS4 release listing.
+                            ("CUSA57547", "r7f9ac736481f", _) => "CUSA57548",
+                            ("CUSA57547", _, "CUSA57548") => "CUSA57548",
+                            ("CUSA10785", _, "CUSA10788") => "CUSA10788",
+                            ("CUSA23501", _, "CUSA26615") => "CUSA26615",
+                            ("CUSA23501", _, "CUSA26618") => "CUSA26618",
+                            ("CUSA43932", _, "CUSA43978") => "CUSA43978",
+                            ("CUSA43932", _, "CUSA43980") => "CUSA43980",
+                            ("PPSA03525", "r58604ce3f334", _) => "PPSA03525",
+                            ("PPSA03525", "r78b22ea539eb", _) => "PPSA03528",
+                            ("PPSA03525", "r5aea56571041", _) => "PPSA03531",
+                            // The remaining URLs are labeled only as Trilogy mirrors.
+                            ("PPSA03525", _, "") => continue,
+                            _ => id,
+                        };
+                        let reference = format!("{r}:{i}");
+                        let target = lib
+                            .entities
+                            .entry(format!("padrino:{link_id}"))
+                            .or_default();
+                        if link_id != id {
+                            target.add(
+                                crate::reviewed_bundles::standalone_title(link_id).unwrap(),
+                                link_id,
+                                platform(link_id, ""),
+                                src,
+                                &reference,
+                                None,
+                            );
+                        }
+                        target.link(link, src, &reference, link_id, "");
                     }
                 }
             }
@@ -582,6 +619,22 @@ impl Library {
                     .or_default();
                 e.add(title, id, platform, &src, &r, Some(row));
                 for (j, link) in list(&row["downloadLinks"]).iter().enumerate() {
+                    if name == "dlps" {
+                        let label = s(link, "name");
+                        let gta_trilogy = id == "PPSA03525"
+                            && title.eq_ignore_ascii_case(
+                                "Grand Theft Auto The Trilogy The Definitive Edition",
+                            )
+                            && !label.ends_with(" part 1");
+                        let metal_gear_bundle = id == "PPSA14363"
+                            && title
+                                .eq_ignore_ascii_case("Metal Gear Solid Master Collection Vol 1")
+                            && (label.ends_with(" part 3") || label.ends_with(" part 4"));
+                        if gta_trilogy || metal_gear_bundle {
+                            // The standalone source supplies the verified links.
+                            continue;
+                        }
+                    }
                     let mut link = link.clone();
                     for k in ["version", "sizeBytes", "downloadSource"] {
                         link[k] = row[k].clone();
@@ -598,6 +651,21 @@ impl Library {
                     continue;
                 }
                 let href = s(row, "href");
+                let index = href
+                    .strip_suffix(".html")
+                    .and_then(|path| path.rsplit_once('-'))
+                    .map_or("", |(_, id)| id);
+                if crate::reviewed_bundles::contains_index(p, index) {
+                    continue;
+                }
+                let title = match (p, index) {
+                    ("ps4", "13722") => "Call of Duty: Black Ops",
+                    ("ps5", "14251") => "Metal Gear Solid: Master Collection Version",
+                    ("ps5", "14252") => {
+                        "Metal Gear Solid 3: Snake Eater – Master Collection Version"
+                    }
+                    _ => title,
+                };
                 let reference = format!("{src}:{i}");
                 let e = lib.entities.entry(format!("{src}:{href}")).or_default();
                 e.add(title, "", p, &src, &reference, Some(row));
@@ -812,6 +880,27 @@ pub(super) fn build(
         .collect::<Vec<_>>();
     games.sort_by_cached_key(|g| (casefold(s(g, "title")), s(g, "id").to_owned()));
     let mut used = assign_game_ids(&mut games)?;
+    let excluded = crate::reviewed_bundles::game_ids();
+    let mut excluded_refs = BTreeSet::new();
+    games.retain(|game| {
+        let id = s(game, "id");
+        if !excluded.contains(id) {
+            return true;
+        }
+        used.remove(id);
+        excluded_refs.extend(
+            list(&game["sourceRefs"])
+                .iter()
+                .filter_map(Value::as_str)
+                .map(str::to_owned),
+        );
+        false
+    });
+    let mut pspkg_entries = pspkg_entries;
+    pspkg_entries.retain(|entry| {
+        !crate::reviewed_bundles::contains_index(&entry.platform, &entry.index_id)
+            && !excluded_refs.contains(&format!("pspkg-{}:{}", entry.platform, entry.ordinal))
+    });
     let mut by_orbit = HashMap::new();
     let mut by_tid = HashMap::new();
     let mut by_title: HashMap<_, Set> = HashMap::new();
@@ -1288,6 +1377,67 @@ mod tests {
         assert_eq!(game["releases"][0]["platform"], "ps5");
         assert_eq!(game["releases"][0]["playStationTitleId"], "PPSA04027");
         assert_eq!(game["releases"][0]["url"], "https://example.test/bundle");
+    }
+
+    #[test]
+    fn black_ops_provider_listing_keeps_the_individual_ps4_releases() {
+        let mut data = Data::new();
+        for source in [
+            "orbit-games",
+            "orbit-v3",
+            "orbit-v4",
+            "orbit-v5",
+            "orbit-v6",
+            "orbit-v7",
+            "orbit-v8",
+            "orbit-releases",
+            "orbit-addons",
+            "orbit-catalog",
+            "pspkg-ps4",
+            "pspkg-ps5",
+        ] {
+            data.insert(source.into(), json!([]));
+        }
+        for provider in pegasus_providers() {
+            data.insert(format!("pegasus-{provider}"), json!({"packages": []}));
+        }
+        data.insert(
+            "padrino-upstream".into(),
+            json!({
+                "games": [{
+                    "id": "CUSA57547",
+                    "title": "Call of Duty Black Ops I & II",
+                    "platform": "ps4"
+                }],
+                "pages": {},
+                "releases": {"CUSA57547": [
+                    {"url": "https://example.test/first"},
+                    {"url": "https://example.test/second", "titleId": "CUSA57548"},
+                    {"url": "https://example.test/mirror", "id": "r7f9ac736481f"}
+                ]}
+            }),
+        );
+        let Library { entities, .. } = Library::load(&data).unwrap();
+        let mut games: Vec<_> = group_entities(entities)
+            .into_values()
+            .map(|(key, entity)| entity.game(&key, &Value::Null))
+            .collect();
+        games.sort_by(|a, b| s(a, "title").cmp(s(b, "title")));
+        let [first, second] = games.as_slice() else {
+            panic!("expected a game for each PS4 package");
+        };
+        assert_eq!(first["id"], "call-of-duty-black-ops");
+        assert_eq!(first["titleIds"]["ps4"], json!(["CUSA57547"]));
+        assert_eq!(first["releases"][0]["url"], "https://example.test/first");
+        assert_eq!(second["id"], "call-of-duty-black-ops-ii");
+        assert_eq!(second["titleIds"]["ps4"], json!(["CUSA57548"]));
+        assert_eq!(
+            list(&second["releases"])
+                .iter()
+                .map(|row| s(row, "url"))
+                .collect::<Vec<_>>(),
+            ["https://example.test/mirror", "https://example.test/second"]
+        );
     }
 
     #[test]

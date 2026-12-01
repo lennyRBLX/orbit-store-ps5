@@ -5,6 +5,7 @@ mod io;
 mod package;
 mod published;
 pub mod qualify;
+mod reviewed_bundles;
 mod schema;
 
 pub use enrichment_ids::write_enrichment_ids;

@@ -64,6 +64,10 @@ Staging deduplicates games within each PlayStation platform in `.tmp/games/` and
 groups franchises in `.tmp/collections/`. PS4 and PS5 releases retain their
 platform-specific title IDs, release links, and package indexes when their
 catalogue entries share a canonical game ID.
+Games excludes reviewed multi-product bundles and combined provider listings.
+When a listing contains links to verified individual PlayStation packages,
+the packager keeps them with the corresponding games. Single-product remasters,
+integrated compilations, and base-game editions with DLC remain eligible.
 After grouping games, staging fills missing Metacritic and HowLongToBeat
 records from versioned public snapshots. This also covers games supplied only
 by third-party catalogues. Matches require an exact normalized title or known
