@@ -68,7 +68,7 @@ Using the upstream browser version of Orbit 0.6.0 or later? There, open **App se
 
 ## Use the browser version
 
-1. Get `orbit_store.elf` and `orbit_store.elf.sha256` from the [latest release](https://github.com/saawant12/orbit-store-ps5/releases/latest), then [verify the checksum](#verify-the-ps5-files).
+1. Get `orbit_store.elf` and `orbit_store.elf.sha256` from the [Community Fork release](https://github.com/lennyRBLX/orbit-store-ps5/releases/latest), then [verify the checksum](#verify-the-ps5-files).
 2. Load the ELF through your payload manager. Orbit saves its runtime and creates its browser shortcut in the PS5 **Media tab**.
 3. Open **Orbit Store**, then **App settings → Sources & accounts**. Choose the sources you want to use, including Archive.org, Vikingfile and AkiraBox, and acknowledge the notice. Only download material you have permission to obtain and use.
 
@@ -139,10 +139,10 @@ Orbit does not create or advertise these names. Your router or local name servic
 In Payload Manager, open **Settings → Manage Sources → Add Source** and enter:
 
 ```text
-https://raw.githubusercontent.com/saawant12/orbit-store-ps5/main/payloads.json
+https://raw.githubusercontent.com/lennyRBLX/orbit-store-ps5/main/payloads.json
 ```
 
-Open the Orbit Store source, download **Orbit Store (Beta)**, then run `orbit_store.elf`.
+Open **Orbit Store Community Fork**, download **Orbit Store (Community Fork)**, then run `orbit_store.elf`.
 
 ### Keep a manager copy up to date
 
@@ -168,7 +168,7 @@ In the native app, open **App settings → Updates & startup**. In the browser�
 
 ### Update the download service
 
-In the Community Fork browser, open **Settings → Updates & startup → Check for updates**. **Running** shows your service version, **Saved for next start** shows the local copy, and **Latest release** links to the latest stable release of the official Orbit Store. A newer official version also appears in [release notifications](notifications.md).
+In the Community Fork browser, open **Settings → Updates & startup → Check for updates**. **Running** shows your service version, **Saved for next start** shows the local copy, and **Latest release** links to the latest Community Fork release. A newer version also appears in [release notifications](notifications.md).
 
 To update the fork manually:
 

@@ -86,7 +86,7 @@ The Games and Media versions share the same downloads, favourites and service se
 
 For direct console downloads, you need a PS5 that can run homebrew ELF payloads, a payload manager or ELF loader, internet access on the console, and enough writable storage. For downloads through your computer, see [Orbit Zero](#orbit-zero-for-mac-windows-and-linux) below.
 
-1. **Choose how to open Orbit.** Download the files from the [latest release](https://github.com/saawant12/orbit-store-ps5/releases/latest), verify them and follow the table above. Use the Games version, the Media version or both.
+1. **Choose how to open Orbit.** Get the [Community Fork ELF and checksum](https://github.com/lennyRBLX/orbit-store-ps5/releases/latest). For the native TV app, use the [upstream release](https://github.com/saawant12/orbit-store-ps5/releases/latest). Verify the files and follow the table above.
 2. **Choose your sources.** Choose sources in the TV app’s setup screen or **App settings → Sources & accounts**. Select the sources you want to use, including Archive.org, Vikingfile and AkiraBox, and acknowledge the download notice. Your choices apply across both versions.
 3. **Pick a download.** Open a game and select its main download button to review **Download options**. Choose **Source**, **Download using** and **Save to**, then confirm the download. Direct options download from the TV app. Vikingfile first checks for a direct link using your sign-in; options needing verification open the provider page on the PS5, keeping your selected game, source and drive. Choose **Open Vikingfile on PS5** in the native app or **Open download page on PS5** in the browser version. For **Vikingfile and AkiraBox**, complete verification and wait without pressing Download. Orbit captures the matching link and returns to the app automatically.
 4. **Follow your queue.** Open Downloads on the TV or a connected device to check progress, pause or resume.
@@ -219,7 +219,7 @@ The desktop app supports **ARM64 and x64** computers and the same **26 interface
 
 ## Beta status
 
-**Orbit Store is an experimental beta.** [Download the latest release](https://github.com/saawant12/orbit-store-ps5/releases/latest). The matching components in release **1.9.7** have these version numbers:
+**Orbit Store is an experimental beta.** The [Community Fork release](https://github.com/lennyRBLX/orbit-store-ps5/releases/latest) includes the service and browser interface. The following table describes the [upstream 1.9.7 release](https://github.com/saawant12/orbit-store-ps5/releases/latest).
 
 | Component | Version |
 | --- | --- |
@@ -237,12 +237,12 @@ Older apps receive only catalogue data their version supports. Some older feeds 
 
 ## Using the beta
 
-The [release downloads](https://github.com/saawant12/orbit-store-ps5/releases/latest) include:
+The [Community Fork release](https://github.com/lennyRBLX/orbit-store-ps5/releases/latest) includes the ELF, its checksum and the corresponding source bundle. The [upstream downloads](https://github.com/saawant12/orbit-store-ps5/releases/latest) also include the following components.
 
 - Orbit Zero for Mac, Windows and Linux, in ARM64 and x64 builds. Follow the [desktop installation guide](guides/orbit-zero-installation.md).
 
 - [PPSA99177.ffpkg](https://github.com/saawant12/orbit-store-ps5/releases/latest/download/PPSA99177.ffpkg), the native TV app, and [its checksum](https://github.com/saawant12/orbit-store-ps5/releases/latest/download/PPSA99177.ffpkg.sha256).
-- [orbit_store.elf](https://github.com/saawant12/orbit-store-ps5/releases/latest/download/orbit_store.elf), the download service and browser interface, and [its checksum](https://github.com/saawant12/orbit-store-ps5/releases/latest/download/orbit_store.elf.sha256).
+- [Upstream orbit_store.elf](https://github.com/saawant12/orbit-store-ps5/releases/latest/download/orbit_store.elf) and [its checksum](https://github.com/saawant12/orbit-store-ps5/releases/latest/download/orbit_store.elf.sha256).
 - The complete source and licence bundle for the PS5 service, browser interface, native TV app and their open-source components, with build instructions.
 
 The ELF and FFPKG each have a matching `.sha256` file. Desktop packages use the release’s **`SHA256SUMS`** file. Follow the verification commands for [PS5 files](guides/getting-started.md#verify-the-ps5-files) or [desktop packages](guides/orbit-zero-installation.md#verify-your-download), then use the installation guide for your app.
@@ -250,10 +250,10 @@ The ELF and FFPKG each have a matching `.sha256` file. Desktop packages use the 
 To download Orbit through **Payload Manager**, open **Settings → Manage Sources → Add Source** and paste:
 
 ```text
-https://raw.githubusercontent.com/saawant12/orbit-store-ps5/main/payloads.json
+https://raw.githubusercontent.com/lennyRBLX/orbit-store-ps5/main/payloads.json
 ```
 
-Open the **Orbit Store** source, download **Orbit Store (Beta)**, then run `orbit_store.elf`. The feed includes its version and SHA-256 checksum using the [Payload Manager repository format](https://github.com/itsPLK/ps5-payload-manager/blob/main/CUSTOM_REPOSITORIES.md).
+Open the **Orbit Store Community Fork** source, download **Orbit Store (Community Fork)**, then run `orbit_store.elf`. The feed includes its version and SHA-256 checksum using the [Payload Manager repository format](https://github.com/itsPLK/ps5-payload-manager/blob/main/CUSTOM_REPOSITORIES.md).
 
 For browser setup, manager integration and local network access, follow [Getting started](guides/getting-started.md). Only download material you have permission to obtain and use.
 
@@ -263,9 +263,9 @@ Keep the PS5 awake while downloading. Closing the storefront leaves downloads ru
 
 ## Updating or reinstalling Orbit
 
-The Community Fork checks the [official Orbit Store releases](https://github.com/saawant12/orbit-store-ps5/releases/latest). When the official service version is newer than the version your fork is based on, Orbit can notify you in the browser, on the PS5 or through ntfy. Choose your notification channels in [notification settings](guides/notifications.md).
+The service checks [Community Fork releases](https://github.com/lennyRBLX/orbit-store-ps5/releases/latest). You can receive update alerts in the browser, on the PS5 or through ntfy. Choose your channels in [notification settings](guides/notifications.md).
 
-In the browser, open **Settings → Updates & startup → Check for updates**. **Latest release** links to the official release page. To update the Community Fork itself, download the ELF and checksum from the [Community Fork releases](https://github.com/lennyRBLX/orbit-store-ps5/releases/latest) and follow the [manual service update steps](guides/getting-started.md#update-the-download-service).
+In the browser, open **Settings → Updates & startup → Check for updates**. Choose **Latest release** to get the Community Fork ELF and checksum. Follow the [manual service update steps](guides/getting-started.md#update-the-download-service).
 
 For installations from older betas and queue compatibility, see [Upgrading an older version](guides/getting-started.md#upgrading-an-older-version). For the desktop app, follow [Update Orbit Zero](guides/orbit-zero-installation.md#update-orbit-zero).
 

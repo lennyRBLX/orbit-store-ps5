@@ -6,7 +6,7 @@ Orbit Store can send PS5 notifications and optional notifications through [ntfy]
 
 Choose **On this PS5**, ntfy, or both. You can select download completion or failure, successful or failed package installation, and available Orbit updates. Installation notifications also say whether the downloaded package was deleted.
 
-With update notifications enabled, the service checks ten minutes after startup and then every six hours. It sends one notification per newer stable release from the [official Orbit Store repository](https://github.com/saawant12/orbit-store-ps5/releases/latest). The Community Fork compares the official version with the upstream version it is based on.
+With update notifications enabled, the service checks ten minutes after startup and then every six hours. It sends one notification per newer release from the [Community Fork repository](https://github.com/lennyRBLX/orbit-store-ps5/releases/latest).
 
 ## Set up ntfy
 
