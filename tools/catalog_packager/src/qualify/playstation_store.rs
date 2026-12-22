@@ -44,21 +44,13 @@ pub(super) fn product_url(product: &str, title_ids: &[String]) -> Option<String>
 }
 
 pub(super) fn product_platform(product: &str) -> Option<&'static str> {
-    match &product_title_id(product)?[..4] {
-        "CUSA" => Some("ps4"),
-        "PPSA" => Some("ps5"),
-        _ => None,
-    }
+    super::title_platform(product_title_id(product)?)
 }
 
 pub(super) fn patch_host(id: &str) -> Option<&'static str> {
-    let (prefix, digits) = id.as_bytes().split_at_checked(4)?;
-    if digits.len() != 5 || !digits.iter().all(u8::is_ascii_digit) {
-        return None;
-    }
-    match prefix {
-        b"CUSA" => Some("orbispatches.com"),
-        b"PPSA" => Some("prosperopatches.com"),
+    match super::title_platform(id)? {
+        "ps4" => Some("orbispatches.com"),
+        "ps5" => Some("prosperopatches.com"),
         _ => None,
     }
 }

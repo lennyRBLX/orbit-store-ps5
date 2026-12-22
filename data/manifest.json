@@ -31,8 +31,8 @@
       "sha256": "cf57f9290013f83fd2f608ace6a7c72bf2c3af0f0e55973ce3a11dbee79083fa"
     },
     "games.pb.gz": {
-      "bytes": 2255423,
-      "sha256": "85ea76616c4adb51e0003513960f365a9d1a626b3eb8defb690f31d9083ecbaf"
+      "bytes": 2255401,
+      "sha256": "e08a9afe0ec7fa91eb9a247d917bc4ad5927592e7344344105528a9d7a0ba396"
     },
     "release_locations.pb.gz": {
       "bytes": 1709248,

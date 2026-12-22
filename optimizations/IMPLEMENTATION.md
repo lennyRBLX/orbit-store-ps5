@@ -33,3 +33,9 @@ The two-system offline batch passed all 92 host tests again. After the final cap
 ## Consumer compatibility
 
 The [source integration run](../../orbit-source/optimizations/IMPLEMENTATION.md#integration-checks) read the existing four archives and manifest through a sandboxed loopback fixture. At revision `1797964726`, the host accepted 6,456 games, 1,770 add-ons and 283 franchises. The reader excludes auxiliary product codes from artwork and platform identity. The prior working tree's data patch was byte-identical after verification.
+
+### Community Fork .14 release check
+
+The previous .13 reader rejected the full catalogue when a game also listed an auxiliary product code. The packager now limits published PlayStation title IDs to CUSA or PPSA and five digits. The release snapshot removes only `MWIV00001` and `BREW05001` from that field. A decoded comparison confirmed the remaining game fields and order were identical. The other three archives are unchanged. The original staged catalogue remains in commit `94be2be`.
+
+The original .13 reader and the rebuilt .14 host both accepted all 7,143 game rows and 1,770 add-ons. The host also completed the private download fixture. All 92 publisher tests passed after this change.

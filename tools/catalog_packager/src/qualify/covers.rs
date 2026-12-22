@@ -245,10 +245,7 @@ fn cover_title_id(url: &str) -> Option<&str> {
     url.split('/').find_map(|part| {
         let id = part.get(..9)?;
         let separator = part.as_bytes().get(9)?;
-        (matches!(id.get(..4)?, "CUSA" | "PPSA")
-            && id[4..].bytes().all(|ch| ch.is_ascii_digit())
-            && matches!(separator, b'_' | b'.'))
-        .then_some(id)
+        (super::title_platform(id).is_some() && matches!(separator, b'_' | b'.')).then_some(id)
     })
 }
 

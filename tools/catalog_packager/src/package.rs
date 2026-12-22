@@ -20,7 +20,7 @@ use crate::{
         game_metadata::{
             display_title, game_message, inherit_canonical_insights, merge_game_metadata, title_ids,
         },
-        regions, verified_indexes,
+        regions, title_platform, verified_indexes,
     },
     schema::{
         AddonLocationGroup, AddonsPackage, DownloadLinkInfo, FranchiseGroup, FranchisesPackage,
@@ -110,11 +110,17 @@ fn stage_archive<M: Message + Default + PartialEq>(
     Ok(info)
 }
 
-fn sort_games(games: &mut [Game]) {
+fn prepare_games(games: &mut [Game]) {
     let mut order: Vec<_> = games
-        .iter()
+        .iter_mut()
         .enumerate()
-        .map(|(i, game)| (game.title.to_lowercase(), i))
+        .map(|(i, game)| {
+            // Source records can also contain homebrew product codes. Older
+            // clients reject the entire archive if one appears in this field.
+            game.playstation_title_ids
+                .retain(|id| title_platform(id).is_some());
+            (game.title.to_lowercase(), i)
+        })
         .collect();
     order.sort_unstable_by(|(a, i), (b, j)| {
         a.cmp(b)
@@ -463,13 +469,7 @@ pub fn write_catalog(options: Options) -> Result<()> {
                 if merged_title_ids[canonical[index]]
                     && info.playstation_title_id.is_empty()
                     && let [id] = strings(row.get("titleIds")).as_slice()
-                    && matches!(
-                        (platform.as_str(), id.get(..4)),
-                        ("ps4", Some("CUSA")) | ("ps5", Some("PPSA"))
-                    )
-                    && id.as_bytes().get(4..).is_some_and(|suffix| {
-                        suffix.len() == 5 && suffix.iter().all(u8::is_ascii_digit)
-                    })
+                    && title_platform(id) == Some(platform.as_str())
                 {
                     info.playstation_title_id.clone_from(id);
                 }
@@ -524,7 +524,7 @@ pub fn write_catalog(options: Options) -> Result<()> {
         regions::apply(&mut games, &sources, &canonical, pages, &options)?;
     }
     games.extend(published_games.into_values());
-    sort_games(&mut games);
+    prepare_games(&mut games);
     let games_package = GamesPackage {
         header: Some(header.clone()),
         games,
