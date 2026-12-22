@@ -7,7 +7,10 @@ fn js_array(module: &str, name: &str) -> Result<Value> {
     let assignment = Regex::new(&format!(r"(?m)^\s*var {name}\s*=\s*\["))?
         .find(module)
         .ok_or_else(|| format!("missing Padrino {name} assignment"))?;
-    let bytes = &module.as_bytes()[assignment.end() - 1..];
+    // Padrino writes JavaScript arrays with an optional final comma.
+    let array =
+        Regex::new(r"(?m),[ \t]*\r?\n\s*\];")?.replace(&module[assignment.end() - 1..], "];");
+    let bytes = array.as_bytes();
     let mut stream = serde_json::Deserializer::from_slice(bytes).into_iter::<Vec<Value>>();
     Ok(Value::Array(stream.next().ok_or("missing Padrino array")??))
 }

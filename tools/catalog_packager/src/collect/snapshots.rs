@@ -18,8 +18,10 @@ pub(crate) struct Snapshots {
 }
 
 pub(crate) fn read_snapshots(dir: &Path) -> Result<Snapshots> {
+    let published = dir.join("_sources/published-baseline").try_exists()?;
     let names = ORBIT_SNAPSHOTS
         .iter()
+        .filter(|_| !published)
         .map(|name| (*name).to_string())
         .chain(
             [
@@ -61,20 +63,22 @@ pub(crate) fn read_snapshots(dir: &Path) -> Result<Snapshots> {
         data.insert(name, parsed);
     }
     let mut feed_counts = json!({});
-    for i in 3..=8 {
-        let key = format!("orbit-v{i}");
-        sources[&key]["url"] = format!(
+    if !published {
+        for i in 3..=8 {
+            let key = format!("orbit-v{i}");
+            sources[&key]["url"] = format!(
             "https://raw.githubusercontent.com/saawant12/orbit-store-ps5/main/catalogue-v{i}.enc"
         )
         .into();
-        feed_counts[format!("v{i}")] = data[&key]["releases"]
-            .as_array()
-            .ok_or("missing releases")?
-            .len()
-            .into();
-    }
-    for name in ["games", "releases", "addons", "catalog"] {
-        sources[format!("orbit-{name}")]["derivedFrom"] = "orbit-v8".into();
+            feed_counts[format!("v{i}")] = data[&key]["releases"]
+                .as_array()
+                .ok_or("missing releases")?
+                .len()
+                .into();
+        }
+        for name in ["games", "releases", "addons", "catalog"] {
+            sources[format!("orbit-{name}")]["derivedFrom"] = "orbit-v8".into();
+        }
     }
     let padrino = &data["padrino-upstream"];
     sources["padrino-upstream"]["url"] = format!(
@@ -112,18 +116,20 @@ pub(crate) fn read_snapshots(dir: &Path) -> Result<Snapshots> {
         .collect::<std::result::Result<Vec<_>, _>>()?
         .into_iter()
         .sum::<usize>();
-    let input = json!({
-        "orbitFeedRows": feed_counts,
-        "officialOrbitGames": len(&data["orbit-games"])?,
-        "officialOrbitReleases": len(&data["orbit-releases"])?,
+    let mut input = json!({
         "padrinoGames": len(&padrino["games"])? + len(&padrino["twins"])?,
         "padrinoReleaseRows": release_count,
         "pegasusPackages": pegasus,
         "pspkgIndexEntries": pspkg
     });
 
-    let revisions =
-        json!({"orbitFeed": data["orbit-v8"]["revision"], "padrinoCommit": padrino["commit"]});
+    let mut revisions = json!({"padrinoCommit": padrino["commit"]});
+    if !published {
+        input["orbitFeedRows"] = feed_counts;
+        input["officialOrbitGames"] = len(&data["orbit-games"])?.into();
+        input["officialOrbitReleases"] = len(&data["orbit-releases"])?.into();
+        revisions["orbitFeed"] = data["orbit-v8"]["revision"].clone();
+    }
     Ok(Snapshots {
         data,
         sources,

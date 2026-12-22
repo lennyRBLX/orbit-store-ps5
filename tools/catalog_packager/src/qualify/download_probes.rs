@@ -1,12 +1,8 @@
-use std::collections::{BTreeMap, HashMap, HashSet, VecDeque, hash_map::DefaultHasher};
+use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 use std::fs::{File, OpenOptions};
-use std::hash::{Hash, Hasher};
-use std::io::{BufRead, BufReader, Read, Write};
+use std::io::{BufRead, BufReader, BufWriter, Read, Write};
 use std::path::Path;
-use std::sync::{
-    Arc, Mutex,
-    atomic::{AtomicUsize, Ordering},
-};
+use std::sync::{Condvar, Mutex, mpsc};
 use std::thread;
 use std::time::Duration;
 
@@ -63,22 +59,50 @@ pub(super) fn direct_extension(value: &str) -> Option<String> {
     }
 }
 
-fn read_cache(path: &Path) -> Result<HashMap<String, Probe>, String> {
+#[derive(Default)]
+struct Journal {
+    cache: HashMap<String, Probe>,
+    truncate_to: Option<u64>,
+    needs_newline: bool,
+}
+
+fn read_cache(path: &Path) -> Result<Journal, String> {
+    let mut journal = Journal::default();
     if !path.exists() {
-        return Ok(HashMap::new());
+        return Ok(journal);
     }
     let file = File::open(path).map_err(|error| error.to_string())?;
-    let mut cache = HashMap::new();
-    for (line_number, line) in BufReader::new(file).lines().enumerate() {
-        let line = line.map_err(|error| error.to_string())?;
-        if line.trim().is_empty() {
-            continue;
+    let mut reader = BufReader::new(file);
+    let mut line = Vec::new();
+    let mut offset = 0;
+    for line_number in 1.. {
+        line.clear();
+        if reader
+            .read_until(b'\n', &mut line)
+            .map_err(|e| e.to_string())?
+            == 0
+        {
+            break;
         }
-        let probe: Probe = serde_json::from_str(&line)
-            .map_err(|error| format!("{}:{}: {error}", path.display(), line_number + 1))?;
-        cache.insert(probe.url.clone(), probe);
+        journal.needs_newline = !line.ends_with(b"\n");
+        if !line.trim_ascii().is_empty() {
+            match serde_json::from_slice::<Probe>(&line) {
+                Ok(probe) => {
+                    journal.cache.insert(probe.url.clone(), probe);
+                }
+                // An interrupted append may leave an incomplete final line.
+                // Keep complete rows, repair the tail only on the next append.
+                Err(error) if journal.needs_newline && error.is_eof() => {
+                    journal.truncate_to = Some(offset);
+                    journal.needs_newline = false;
+                    break;
+                }
+                Err(error) => return Err(format!("{}:{line_number}: {error}", path.display())),
+            }
+        }
+        offset += line.len() as u64;
     }
-    Ok(cache)
+    Ok(journal)
 }
 
 fn clean_html_text(value: &str) -> String {
@@ -258,7 +282,11 @@ pub(super) fn refresh(
     limit: Option<usize>,
     workers: usize,
 ) -> Result<HashMap<String, Probe>, String> {
-    let mut cache = read_cache(cache_path)?;
+    let Journal {
+        mut cache,
+        truncate_to,
+        needs_newline,
+    } = read_cache(cache_path)?;
     if !fetch {
         return Ok(cache);
     }
@@ -289,33 +317,23 @@ pub(super) fn refresh(
     }) {
         by_host.entry(host(&task.url)).or_default().push_back(task);
     }
-    let mut pending = VecDeque::new();
-    while !by_host.is_empty() && pending.len() < limit.unwrap_or(usize::MAX) {
-        for queue in by_host.values_mut() {
-            if let Some(task) = queue.pop_front() {
-                pending.push_back(task);
-                if pending.len() == limit.unwrap_or(usize::MAX) {
-                    break;
-                }
-            }
-        }
-        by_host.retain(|_, queue| !queue.is_empty());
-    }
-    let total = pending.len();
+    let schedule = Schedule::new(by_host, limit.unwrap_or(usize::MAX));
+    let total = schedule.pending;
     if total == 0 {
         return Ok(cache);
     }
     eprintln!("Fetching metadata for {total} links with {workers} workers");
-    let file = OpenOptions::new()
+    let mut file = OpenOptions::new()
         .create(true)
         .append(true)
         .open(cache_path)
         .map_err(|error| error.to_string())?;
-    let queue = Arc::new(Mutex::new(pending));
-    let results = Arc::new(Mutex::new(HashMap::new()));
-    let writer = Arc::new(Mutex::new(file));
-    let blocked = Arc::new(Mutex::new(HashSet::<String>::new()));
-    let completed = Arc::new(AtomicUsize::new(0));
+    if let Some(len) = truncate_to {
+        file.set_len(len).map_err(|error| error.to_string())?;
+    }
+    if needs_newline {
+        file.write_all(b"\n").map_err(|error| error.to_string())?;
+    }
     let client = Client::builder()
         .user_agent("OrbitCataloguePackager/1.0 (metadata only)")
         .connect_timeout(Duration::from_secs(4))
@@ -324,82 +342,201 @@ pub(super) fn refresh(
         .pool_idle_timeout(Duration::from_secs(90))
         .build()
         .map_err(|error| error.to_string())?;
-    let mut slot_map: HashMap<String, Vec<Arc<Mutex<()>>>> = HashMap::new();
-    for task in queue.lock().map_err(|error| error.to_string())?.iter() {
-        slot_map
-            .entry(host(&task.url))
-            .or_insert_with(|| (0..8).map(|_| Arc::new(Mutex::new(()))).collect());
-    }
-    let slots = Arc::new(slot_map);
-    let mut handles = Vec::new();
-    for _ in 0..workers.max(1) {
-        let queue = Arc::clone(&queue);
-        let results = Arc::clone(&results);
-        let writer = Arc::clone(&writer);
-        let blocked = Arc::clone(&blocked);
-        let completed = Arc::clone(&completed);
-        let slots = Arc::clone(&slots);
-        let client = client.clone();
-        handles.push(thread::spawn(move || -> Result<(), String> {
-            loop {
-                let Some(task) = queue.lock().map_err(|error| error.to_string())?.pop_front()
-                else {
-                    break;
-                };
-                let hostname = host(&task.url);
-                let mut hasher = DefaultHasher::new();
-                task.url.hash(&mut hasher);
-                let slot = &slots[&hostname][hasher.finish() as usize % 8];
-                let _guard = slot.lock().map_err(|error| error.to_string())?;
-                let skipped = blocked
-                    .lock()
-                    .map_err(|error| error.to_string())?
-                    .contains(&hostname);
-                let probe = if skipped {
-                    Probe {
-                        url: task.url.clone(),
-                        status: "host_blocked".into(),
-                        fetched_at: now_unix(),
-                        ..Probe::default()
-                    }
-                } else {
-                    probe_one(&task, &client)
-                };
-                if matches!(probe.http_status, 429 | 503) {
-                    blocked
-                        .lock()
-                        .map_err(|error| error.to_string())?
-                        .insert(hostname);
-                }
-                let line = serde_json::to_string(&probe).map_err(|error| error.to_string())?;
-                {
-                    let mut output = writer.lock().map_err(|error| error.to_string())?;
-                    writeln!(output, "{line}").map_err(|error| error.to_string())?;
-                }
-                results
-                    .lock()
-                    .map_err(|error| error.to_string())?
-                    .insert(task.url, probe);
-                let count = completed.fetch_add(1, Ordering::Relaxed) + 1;
-                if count.is_multiple_of(500) || count == total {
-                    eprintln!("Fetched or classified {count}/{total} metadata links");
-                }
-            }
-            Ok(())
-        }));
-    }
-    for handle in handles {
-        handle
-            .join()
-            .map_err(|_| "metadata worker panicked".to_string())??;
-    }
-    cache.extend(
-        Arc::try_unwrap(results)
-            .map_err(|_| "metadata cache still shared")?
-            .into_inner()
-            .map_err(|error| error.to_string())?,
-    );
+    run_probes(schedule, workers, file, &mut cache, |task| {
+        probe_one(task, &client)
+    })?;
     Ok(cache)
+}
+
+#[derive(Default)]
+struct HostJobs {
+    pending: VecDeque<ProbeTask>,
+    active: HashSet<String>,
+    blocked: bool,
+}
+
+struct Schedule {
+    hosts: Vec<HostJobs>,
+    order: VecDeque<usize>,
+    pending: usize,
+}
+
+impl Schedule {
+    fn new(by_host: BTreeMap<String, VecDeque<ProbeTask>>, limit: usize) -> Self {
+        let mut hosts: Vec<_> = (0..by_host.len()).map(|_| HostJobs::default()).collect();
+        let mut queues: VecDeque<_> = by_host.into_values().enumerate().collect();
+        let mut pending = 0;
+        // Apply the limit in the original sorted host rotation, before
+        // workers compete for available capacity.
+        while pending < limit {
+            let Some((id, mut queue)) = queues.pop_front() else {
+                break;
+            };
+            if let Some(task) = queue.pop_front() {
+                hosts[id].pending.push_back(task);
+                pending += 1;
+            }
+            if !queue.is_empty() {
+                queues.push_back((id, queue));
+            }
+        }
+        let order = (0..hosts.len())
+            .filter(|&id| !hosts[id].pending.is_empty())
+            .collect();
+        Self {
+            hosts,
+            order,
+            pending,
+        }
+    }
+
+    fn next_ready(&mut self) -> Option<(usize, ProbeTask, bool)> {
+        for _ in 0..self.order.len() {
+            let id = self.order.pop_front()?;
+            let host = &mut self.hosts[id];
+            if host.active.len() < 8
+                && let Some(pos) = host
+                    .pending
+                    .iter()
+                    .position(|task| !host.active.contains(&task.url))
+            {
+                let task = host.pending.remove(pos).unwrap();
+                host.active.insert(task.url.clone());
+                self.pending -= 1;
+                if !host.pending.is_empty() {
+                    self.order.push_back(id);
+                }
+                return Some((id, task, host.blocked));
+            }
+            self.order.push_back(id);
+        }
+        None
+    }
+
+    fn finish(&mut self, id: usize, probe: &Probe) {
+        let host = &mut self.hosts[id];
+        host.blocked |= matches!(probe.http_status, 429 | 503);
+        host.active.remove(&probe.url);
+    }
+}
+
+fn run_probes(
+    schedule: Schedule,
+    workers: usize,
+    output: impl Write,
+    cache: &mut HashMap<String, Probe>,
+    fetch: impl Fn(&ProbeTask) -> Probe + Sync,
+) -> Result<(), String> {
+    let total = schedule.pending;
+    let workers = workers.max(1).min(total);
+    let schedule = Mutex::new(schedule);
+    let ready = Condvar::new();
+    let cancel = || {
+        schedule.lock().unwrap_or_else(|e| e.into_inner()).pending = 0;
+        ready.notify_all();
+    };
+    let claim = || {
+        let mut jobs = schedule.lock().unwrap();
+        while jobs.pending > 0 {
+            if let Some(task) = jobs.next_ready() {
+                if jobs.pending == 0 {
+                    ready.notify_all();
+                }
+                return Some(task);
+            }
+            jobs = ready.wait(jobs).unwrap();
+        }
+        None
+    };
+    let produce = |sender: mpsc::SyncSender<Probe>| {
+        while let Some((id, task, blocked)) = claim() {
+            let probe = if blocked {
+                Probe {
+                    url: task.url,
+                    status: "host_blocked".into(),
+                    fetched_at: now_unix(),
+                    ..Probe::default()
+                }
+            } else {
+                fetch(&task)
+            };
+            schedule.lock().unwrap().finish(id, &probe);
+            ready.notify_one();
+            if sender.send(probe).is_err() {
+                break;
+            }
+        }
+    };
+    thread::scope(|scope| {
+        let (sender, receiver) = mpsc::sync_channel(workers);
+        let mut handles = Vec::new();
+        for _ in 0..workers {
+            let sender = sender.clone();
+            let produce = &produce;
+            handles.push(scope.spawn(move || {
+                // A panic must also wake workers waiting on this host.
+                if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| produce(sender)))
+                    .is_err()
+                {
+                    cancel();
+                    return Err("metadata worker panicked".to_string());
+                }
+                Ok(())
+            }));
+        }
+        drop(sender);
+        let mut result = write_probes(receiver, output, cache, total).map_err(|e| e.to_string());
+        // The receiver is dropped on writer failure, releasing blocked senders.
+        cancel();
+        for handle in handles {
+            result = result.and(
+                handle
+                    .join()
+                    .unwrap_or_else(|_| Err("metadata worker panicked".into())),
+            );
+        }
+        result
+    })
+}
+
+fn write_probes(
+    results: mpsc::Receiver<Probe>,
+    output: impl Write,
+    cache: &mut HashMap<String, Probe>,
+    total: usize,
+) -> std::io::Result<()> {
+    let mut output = BufWriter::new(output);
+    let mut line = Vec::new();
+    let mut count = 0usize;
+    let mut dirty = false;
+    loop {
+        let probe = match results.recv_timeout(Duration::from_secs(1)) {
+            Ok(probe) => probe,
+            Err(mpsc::RecvTimeoutError::Timeout) => {
+                if dirty {
+                    output.flush()?;
+                    dirty = false;
+                }
+                continue;
+            }
+            Err(mpsc::RecvTimeoutError::Disconnected) => break,
+        };
+        line.clear();
+        serde_json::to_writer(&mut line, &probe)?;
+        line.push(b'\n');
+        output.write_all(&line)?;
+        dirty = true;
+        cache.insert(probe.url.clone(), probe);
+        count += 1;
+        if count.is_multiple_of(32) {
+            output.flush()?;
+            dirty = false;
+        }
+        if count.is_multiple_of(500) || count == total {
+            eprintln!("Fetched or classified {count}/{total} metadata links");
+        }
+    }
+    output.flush()
 }
 
 #[cfg(test)]

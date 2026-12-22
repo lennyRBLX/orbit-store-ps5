@@ -60,6 +60,33 @@ pub struct Options {
     pub workers: usize,
 }
 
+#[derive(Default)]
+struct LinkCounts {
+    total: usize,
+    missing_sizes: usize,
+    missing_names: usize,
+    missing_versions: usize,
+    missing_extensions: usize,
+}
+
+#[derive(Default)]
+struct GameCoverage {
+    indexes: usize,
+    regions: usize,
+    countries: usize,
+    scores: usize,
+    hours: usize,
+    icons: usize,
+    logos: usize,
+    previews: usize,
+    key_art: usize,
+    backgrounds: usize,
+    colors: usize,
+    developers: usize,
+    labels: usize,
+    ratings: usize,
+}
+
 fn package_key(kind: PackageIndexKind, id: String, platform: String) -> PackageIndexKey {
     PackageIndexKey {
         kind: kind as i32,
@@ -75,10 +102,36 @@ fn stage_archive<M: Message + Default + PartialEq>(
     let compressed = gzip(&message.encode_to_vec())?;
     let temp = path.with_extension("tmp");
     fs::write(&temp, &compressed)?;
+    let info = (compressed.len(), sha256_hex(&compressed));
+    drop(compressed);
     if M::decode(read_gzip(&temp)?.as_slice())? != *message {
         return Err(format!("Protobuf round-trip changed {}", path.display()).into());
     }
-    Ok((compressed.len(), sha256_hex(&compressed)))
+    Ok(info)
+}
+
+fn sort_games(games: &mut [Game]) {
+    let mut order: Vec<_> = games
+        .iter()
+        .enumerate()
+        .map(|(i, game)| (game.title.to_lowercase(), i))
+        .collect();
+    order.sort_unstable_by(|(a, i), (b, j)| {
+        a.cmp(b)
+            .then_with(|| games[*i].orbit_id.cmp(&games[*j].orbit_id))
+            .then_with(|| i.cmp(j))
+    });
+    // Apply each cycle once. Mark finished positions with their own index.
+    for start in 0..order.len() {
+        let mut pos = start;
+        while order[pos].1 != start {
+            let next = order[pos].1;
+            games.swap(pos, next);
+            order[pos].1 = pos;
+            pos = next;
+        }
+        order[pos].1 = pos;
+    }
 }
 
 pub(crate) fn filter_packaged_games(
@@ -240,19 +293,12 @@ pub fn write_catalog(options: Options) -> Result<()> {
         .map_or_else(Default::default, |(previous, locations)| {
             locations.prune_bundles(previous)
         });
-    let mut published_games = BTreeMap::new();
     let owner_ids: Vec<_> =
         if let Some((update, locations)) = update.as_ref().zip(locations.as_ref()) {
             let previous = archived
                 .as_ref()
                 .ok_or("update requires an existing games archive")?;
             let owner_ids = published::owner_ids(&sources, &canonical, &indexes_by_game, previous);
-            published_games.extend(
-                previous
-                    .games
-                    .iter()
-                    .map(|game| (game.orbit_id.clone(), game.clone())),
-            );
             let known_links: BTreeSet<_> = locations
                 .releases
                 .groups
@@ -295,6 +341,21 @@ pub fn write_catalog(options: Options) -> Result<()> {
     let has_route = packaged_game_routes(&sources, &canonical, &indexes_by_game);
     let restored = archived.as_ref().map_or([0, 0], |archive| {
         restore_packaged(&mut sources, &canonical, archive)
+    });
+    // Capture the pre-edit cover choices before applying new insights or
+    // updating published records. The remaining game data now has one owner.
+    let mut published_games = BTreeMap::new();
+    let archived_covers = archived.map_or_else(Default::default, |previous| {
+        let covers = artwork::ArchivedCovers::snapshot(&previous.games);
+        if update.is_some() {
+            published_games.extend(
+                previous
+                    .games
+                    .into_iter()
+                    .map(|game| (game.orbit_id.clone(), game)),
+            );
+        }
+        covers
     });
     let mut published_by_source =
         published_games_by_source(&sources, &canonical, &owner_ids, &mut published_games);
@@ -456,16 +517,14 @@ pub fn write_catalog(options: Options) -> Result<()> {
             &sources,
             &canonical,
             &padrino,
-            archived.as_ref(),
+            &archived_covers,
             &options,
             update.is_some(),
         )?;
         regions::apply(&mut games, &sources, &canonical, pages, &options)?;
     }
     games.extend(published_games.into_values());
-    games.sort_by(|a, b| {
-        (a.title.to_lowercase(), &a.orbit_id).cmp(&(b.title.to_lowercase(), &b.orbit_id))
-    });
+    sort_games(&mut games);
     let games_package = GamesPackage {
         header: Some(header.clone()),
         games,
@@ -609,35 +668,33 @@ pub fn write_catalog(options: Options) -> Result<()> {
     for probe in probes.values() {
         *probe_status_counts.entry(probe.status.clone()).or_default() += 1;
     }
-    let all_links = releases_package
-        .groups
-        .iter()
-        .map(|group| group.download_links.len())
-        .sum::<usize>();
-    let missing_sizes = releases_package
-        .groups
-        .iter()
-        .flat_map(|group| &group.download_links)
-        .filter(|link| link.file_size_bytes.is_none())
-        .count();
-    let missing_names = releases_package
-        .groups
-        .iter()
-        .flat_map(|group| &group.download_links)
-        .filter(|link| link.file_name.is_empty())
-        .count();
-    let missing_versions = releases_package
-        .groups
-        .iter()
-        .flat_map(|group| &group.download_links)
-        .filter(|link| link.game_version.is_empty())
-        .count();
-    let missing_extensions = releases_package
-        .groups
-        .iter()
-        .flat_map(|group| &group.download_links)
-        .filter(|link| link.file_extension.is_empty())
-        .count();
+    let mut links = LinkCounts::default();
+    for group in &releases_package.groups {
+        links.total += group.download_links.len();
+        for link in &group.download_links {
+            links.missing_sizes += usize::from(link.file_size_bytes.is_none());
+            links.missing_names += usize::from(link.file_name.is_empty());
+            links.missing_versions += usize::from(link.game_version.is_empty());
+            links.missing_extensions += usize::from(link.file_extension.is_empty());
+        }
+    }
+    let mut coverage = GameCoverage::default();
+    for game in &games_package.games {
+        coverage.indexes += game.playstation_package_indices.len();
+        coverage.regions += usize::from(!game.release_regions.is_empty());
+        coverage.countries += usize::from(!game.playstation_store_countries.is_empty());
+        coverage.scores += usize::from(game.metacritic_score.is_some());
+        coverage.hours += usize::from(game.main_story_hours.is_some());
+        coverage.icons += usize::from(!game.icon_url.is_empty());
+        coverage.logos += usize::from(game.text_logo.is_some());
+        coverage.previews += usize::from(!game.preview_urls.is_empty());
+        coverage.key_art += usize::from(game.key_art.is_some());
+        coverage.backgrounds += usize::from(game.background_url.is_some());
+        coverage.colors += usize::from(game.theme_color.is_some());
+        coverage.developers += usize::from(game.developer_name.is_some());
+        coverage.labels += usize::from(game.maturity_label.is_some());
+        coverage.ratings += usize::from(game.playstation_rating.is_some());
+    }
     let mut metadata = json!({
         "schemaVersion": 1,
         "schemaSha256": sha256_hex(&fs::read(root.join("proto/orbit_catalog.proto"))?),
@@ -658,28 +715,28 @@ pub fn write_catalog(options: Options) -> Result<()> {
         "probeStatusCounts": probe_status_counts,
         "counts": {
             "games": games_package.games.len(),
-            "playStationPackageIndexes": games_package.games.iter().map(|game| game.playstation_package_indices.len()).sum::<usize>(),
+            "playStationPackageIndexes": coverage.indexes,
             "releaseLocationGroups": releases_package.groups.len(),
-            "releaseLinks": all_links,
+            "releaseLinks": links.total,
             "addons": addons_package.groups.len(),
             "addonLinks": addons_package.groups.iter().map(|group| group.download_links.len()).sum::<usize>(),
             "franchises": franchises_package.groups.len(),
-            "gamesWithReleaseRegions": games_package.games.iter().filter(|game| !game.release_regions.is_empty()).count(),
-            "gamesWithPlayStationStoreCountries": games_package.games.iter().filter(|game| !game.playstation_store_countries.is_empty()).count(),
-            "gamesWithMetacriticScore": games_package.games.iter().filter(|game| game.metacritic_score.is_some()).count(),
-            "gamesWithCompletionHours": games_package.games.iter().filter(|game| game.main_story_hours.is_some()).count(),
-            "gamesWithIcon": games_package.games.iter().filter(|game| !game.icon_url.is_empty()).count(),
-            "gamesWithTextLogo": games_package.games.iter().filter(|game| game.text_logo.is_some()).count(),
-            "gamesWithPreviews": games_package.games.iter().filter(|game| !game.preview_urls.is_empty()).count(),
-            "gamesWithKeyArt": games_package.games.iter().filter(|game| game.key_art.is_some()).count(),
-            "gamesWithBackground": games_package.games.iter().filter(|game| game.background_url.is_some()).count(),
-            "gamesWithThemeColor": games_package.games.iter().filter(|game| game.theme_color.is_some()).count(),
-            "gamesWithDeveloper": games_package.games.iter().filter(|game| game.developer_name.is_some()).count(),
-            "gamesWithMaturityLabel": games_package.games.iter().filter(|game| game.maturity_label.is_some()).count(),
-            "gamesWithPlayStationRating": games_package.games.iter().filter(|game| game.playstation_rating.is_some()).count(),
+            "gamesWithReleaseRegions": coverage.regions,
+            "gamesWithPlayStationStoreCountries": coverage.countries,
+            "gamesWithMetacriticScore": coverage.scores,
+            "gamesWithCompletionHours": coverage.hours,
+            "gamesWithIcon": coverage.icons,
+            "gamesWithTextLogo": coverage.logos,
+            "gamesWithPreviews": coverage.previews,
+            "gamesWithKeyArt": coverage.key_art,
+            "gamesWithBackground": coverage.backgrounds,
+            "gamesWithThemeColor": coverage.colors,
+            "gamesWithDeveloper": coverage.developers,
+            "gamesWithMaturityLabel": coverage.labels,
+            "gamesWithPlayStationRating": coverage.ratings,
         },
-        "unresolvedReleaseFields": {"fileName": missing_names, "fileSize": missing_sizes,
-            "gameVersion": missing_versions, "fileExtension": missing_extensions},
+        "unresolvedReleaseFields": {"fileName": links.missing_names, "fileSize": links.missing_sizes,
+            "gameVersion": links.missing_versions, "fileExtension": links.missing_extensions},
         "files": {
             "games.pb.gz": {"bytes": games_size, "sha256": games_hash},
             "release_locations.pb.gz": {"bytes": releases_size, "sha256": releases_hash},

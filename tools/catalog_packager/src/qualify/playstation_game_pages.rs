@@ -1,10 +1,10 @@
+use super::artwork::{ArtworkClient, ArtworkPool, Phase};
 use super::playstation_store::{game_page_key_art, image_host, title_key};
 use crate::{Result, now_unix};
 use flate2::read::GzDecoder;
 use regex::Regex;
 use reqwest::{
     StatusCode,
-    blocking::Client,
     header::{ACCEPT_ENCODING, CONTENT_ENCODING},
 };
 use serde::{Deserialize, Serialize};
@@ -15,7 +15,6 @@ use std::{
     path::Path,
     sync::atomic::{AtomicUsize, Ordering},
     sync::{LazyLock, Mutex},
-    time::Duration,
 };
 
 const SITE: &str = "https://www.playstation.com/en-us";
@@ -130,7 +129,7 @@ fn hero_image(
         .or_else(|| game_page_key_art(hero, &title, title_ids).map(|(url, id)| (url, Some(id))))
 }
 
-fn get(client: &Client, url: &str) -> Result<String> {
+fn get(client: &ArtworkClient, url: &str) -> Result<String> {
     let response = client
         .get(url)
         .header(ACCEPT_ENCODING, "gzip")
@@ -151,6 +150,7 @@ fn get(client: &Client, url: &str) -> Result<String> {
 }
 
 pub(super) fn collect(
+    pool: &mut ArtworkPool,
     root: &Path,
     names: &BTreeMap<String, BTreeSet<String>>,
     online: bool,
@@ -162,15 +162,17 @@ pub(super) fn collect(
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => BTreeMap::new(),
         Err(error) => return Err(error.into()),
     };
-    if !online {
+    let now = now_unix();
+    let needs_refresh = |name: &String| {
+        !cache.get(name).is_some_and(|row| {
+            (row.url.is_some() || row.checked_store_hero)
+                && now.saturating_sub(row.checked_at) < REFRESH_AGE
+        })
+    };
+    if !online || !names.keys().any(needs_refresh) {
         return Ok(cache);
     }
-    let now = now_unix();
-    let client = Client::builder()
-        .timeout(Duration::from_secs(15))
-        .redirect(reqwest::redirect::Policy::none())
-        .user_agent("OrbitCatalogueStage/1.0 (public artwork)")
-        .build()?;
+    let client = pool.client(Phase::GamePages)?;
     let sitemap = match get(&client, &format!("{SITE}/sitemap.xml")) {
         Ok(sitemap) => sitemap,
         Err(error) => {
@@ -180,12 +182,7 @@ pub(super) fn collect(
     };
     let mut jobs = BTreeMap::<String, Vec<&str>>::new();
     for (url, name) in pages(&sitemap) {
-        if names.contains_key(&name)
-            && !cache.get(&name).is_some_and(|row| {
-                (row.url.is_some() || row.checked_store_hero)
-                    && now.saturating_sub(row.checked_at) < REFRESH_AGE
-            })
-        {
+        if names.contains_key(&name) && needs_refresh(&name) {
             jobs.entry(name).or_default().push(url);
         }
     }

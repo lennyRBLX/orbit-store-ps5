@@ -125,7 +125,9 @@ impl UpdateWindow {
         let mut refs = BTreeSet::new();
         let recent = |value: &Value| addition_date(value).map(|date| date > self.cutoff);
         for &source in ORBIT_SNAPSHOTS {
-            let doc = &data[source];
+            let Some(doc) = data.get(source) else {
+                continue;
+            };
             let sections: &[&str] = match source {
                 "orbit-games" => continue,
                 "orbit-addons" => &["addons"],

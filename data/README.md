@@ -20,7 +20,7 @@ and save observations in `data/.cache/playstation-regions.json` for offline
 builds. Run the packager with `--refresh-regions N` to check up to `N` more
 regional storefronts and title IDs.
 
-The Rust staging tool takes prepared Orbit records from `data/.cache/sources/`.
+For a full rebuild, the Rust staging tool takes prepared Orbit records from `data/.cache/sources/`.
 On a fresh checkout, supply the snapshot directory with `--orbit-sources DIR`. It expects
 `orbit-v3.json.gz` through `orbit-v8.json.gz`, plus `orbit-{games,releases,addons,catalog}.json.gz`.
 It refreshes Atlas, Pegasus and PSPKG game indexes with HTTP validators and checks
@@ -126,7 +126,10 @@ tools/catalog_packager/target/release/catalog-stage update --root .
 ```
 
 `data/manifest.json` records `lastCatalogueFetchDate` as a local calendar
-date. Updates take entries added after that date, using the catalogue
+date. Incremental updates use the four published Protobuf archives as their
+baseline and fetch current provider indexes. To include optional legacy Orbit
+snapshots, pass `--orbit-sources DIR`. Updates take entries added after the
+saved date, using the catalogue
 operator's time zone for timestamps. For undated entries, including PSPKG
 indexes, the updater detects additions by comparing with the previous
 published source snapshot. A feed without a previous snapshot establishes

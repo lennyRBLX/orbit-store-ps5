@@ -26,7 +26,6 @@ use crate::{
         snapshots::{Snapshots, read_snapshots},
         update::UpdateWindow,
     },
-    enrichment_ids::prune_staged_completed,
     io::{read_gzip, read_json, save_json},
     schema::GamesPackage,
 };
@@ -124,7 +123,7 @@ fn stage_with_sources(
     } else {
         None
     };
-    let outputs = games::build(
+    let (outputs, completed) = games::build(
         &dir,
         &data,
         pspkg_entries,
@@ -159,7 +158,7 @@ fn stage_with_sources(
     }
     save_json(&dir.join("manifest.json"), &manifest)?;
     if let Some(path) = lookups.and_then(|settings| settings.game_order_path.as_deref()) {
-        let removed = prune_staged_completed(path, &dir)?;
+        let removed = completed.prune(path)?;
         if removed > 0 {
             eprintln!("Removed {removed} completed IDs from {}", path.display());
         }

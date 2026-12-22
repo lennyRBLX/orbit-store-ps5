@@ -1,3 +1,4 @@
+use super::artwork::{ArtworkClient, ArtworkPool, Phase};
 use super::playstation_store::{self as store, Pages, asset_key};
 use crate::{
     PackageOptions, Result,
@@ -6,7 +7,7 @@ use crate::{
     io::read_gzip,
     schema::Game,
 };
-use reqwest::{Url, blocking::Client};
+use reqwest::Url;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
@@ -17,7 +18,6 @@ use std::{
         OnceLock,
         atomic::{AtomicUsize, Ordering},
     },
-    time::Duration,
 };
 
 // Allow the small variations found on scans of square jewel cases.
@@ -68,7 +68,7 @@ fn valid_sha(value: &str) -> bool {
     value.len() == 40 && value.bytes().all(|ch| ch.is_ascii_hexdigit())
 }
 
-fn legacy_box_index(client: &Client) -> Option<BTreeMap<String, Vec<String>>> {
+fn legacy_box_index(client: &ArtworkClient) -> Option<BTreeMap<String, Vec<String>>> {
     let tree: Value = client
         .get(format!("{PS1_BOXES}master"))
         .send()
@@ -305,6 +305,7 @@ fn load_cache(path: &Path) -> Result<Cache> {
 }
 
 pub(super) fn apply(
+    pool: &mut ArtworkPool,
     games: &mut [Game],
     sources: &[Value],
     canonical: &[usize],
@@ -318,12 +319,8 @@ pub(super) fn apply(
     if !refresh && cache.distances.is_empty() {
         return Ok(());
     }
-    let client = Client::builder()
-        .timeout(Duration::from_secs(8))
-        .redirect(reqwest::redirect::Policy::none())
-        .user_agent("OrbitCatalogueStage/1.0 (public cover art)")
-        .build()?;
     if refresh && cache.legacy.is_empty() {
+        let client = pool.client(Phase::Covers)?;
         if let Some(legacy) = legacy_box_index(&client) {
             cache.legacy = legacy;
         } else {
@@ -470,15 +467,17 @@ pub(super) fn apply(
             "Checking dimensions for {} catalogue cover candidates",
             urls.len()
         );
-        let results = parallel(&urls, options.workers, |url| {
-            store::cover_distance(&client, url)
-        });
-        for (url, result) in urls.into_iter().zip(results) {
-            if result < u32::MAX {
-                cache.distances.insert(url.to_owned(), result);
+        if !urls.is_empty() {
+            let client = pool.client(Phase::Covers)?;
+            let results = parallel(&urls, options.workers, |url| {
+                store::cover_distance(&client, url)
+            });
+            for (url, result) in urls.into_iter().zip(results) {
+                if result < u32::MAX {
+                    cache.distances.insert(url.to_owned(), result);
+                }
             }
         }
-
         let store_jobs: Vec<_> = games
             .iter()
             .zip(&candidates)
@@ -504,36 +503,38 @@ pub(super) fn apply(
             "Checking {} known PlayStation Store listings for square covers",
             store_jobs.len()
         );
-        let results = parallel(
-            &store_jobs,
-            options.workers.min(8),
-            |(index, name, pages)| {
-                let metadata = store::fetch(
-                    &client,
-                    pages,
-                    &games[*index]
-                        .playstation_title_ids
-                        .iter()
-                        .cloned()
-                        .collect(),
-                    name,
-                )
-                .ok()??;
-                let url = metadata.icon?;
-                let distance = store::cover_distance(&client, &url);
-                (distance <= NEAR_SQUARE).then_some((url, distance))
-            },
-        );
-        for ((index, _, _), result) in store_jobs.into_iter().zip(results) {
-            if let Some((url, distance)) = result {
-                cache.distances.insert(asset_key(&url).to_owned(), distance);
-                cache
-                    .store
-                    .insert(games[index].orbit_id.clone(), url.clone());
-                candidates[index].push(url);
+        if !store_jobs.is_empty() {
+            let client = pool.client(Phase::Covers)?;
+            let results = parallel(
+                &store_jobs,
+                options.workers.min(8),
+                |(index, name, pages)| {
+                    let metadata = store::fetch(
+                        &client,
+                        pages,
+                        &games[*index]
+                            .playstation_title_ids
+                            .iter()
+                            .cloned()
+                            .collect(),
+                        name,
+                    )
+                    .ok()??;
+                    let url = metadata.icon?;
+                    let distance = store::cover_distance(&client, &url);
+                    (distance <= NEAR_SQUARE).then_some((url, distance))
+                },
+            );
+            for ((index, _, _), result) in store_jobs.into_iter().zip(results) {
+                if let Some((url, distance)) = result {
+                    cache.distances.insert(asset_key(&url).to_owned(), distance);
+                    cache
+                        .store
+                        .insert(games[index].orbit_id.clone(), url.clone());
+                    candidates[index].push(url);
+                }
             }
         }
-
         let temp = path.with_extension("json.tmp");
         fs::write(&temp, serde_json::to_vec(&cache)?)?;
         fs::rename(temp, path)?;

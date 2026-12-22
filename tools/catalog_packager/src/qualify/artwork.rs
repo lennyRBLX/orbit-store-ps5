@@ -18,14 +18,103 @@ use std::{
     fs,
     io::{Cursor, Read},
     path::Path,
-    sync::OnceLock,
     sync::atomic::{AtomicUsize, Ordering},
+    sync::{Arc, Mutex, OnceLock},
     time::Duration,
 };
 
 const STORE_LOOKUP_VERSION: u8 = 4;
 const COVER_ORDER_VERSION: u8 = 1;
 const GRID_LOGO_ORDER_VERSION: u8 = 1;
+
+/// A single pool per run. Apply timeout and user agent per request so that
+/// reusing a connection never changes the caller's request policy.
+#[derive(Default)]
+pub(super) struct ArtworkPool {
+    client: Option<Client>,
+    distances: Arc<Distances>,
+}
+
+#[derive(Default)]
+struct Distances(Mutex<BTreeMap<Url, Arc<OnceLock<Option<u32>>>>>);
+
+pub(super) enum Phase {
+    GamePages,
+    Titles,
+    Covers,
+}
+
+pub(super) struct ArtworkClient {
+    distances: Arc<Distances>,
+    client: Client,
+    timeout: Duration,
+    agent: &'static str,
+}
+
+impl ArtworkPool {
+    pub(super) fn client(&mut self, phase: Phase) -> reqwest::Result<ArtworkClient> {
+        let client = match &self.client {
+            Some(client) => client,
+            None => self.client.insert(
+                Client::builder()
+                    .redirect(reqwest::redirect::Policy::none())
+                    .build()?,
+            ),
+        };
+        const ARTWORK: &str = "OrbitCatalogueStage/1.0 (public artwork)";
+        let (seconds, agent) = match phase {
+            Phase::GamePages => (15, ARTWORK),
+            Phase::Titles => (10, ARTWORK),
+            Phase::Covers => (8, "OrbitCatalogueStage/1.0 (public cover art)"),
+        };
+        Ok(ArtworkClient {
+            distances: Arc::clone(&self.distances),
+            client: client.clone(),
+            timeout: Duration::from_secs(seconds),
+            agent,
+        })
+    }
+}
+
+impl ArtworkClient {
+    /// Coalesce only unresized anonymous image checks. Keep all query
+    /// parameters, since different sizes may refer to different images.
+    pub(super) fn measure_cover(
+        &self,
+        mut url: Url,
+        measure: impl FnOnce() -> Option<u32>,
+    ) -> Option<u32> {
+        url.set_fragment(None);
+        let entry = self
+            .distances
+            .0
+            .lock()
+            .expect("image distances")
+            .entry(url.clone())
+            .or_default()
+            .clone();
+        // Perform network I/O outside the map lock. Failed measurements are
+        // visible to current waiters, then removed to allow a later retry.
+        let distance = *entry.get_or_init(measure);
+        if distance.is_none() {
+            let mut measurements = self.distances.0.lock().expect("image distances");
+            if measurements
+                .get(&url)
+                .is_some_and(|current| Arc::ptr_eq(current, &entry))
+            {
+                measurements.remove(&url);
+            }
+        }
+        distance
+    }
+
+    pub(super) fn get(&self, url: impl reqwest::IntoUrl) -> reqwest::blocking::RequestBuilder {
+        self.client
+            .get(url)
+            .timeout(self.timeout)
+            .header(reqwest::header::USER_AGENT, self.agent)
+    }
+}
 
 #[derive(Default)]
 struct Lookup {
@@ -188,7 +277,7 @@ pub(super) fn steam_app(url: &str) -> Option<u64> {
     path.next()?.parse().ok()
 }
 
-fn image_has_alpha(client: &Client, url: &str) -> bool {
+fn image_has_alpha(client: &ArtworkClient, url: &str) -> bool {
     const MAX_BYTES: u64 = 12 * 1024 * 1024;
     let Ok(response) = client.get(url).send() else {
         return false;
@@ -227,7 +316,7 @@ fn image_has_alpha(client: &Client, url: &str) -> bool {
     })
 }
 
-fn steam_logo(client: &Client, game: &Lookup, name: &str) -> Option<String> {
+fn steam_logo(client: &ArtworkClient, game: &Lookup, name: &str) -> Option<String> {
     let art = |id| {
         let url = format!(
             "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/{id}/logo.png"
@@ -265,7 +354,7 @@ fn steam_logo(client: &Client, game: &Lookup, name: &str) -> Option<String> {
         .find_map(art)
 }
 
-fn steam_grid_logo(client: &Client, key: &str, game: &Lookup, name: &str) -> Option<String> {
+fn steam_grid_logo(client: &ArtworkClient, key: &str, game: &Lookup, name: &str) -> Option<String> {
     let mut search = Url::parse("https://www.steamgriddb.com/api/v2/search/autocomplete/").ok()?;
     search
         .path_segments_mut()
@@ -366,6 +455,7 @@ mod tests {
 }
 
 fn collect(
+    pool: &mut ArtworkPool,
     root: &Path,
     lookups: &BTreeMap<String, Lookup>,
     online: bool,
@@ -402,11 +492,7 @@ fn collect(
                 "Look up artwork and PlayStation Store metadata for {} catalogue titles",
                 jobs.len()
             );
-            let client = Client::builder()
-                .timeout(Duration::from_secs(10))
-                .redirect(reqwest::redirect::Policy::none())
-                .user_agent("OrbitCatalogueStage/1.0 (public artwork)")
-                .build()?;
+            let client = pool.client(Phase::Titles)?;
             let next = AtomicUsize::new(0);
             let results: Vec<_> = jobs.iter().map(|_| OnceLock::new()).collect();
             std::thread::scope(|scope| {
@@ -553,12 +639,42 @@ fn collect(
     Ok(cache)
 }
 
+struct ArchivedCover {
+    icon_url: String,
+    icon_fallback_url: String,
+    icon_alternate_url: Option<String>,
+}
+
+#[derive(Default)]
+pub(crate) struct ArchivedCovers(BTreeMap<String, ArchivedCover>);
+
+impl ArchivedCovers {
+    pub(crate) fn snapshot(games: &[crate::schema::Game]) -> Self {
+        Self(
+            games
+                .iter()
+                .filter(|game| !game.icon_url.is_empty())
+                .map(|game| {
+                    (
+                        game.orbit_id.clone(),
+                        ArchivedCover {
+                            icon_url: game.icon_url.clone(),
+                            icon_fallback_url: game.icon_fallback_url.clone(),
+                            icon_alternate_url: game.icon_alternate_url.clone(),
+                        },
+                    )
+                })
+                .collect(),
+        )
+    }
+}
+
 pub(crate) fn apply(
     games: &mut [crate::schema::Game],
     sources: &[Value],
     canonical: &[usize],
     padrino: &Value,
-    archived: Option<&crate::schema::GamesPackage>,
+    archived_covers: &ArchivedCovers,
     options: &PackageOptions,
     new_games_only: bool,
 ) -> AppResult<()> {
@@ -637,13 +753,16 @@ pub(crate) fn apply(
             .or_default()
             .extend(lookup.title_ids.iter().cloned());
     }
+    let mut pool = ArtworkPool::default();
     let key_art = playstation_game_pages::collect(
+        &mut pool,
         root,
         &key_art_names,
         options.refresh_key_art || options.fetch_artwork,
         options.workers,
     )?;
     let cache = collect(
+        &mut pool,
         root,
         &lookups,
         options.fetch_artwork,
@@ -742,14 +861,8 @@ pub(crate) fn apply(
     }
     // Reuse published art when its source disappeared, or when the same
     // candidate was previously published as a fallback to the retained cover.
-    let archived_covers: BTreeMap<_, _> = archived
-        .into_iter()
-        .flat_map(|catalogue| &catalogue.games)
-        .filter(|game| !game.icon_url.is_empty())
-        .map(|game| (game.orbit_id.as_str(), game))
-        .collect();
     for game in games.iter_mut() {
-        let Some(previous) = archived_covers.get(game.orbit_id.as_str()) else {
+        let Some(previous) = archived_covers.0.get(game.orbit_id.as_str()) else {
             continue;
         };
         if game.icon_url.is_empty()
@@ -770,6 +883,8 @@ pub(crate) fn apply(
                 .clone_from(&previous.icon_alternate_url);
         }
     }
-    super::covers::apply(games, sources, canonical, padrino, &pages, options)?;
+    super::covers::apply(
+        &mut pool, games, sources, canonical, padrino, &pages, options,
+    )?;
     super::reviewed_artwork::apply(games)
 }

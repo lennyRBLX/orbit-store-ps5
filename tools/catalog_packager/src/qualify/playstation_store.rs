@@ -1,3 +1,4 @@
+use super::artwork::ArtworkClient;
 use crate::{
     Result,
     categorize::{full_title_key, normalized_title, without_platform_label},
@@ -8,13 +9,12 @@ use image::{DynamicImage, ImageReader, Limits};
 use regex::Regex;
 use reqwest::{
     StatusCode, Url,
-    blocking::Client,
     header::{ACCEPT_ENCODING, CONTENT_ENCODING},
 };
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
-    collections::{BTreeMap, BTreeSet},
+    collections::{BTreeMap, BTreeSet, VecDeque},
     io::{Cursor, Read},
     path::Path,
     sync::LazyLock,
@@ -213,7 +213,7 @@ impl Metadata {
             .is_some_and(|url| self.theme_source.as_deref() != Some(url))
     }
 
-    pub fn sample_theme(&mut self, client: &Client) {
+    pub fn sample_theme(&mut self, client: &ArtworkClient) {
         if !self.needs_theme_sample() {
             return;
         }
@@ -408,15 +408,21 @@ pub(super) fn regional_products(
     )
 }
 
+fn image_url_for_hosts(url: &str, hosts: &[&str]) -> Option<Url> {
+    if url.len() >= 2048 {
+        return None;
+    }
+    Url::parse(url).ok().filter(|parsed| {
+        parsed.scheme() == "https"
+            && parsed.username().is_empty()
+            && parsed.password().is_none()
+            && parsed.port().is_none()
+            && parsed.host_str().is_some_and(|host| hosts.contains(&host))
+    })
+}
+
 pub(super) fn image_host(url: &str, hosts: &[&str]) -> bool {
-    url.len() < 2048
-        && Url::parse(url).is_ok_and(|parsed| {
-            parsed.scheme() == "https"
-                && parsed.username().is_empty()
-                && parsed.password().is_none()
-                && parsed.port().is_none()
-                && parsed.host_str().is_some_and(|host| hosts.contains(&host))
-        })
+    image_url_for_hosts(url, hosts).is_some()
 }
 
 fn media(record: &Value) -> impl Iterator<Item = &Value> {
@@ -501,7 +507,7 @@ fn parse<'a>(
     let batarangs = &page["props"]["pageProps"]["batarangs"];
     let cache = |section: &str| {
         let html = batarangs[section]["text"].as_str()?;
-        script(html, "<script ")?.get("cache").cloned()
+        script(html, "<script ")?.get_mut("cache").map(Value::take)
     };
     let background = cache("background-image")?;
     let key = format!("{kind}:{id}");
@@ -532,36 +538,36 @@ fn parse<'a>(
         [concept, product]
     };
 
-    let title = cache("game-title");
-    let info = cache("info");
-    let product_title = title.as_ref().and_then(|cache| cache.get(product_key?));
-    let product_info = info.as_ref().and_then(|cache| cache.get(product_key?));
-    let mut screenshot_keys = BTreeSet::new();
-    let carousel = cache("media-carousel");
-    let previews = carousel
-        .as_ref()
-        .and_then(|cache| cache.get(product_key?))
-        .into_iter()
-        .chain(records())
-        .flat_map(media)
-        .filter(|item| item["role"] == "SCREENSHOT")
-        .filter_map(image_url)
-        .filter(|url| screenshot_keys.insert(asset_key(url)))
-        .take(64)
-        .map(str::to_owned)
-        .collect();
+    let product_entry = |section| cache(section)?.get_mut(product_key?).map(Value::take);
+    let previews = {
+        let carousel = product_entry("media-carousel");
+        let mut screenshot_keys = BTreeSet::new();
+        carousel
+            .as_ref()
+            .into_iter()
+            .chain(records())
+            .flat_map(media)
+            .filter(|item| item["role"] == "SCREENSHOT")
+            .filter_map(image_url)
+            .filter(|url| screenshot_keys.insert(asset_key(url)))
+            .take(64)
+            .map(str::to_owned)
+            .collect()
+    };
 
-    let content_rating = cache("content-rating");
-    let stars = cache("star-rating");
+    let title = product_entry("game-title");
+    let product_title = title.as_ref();
+    let rating_of = |product: &Value| {
+        let star = product.get("starRating")?;
+        let average = star["averageRating"].as_f64()?;
+        let count = u32::try_from(star["totalRatingsCount"].as_u64()?).ok()?;
+        ((0.0..=5.0).contains(&average) && count > 0).then_some((average as f32, count))
+    };
     let rating = product_title
-        .into_iter()
-        .chain(stars.as_ref().and_then(|cache| cache.get(product_key?)))
-        .find_map(|product| {
-            let star = product.get("starRating")?;
-            let average = star["averageRating"].as_f64()?;
-            let count = u32::try_from(star["totalRatingsCount"].as_u64()?).ok()?;
-            ((0.0..=5.0).contains(&average) && count > 0).then_some((average as f32, count))
-        });
+        .and_then(rating_of)
+        .or_else(|| product_entry("star-rating").as_ref().and_then(rating_of));
+    let info = product_entry("info");
+    let product_info = info.as_ref();
     let exact_date = |value: &Value| {
         let raw = value.as_str()?.get(..10)?;
         chrono::NaiveDate::parse_from_str(raw, "%Y-%m-%d").ok()?;
@@ -589,9 +595,10 @@ fn parse<'a>(
                 .filter(|name| !name.is_empty())
         })
         .map(str::to_owned);
-    let maturity_label = content_rating
+    drop(info);
+    drop(title);
+    let maturity_label = product_entry("content-rating")
         .as_ref()
-        .and_then(|cache| cache.get(product_key?))
         .and_then(|product| product.pointer("/contentRating/description")?.as_str())
         .filter(|label| !label.is_empty())
         .map(str::to_owned);
@@ -624,7 +631,11 @@ fn parse<'a>(
     })
 }
 
-fn sample(client: &Client, source: &str, resize: bool) -> Option<ImageReader<Cursor<Vec<u8>>>> {
+fn sample(
+    client: &ArtworkClient,
+    source: &str,
+    resize: bool,
+) -> Option<ImageReader<Cursor<Vec<u8>>>> {
     const MAX: u64 = 256 * 1024;
     let mut url = Url::parse(source).ok()?;
     if resize && url.host_str() == Some(IMAGE_HOST) {
@@ -655,8 +666,8 @@ pub(super) fn is_package_icon(url: &str) -> bool {
         .is_some_and(|name| name.starts_with("icon0."))
 }
 
-pub(super) fn cover_distance(client: &Client, url: &str) -> u32 {
-    if !image_host(
+pub(super) fn cover_distance(client: &ArtworkClient, url: &str) -> u32 {
+    let Some(key) = image_url_for_hosts(
         url,
         &[
             IMAGE_HOST,
@@ -672,12 +683,15 @@ pub(super) fn cover_distance(client: &Client, url: &str) -> u32 {
             "gmedia.playstation.com",
             "pegasus-dl.dev",
         ],
-    ) {
+    ) else {
         return u32::MAX;
-    }
-    sample(client, url, false)
-        .and_then(|image| image.into_dimensions().ok())
-        .map_or(u32::MAX, |(width, height)| square_distance(width, height))
+    };
+    client
+        .measure_cover(key, || {
+            let (width, height) = sample(client, url, false)?.into_dimensions().ok()?;
+            Some(square_distance(width, height))
+        })
+        .unwrap_or(u32::MAX)
 }
 
 // Group neighboring RGB colors and favor visible, colorful pixels for the shadow.
@@ -702,7 +716,7 @@ fn theme_color(image: DynamicImage) -> Option<String> {
     (count > 0).then(|| format!("#{:02X}{:02X}{:02X}", r / count, g / count, b / count))
 }
 
-fn read_page(client: &Client, url: &str, limit: u64) -> reqwest::Result<Option<String>> {
+fn read_page(client: &ArtworkClient, url: &str, limit: u64) -> reqwest::Result<Option<String>> {
     let response = client.get(url).header(ACCEPT_ENCODING, "gzip").send()?;
     if response.status() == StatusCode::NOT_FOUND {
         return Ok(None);
@@ -735,8 +749,44 @@ fn patch_product(html: &str, id: &str) -> Option<String> {
     (product_title_id(product) == Some(id)).then(|| product.to_owned())
 }
 
+/// This cache lives for one lookup and only serves anonymous Store HTML
+/// with the same client, gzip request and response limit. Patch responses
+/// and parsed title/alias decisions are deliberately outside the cache.
+struct StorePages<'a> {
+    client: &'a ArtworkClient,
+    bodies: VecDeque<(String, Box<str>)>,
+    bytes: usize,
+}
+
+impl<'a> StorePages<'a> {
+    fn new(client: &'a ArtworkClient) -> Self {
+        Self {
+            client,
+            bodies: VecDeque::new(),
+            bytes: 0,
+        }
+    }
+
+    fn read(&mut self, url: String) -> reqwest::Result<Option<&str>> {
+        const LIMIT: usize = 8 * 1024 * 1024;
+        if let Some(index) = self.bodies.iter().position(|(key, _)| *key == url) {
+            return Ok(Some(&self.bodies[index].1));
+        }
+        let Some(body) = read_page(self.client, &url, LIMIT as u64)? else {
+            return Ok(None);
+        };
+        while self.bodies.len() >= 8 || self.bytes + body.len() > LIMIT {
+            let (_, oldest) = self.bodies.pop_front().expect("body fits the page limit");
+            self.bytes -= oldest.len();
+        }
+        self.bytes += body.len();
+        self.bodies.push_back((url, body.into_boxed_str()));
+        Ok(self.bodies.back().map(|(_, body)| body.as_ref()))
+    }
+}
+
 pub(super) fn fetch_for_game(
-    client: &Client,
+    client: &ArtworkClient,
     index: &BTreeMap<String, Pages>,
     title_ids: &BTreeSet<String>,
     platforms: &BTreeSet<String>,
@@ -745,8 +795,9 @@ pub(super) fn fetch_for_game(
 ) -> reqwest::Result<Option<Metadata>> {
     let name = title_key(title);
     let mut last_error = None;
+    let mut store = StorePages::new(client);
     if let Some(pages) = index.get(&name) {
-        match fetch(client, pages, title_ids, &name) {
+        match fetch_candidates(&mut store, pages, title_ids, &name) {
             Ok(Some(metadata)) => return Ok(Some(metadata)),
             Ok(None) => {}
             Err(error) if error.status() == Some(StatusCode::TOO_MANY_REQUESTS) => {
@@ -761,13 +812,9 @@ pub(super) fn fetch_for_game(
         if !checked.insert(product) {
             continue;
         }
-        match read_page(
-            client,
-            &format!("{STORE}/product/{product}"),
-            8 * 1024 * 1024,
-        ) {
+        match store.read(format!("{STORE}/product/{product}")) {
             Ok(Some(body)) => {
-                if let Some(mut metadata) = parse(&body, "Product", product, [name.as_str()])
+                if let Some(mut metadata) = parse(body, "Product", product, [name.as_str()])
                     && metadata
                         .title
                         .as_deref()
@@ -804,15 +851,11 @@ pub(super) fn fetch_for_game(
             }
         };
         let Some(product) = product else { continue };
-        match read_page(
-            client,
-            &format!("{STORE}/product/{product}"),
-            8 * 1024 * 1024,
-        ) {
+        match store.read(format!("{STORE}/product/{product}")) {
             Ok(Some(body)) => {
                 let names =
                     std::iter::once(name.as_str()).chain(aliases.iter().map(String::as_str));
-                if let Some(metadata) = parse(&body, "Product", &product, names) {
+                if let Some(metadata) = parse(body, "Product", &product, names) {
                     return Ok(Some(metadata));
                 }
             }
@@ -827,7 +870,16 @@ pub(super) fn fetch_for_game(
 }
 
 pub(super) fn fetch(
-    client: &Client,
+    client: &ArtworkClient,
+    pages: &Pages,
+    title_ids: &BTreeSet<String>,
+    name: &str,
+) -> reqwest::Result<Option<Metadata>> {
+    fetch_candidates(&mut StorePages::new(client), pages, title_ids, name)
+}
+
+fn fetch_candidates(
+    store: &mut StorePages<'_>,
     pages: &Pages,
     title_ids: &BTreeSet<String>,
     name: &str,
@@ -865,7 +917,7 @@ pub(super) fn fetch(
         );
     let mut last_error = None;
     for (path, kind, id, expected_title) in candidates {
-        let body = match read_page(client, &format!("{STORE}/{path}/{id}"), 8 * 1024 * 1024) {
+        let body = match store.read(format!("{STORE}/{path}/{id}")) {
             Ok(Some(body)) => body,
             Ok(None) => continue,
             Err(error) if error.status() == Some(StatusCode::TOO_MANY_REQUESTS) => {
@@ -876,7 +928,7 @@ pub(super) fn fetch(
                 continue;
             }
         };
-        if let Some(metadata) = parse(&body, kind, id, [expected_title]) {
+        if let Some(metadata) = parse(body, kind, id, [expected_title]) {
             return Ok(Some(metadata));
         }
     }

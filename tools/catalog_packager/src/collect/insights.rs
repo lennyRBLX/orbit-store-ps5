@@ -43,10 +43,14 @@ pub(crate) struct Row {
 fn platform_classes<'de, D: serde::Deserializer<'de>>(
     input: D,
 ) -> std::result::Result<Vec<&'static str>, D::Error> {
-    Ok(Vec::<String>::deserialize(input)?
-        .iter()
-        .filter_map(|name| metacritic_platform(name).map(|name| platform_class(&name)))
-        .collect())
+    let names = Vec::<String>::deserialize(input)?;
+    let mut platforms = Vec::with_capacity(names.len());
+    platforms.extend(
+        names
+            .iter()
+            .filter_map(|name| metacritic_platform(name).map(|name| platform_class(&name))),
+    );
+    Ok(platforms)
 }
 
 pub(crate) struct Snapshot {

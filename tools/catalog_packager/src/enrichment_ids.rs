@@ -5,7 +5,7 @@ use crate::{
         match_pspkg_entries, restore_packaged,
     },
     collect::staged,
-    io::{lock_catalog_stage, read_gzip, read_json},
+    io::{lock_catalog_stage, read_gzip, read_json, save_json},
     package::{filter_packaged_games, packaged_game_routes},
     qualify::{
         game_metadata::{
@@ -21,6 +21,7 @@ use serde_json::Value;
 use std::{
     collections::{HashMap, HashSet},
     fs,
+    io::Write,
     path::Path,
 };
 
@@ -217,24 +218,144 @@ fn prune_ids(path: &Path, mut is_complete: impl FnMut(&str) -> Result<bool>) -> 
     Ok(removed)
 }
 
-/// Prune only after all staged game files and the stage manifest are saved.
-pub(crate) fn prune_staged_completed(path: &Path, stage_dir: &Path) -> Result<usize> {
-    prune_ids(path, |id| {
-        if Path::new(id).file_name().and_then(|part| part.to_str()) != Some(id) {
-            return Ok(false);
-        }
-        let game_path = stage_dir.join(format!("{id}.json"));
-        if !game_path.is_file() {
-            return Ok(false);
-        }
-        let game = read_json(&game_path)?;
-        Ok(metacritic(&game).is_some() && how_long_to_beat(&game).is_some())
-    })
+/// Valid only for the current, locked staging pass. Existing files on
+/// disk are still read and checked by write_enrichment_ids.
+#[derive(Default)]
+pub(crate) struct StagedCompletions {
+    ids: HashSet<String>,
 }
 
-/// Drop a game's queued IDs after its complete staged record has been saved.
-pub(crate) fn remove_completed_ids(path: &Path, ids: &[&str]) -> Result<usize> {
-    prune_ids(path, |candidate| Ok(ids.contains(&candidate)))
+impl StagedCompletions {
+    pub(crate) fn save_game(&mut self, dir: &Path, id: String, game: &Value) -> Result<()> {
+        save_json(&dir.join(format!("{id}.json")), game)?;
+        if metacritic(game).is_some() && how_long_to_beat(game).is_some() {
+            self.ids.insert(id);
+        }
+        Ok(())
+    }
+
+    /// Only consume the set after all games and the manifest are committed.
+    pub(crate) fn prune(self, path: &Path) -> Result<usize> {
+        prune_ids(path, |id| {
+            Ok(
+                Path::new(id).file_name().and_then(|part| part.to_str()) == Some(id)
+                    && self.ids.contains(id),
+            )
+        })
+    }
+}
+
+/// Journal only owners whose completed game has already been saved. A
+/// checkpoint atomically filters the original queue, preserving its ordering.
+pub(crate) struct CompletionBatch<'a> {
+    path: &'a Path,
+    journal: Option<fs::File>,
+    pending: HashSet<String>,
+    owners: usize,
+}
+
+impl<'a> CompletionBatch<'a> {
+    pub(crate) fn new(path: &'a Path) -> Self {
+        Self {
+            path,
+            journal: None,
+            pending: HashSet::new(),
+            owners: 0,
+        }
+    }
+
+    pub(crate) fn acknowledge(&mut self, owner: &str, ids: &[&str]) -> Result<()> {
+        if ids.is_empty() {
+            return Ok(());
+        }
+        let journal = match &mut self.journal {
+            Some(file) => file,
+            None => {
+                let digest = crate::io::sha256_hex(&fs::read(self.path)?);
+                let mut file = fs::File::create_new(self.path.with_added_extension("orbit-acks"))?;
+                writeln!(file, "{digest}")?;
+                self.journal.insert(file)
+            }
+        };
+        let mut line = serde_json::to_vec(&(owner, ids))?;
+        line.push(b'\n');
+        journal.write_all(&line)?;
+        journal.sync_data()?;
+        self.pending.extend(ids.iter().map(|id| id.to_string()));
+        self.owners += 1;
+        if self.owners >= 32 {
+            self.checkpoint()?;
+        }
+        Ok(())
+    }
+
+    pub(crate) fn checkpoint(&mut self) -> Result<()> {
+        if self.journal.is_none() {
+            return Ok(());
+        }
+        let removed = prune_ids(self.path, |id| Ok(self.pending.contains(id)))?;
+        self.journal.take();
+        fs::remove_file(self.path.with_added_extension("orbit-acks"))?;
+        self.pending.clear();
+        self.owners = 0;
+        if removed > 0 {
+            eprintln!(
+                "Removed {removed} completed IDs from {}",
+                self.path.display()
+            );
+        }
+        Ok(())
+    }
+}
+
+/// Replay before a fresh stage can remove the saved owner records. A queue
+/// already compacted (or replaced by its owner) has a different digest.
+pub(crate) fn resume_order(path: &Path, stage_dir: &Path) -> Result<Vec<String>> {
+    let original = fs::read_to_string(path)?;
+    let mut ids: Vec<_> = original
+        .lines()
+        .map(str::trim)
+        .filter(|id| !id.is_empty())
+        .collect();
+    let journal = path.with_added_extension("orbit-acks");
+    if journal.try_exists()? {
+        let bytes = fs::read(&journal)?;
+        // Ignore an interrupted trailing append. Every complete record
+        // ends in a newline, and malformed complete rows still fail closed.
+        let mut lines = bytes
+            .split_inclusive(|b| *b == b'\n')
+            .filter(|line| line.ends_with(b"\n"));
+        if let Some(header) = lines.next() {
+            let digest = std::str::from_utf8(header)?.trim_end();
+            if digest == crate::io::sha256_hex(original.as_bytes()) {
+                let mut completed = HashSet::new();
+                for line in lines {
+                    let (owner, aliases): (String, Vec<String>) = serde_json::from_slice(line)?;
+                    if Path::new(&owner).file_name().and_then(|part| part.to_str()) != Some(&owner)
+                    {
+                        continue;
+                    }
+                    let saved = stage_dir.join(format!("{owner}.json"));
+                    if saved.try_exists()? {
+                        let game = read_json(&saved)?;
+                        if game["id"] == owner
+                            && metacritic(&game).is_some()
+                            && how_long_to_beat(&game).is_some()
+                        {
+                            completed.extend(aliases);
+                        }
+                    }
+                }
+                let before = ids.len();
+                ids.retain(|id| !completed.contains(*id));
+                if ids.len() != before {
+                    write_ids(path, ids.iter().copied())?;
+                }
+            }
+        }
+        fs::remove_file(journal)?;
+    }
+    Ok(ids.into_iter().map(str::to_owned).collect())
 }
 
 pub(crate) fn prune_completed(
@@ -386,18 +507,25 @@ mod tests {
         fs::write(&queue, "complete\nalias\npartial\nunknown\n").unwrap();
         let staged = dir.join("stage");
         fs::create_dir(&staged).unwrap();
-        fs::write(
-            staged.join("complete.json"),
-            serde_json::to_vec(&json!({
-                "metadata": {"insights": {
-                    "metacritic": {"score": 90},
-                    "howLongToBeat": {"mainMinutes": 600}
-                }}
-            }))
-            .unwrap(),
-        )
-        .unwrap();
-        assert_eq!(prune_staged_completed(&queue, &staged).unwrap(), 1);
+        let mut completed = StagedCompletions::default();
+        let game = json!({
+            "metadata": {"insights": {
+                "metacritic": {"score": 90},
+                "howLongToBeat": {"mainMinutes": 600}
+            }}
+        });
+        completed
+            .save_game(&staged, "complete".into(), &game)
+            .unwrap();
+        completed
+            .save_game(&staged, "partial".into(), &json!({}))
+            .unwrap();
+        assert!(
+            completed
+                .save_game(&dir.join("missing"), "unknown".into(), &game)
+                .is_err()
+        );
+        assert_eq!(completed.prune(&queue).unwrap(), 1);
         assert_eq!(
             fs::read_to_string(&queue).unwrap(),
             "alias\npartial\nunknown\n"
@@ -422,7 +550,18 @@ mod tests {
         let aliases = HashMap::from([("alias".to_string(), "complete".to_string())]);
         assert_eq!(prune_completed(&queue, &package, &aliases).unwrap(), 1);
         assert_eq!(fs::read_to_string(&queue).unwrap(), "partial\nunknown\n");
-        assert_eq!(remove_completed_ids(&queue, &["complete"]).unwrap(), 0);
+        // Restart with a complete, saved owner, a missing owner and a torn final append.
+        let mut saved = game.clone();
+        saved["id"] = json!("owner");
+        save_json(&staged.join("owner.json"), &saved).unwrap();
+        let mut batch = CompletionBatch::new(&queue);
+        batch.acknowledge("owner", &["partial"]).unwrap();
+        batch.acknowledge("missing", &["unknown"]).unwrap();
+        let mut journal = batch.journal.take().unwrap();
+        journal.write_all(b"[\"torn").unwrap();
+        drop(journal);
+        assert_eq!(resume_order(&queue, &staged).unwrap(), ["unknown"]);
+        assert_eq!(fs::read_to_string(&queue).unwrap(), "unknown\n");
         fs::remove_dir_all(dir).unwrap();
     }
 }

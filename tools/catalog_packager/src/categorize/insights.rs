@@ -2,14 +2,16 @@ use super::{
     matcher::qualifier_year,
     titles::{casefold, catalogue_display_base},
 };
+#[cfg(test)]
+use crate::io::read_json;
 use crate::{
     collect::{
         InsightLookups,
         insight_pages::{GamePage, PageFetcher, PageResult},
         insights::{Provider, Row, Snapshot, year},
     },
-    enrichment_ids::{canonical_insight_owners, remove_completed_ids},
-    io::{read_json, save_json},
+    enrichment_ids::{CompletionBatch, canonical_insight_owners},
+    io::save_json,
     qualify::game_metadata::{
         PLAYTIME_FIELDS, hours, how_long_to_beat, metacritic, packaged_metacritic,
         packaged_playtime, score, set_metacritic, set_playtime, title_ids, unscored_release,
@@ -1494,8 +1496,7 @@ pub(crate) fn apply_cached_pages_for_package(
         ) {
             continue;
         }
-        let mut result: PageResult = read_json(&path)
-            .and_then(|value| Ok(serde_json::from_value(value)?))
+        let mut result = PageResult::read(&path)
             .map_err(|error| format!("Invalid insight page cache {}: {error}", path.display()))?;
         let page_coverage = &mut coverage[provider_index];
         page_coverage.pages_read += 1;
@@ -2286,6 +2287,10 @@ pub(super) fn lookup_missing<'a>(
             configured_hltb[owner].insert(page);
         }
     }
+    let mut completions = settings
+        .game_order_path
+        .as_deref()
+        .map(CompletionBatch::new);
     let total = owners.len();
     let mut added = [0, 0];
     for (position, owner) in owners.into_iter().enumerate() {
@@ -2472,6 +2477,9 @@ pub(super) fn lookup_missing<'a>(
             }
             let mut attempted = BTreeSet::new();
             let mut searched = BTreeSet::new();
+            // Reuse only raw outcomes. Each distinct evidence tuple still
+            // gets its own platform and title checks for this owner.
+            let mut pages = HashMap::new();
             for attempt in candidates {
                 let prerelease_id = matches!(attempt, PlaytimeAttempt::VerifyPage(_));
                 let (id, key, variant, discovered) = match attempt {
@@ -2496,7 +2504,7 @@ pub(super) fn lookup_missing<'a>(
                     continue;
                 }
                 hltb_status = "unavailable";
-                if let Some(result) = fetcher.lookup(GamePage::HowLongToBeat(id))? {
+                if let Some(result) = fetcher.playtime_candidate(&mut pages, id)? {
                     hltb_status = "checked, no matching estimate";
                     let single_platform = variant
                         .and_then(|variant| variant.platform)
@@ -2522,12 +2530,12 @@ pub(super) fn lookup_missing<'a>(
                                     .iter()
                                     .any(|field| hours(record, field).is_some())
                             })
-                            .map(|record| page_record(&result, record))
+                            .map(|record| page_record(result, record))
                         })
                     } else {
-                        page_insight(&index, owner, provider, &result).or_else(|| {
+                        page_insight(&index, owner, provider, result).or_else(|| {
                             fallback_page_insight(
-                                &index, owner, provider, &result, key, allowed, false,
+                                &index, owner, provider, result, key, allowed, false,
                             )
                         })
                     };
@@ -2556,22 +2564,19 @@ pub(super) fn lookup_missing<'a>(
             metacritic_status,
             hltb_status
         );
-        if let Some(path) = settings.game_order_path.as_deref() {
+        if let Some(batch) = &mut completions {
             let complete =
                 present(game, Provider::Metacritic) && present(game, Provider::HowLongToBeat);
             if complete || added != previous_added {
                 save_json(&stage_dir.join(format!("{game_id}.json")), game)?;
             }
             if complete {
-                let removed = remove_completed_ids(path, &queued[owner])?;
-                if removed > 0 {
-                    eprintln!(
-                        "Removed {removed} completed IDs for {game_id} from {}",
-                        path.display()
-                    );
-                }
+                batch.acknowledge(&game_id, &queued[owner])?;
             }
         }
+    }
+    if let Some(batch) = &mut completions {
+        batch.checkpoint()?;
     }
     Ok(added)
 }

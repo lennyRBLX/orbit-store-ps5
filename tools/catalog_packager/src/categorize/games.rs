@@ -8,6 +8,7 @@ use crate::{
         InsightLookups, insight_pages::PageFetcher, insights::Snapshot, pegasus_providers,
         pspkg::PspkgEntry, staged::string as s, update::UpdateSelection,
     },
+    enrichment_ids::StagedCompletions,
     io::{save_json, sha256_hex},
     qualify::{
         game_metadata::{how_long_to_beat, inherit_canonical_insights, metacritic},
@@ -455,7 +456,10 @@ struct Library {
 impl Library {
     fn load(data: &Data) -> Result<Self> {
         let mut lib = Self::default();
-        for (i, row) in list(&data["orbit-games"]).iter().enumerate() {
+        for (i, row) in list(data.get("orbit-games").unwrap_or(&Value::Null))
+            .iter()
+            .enumerate()
+        {
             let title_id = s(row, "titleId");
             let platform = platform(title_id, s(row, "platform"));
             let key = format!("orbit:{}:{platform}", s(row, "id"));
@@ -480,7 +484,7 @@ impl Library {
             "orbit-v8",
             "orbit-catalog",
         ] {
-            let doc = &data[src];
+            let Some(doc) = data.get(src) else { continue };
             let rows = if doc.is_array() {
                 doc
             } else {
@@ -512,7 +516,7 @@ impl Library {
             }
         }
         for src in ["orbit-addons", "orbit-v8", "orbit-catalog"] {
-            let doc = &data[src];
+            let Some(doc) = data.get(src) else { continue };
             let rows = if doc.is_array() { doc } else { &doc["addons"] };
             for (i, row) in list(rows).iter().enumerate() {
                 lib.addons
@@ -872,7 +876,10 @@ pub(super) fn build(
     cached_pages: &Path,
     lookups: Option<(&InsightLookups, &mut PageFetcher)>,
     update: Option<&UpdateSelection>,
-) -> Result<Value> {
+) -> Result<(Value, StagedCompletions)> {
+    let track_completions = lookups
+        .as_ref()
+        .is_some_and(|(settings, _)| settings.game_order_path.is_some());
     let Library { entities, addons } = Library::load(data)?;
     let mut games = group_entities(entities)
         .into_values()
@@ -1114,16 +1121,21 @@ pub(super) fn build(
     pruning(&addons_dir, &records.keys().cloned().collect())?;
     let mut releases = 0;
     let mut versions = 0;
+    let mut completed = StagedCompletions::default();
     for g in &mut games {
         let id = s(g, "id").to_string();
         g["addons"] = json!(attached.remove(&id).unwrap_or_default());
         releases += list(&g["releases"]).len();
         versions += list(&g["versions"]).len();
-        save_json(&dir.join(format!("{id}.json")), g)?;
+        if track_completions {
+            completed.save_game(dir, id, g)?;
+        } else {
+            save_json(&dir.join(format!("{id}.json")), g)?;
+        }
     }
     used.insert("manifest".into());
     pruning(dir, &used)?;
-    Ok(json!({
+    let counts = json!({
         "games": games.len(), "releases": releases, "versionGroups": versions,
         "addons": records.len(), "collections": 0, "gamesInCollections": 0,
         "metacriticScoresAdded": scores_added + scores_from_feeds + scores_from_archive + scores_from_cache + scores_from_pages,
@@ -1136,7 +1148,8 @@ pub(super) fn build(
         "howLongToBeatRecordsFromFeeds": playtimes_from_feeds,
         "metacriticScoresFromLookups": scores_from_pages,
         "howLongToBeatRecordsFromLookups": playtimes_from_pages
-    }))
+    });
+    Ok((counts, completed))
 }
 
 #[cfg(test)]

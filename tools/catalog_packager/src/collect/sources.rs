@@ -10,9 +10,10 @@ use serde_json::Value;
 use std::{
     collections::BTreeMap,
     fs,
+    io::Read,
     path::{Path, PathBuf},
     process::Command,
-    time::Duration,
+    time::{Duration, SystemTime},
 };
 
 const PADRINO_REPO: &str = "https://github.com/B4ckd0orl/Padrino-Store.git";
@@ -59,14 +60,47 @@ struct HttpValidator {
     last_modified: Option<String>,
 }
 
+#[derive(PartialEq)]
+struct IndexCopy {
+    size: u64,
+    staged: SystemTime,
+    cached: SystemTime,
+}
+
+impl IndexCopy {
+    fn unchanged(stage: &Path, cache: &Path) -> Option<Self> {
+        let staged = fs::metadata(stage).ok()?;
+        let cached = fs::metadata(cache).ok()?;
+        if staged.len() != cached.len() {
+            return None;
+        }
+        Some(Self {
+            size: staged.len(),
+            staged: staged.modified().ok()?,
+            cached: cached.modified().ok()?,
+        })
+    }
+}
+
 pub struct PreparedSources {
     cache: PathBuf,
     stage: PathBuf,
     validator_path: PathBuf,
     validators: BTreeMap<String, HttpValidator>,
+    reused_indexes: BTreeMap<PathBuf, IndexCopy>,
 }
 
 impl PreparedSources {
+    fn reuse_index(&mut self, cache: &Path, stage: &Path) -> Result<()> {
+        copy_cache(cache, stage)?;
+        // The stage lock covers prepare through persist. Track only immutable
+        // index copies, and fall back to writeback if either file changes.
+        if let Some(copy) = IndexCopy::unchanged(stage, cache) {
+            self.reused_indexes.insert(stage.to_owned(), copy);
+        }
+        Ok(())
+    }
+
     pub fn persist(&self, published_online: bool) -> Result<()> {
         let baseline = self.cache.with_file_name("catalogue-source-baseline");
         let initialize = !baseline.try_exists()?;
@@ -90,6 +124,11 @@ impl PreparedSources {
                         copy_snapshot(&cached, &snapshot)?;
                     }
                 }
+                if let Some(copy) = self.reused_indexes.get(&path)
+                    && IndexCopy::unchanged(&path, &cached).as_ref() == Some(copy)
+                {
+                    continue;
+                }
                 copy_snapshot(&path, &cached)?;
             }
         }
@@ -111,7 +150,8 @@ fn copy_cache(cache: &Path, stage: &Path) -> Result<()> {
     if !cache.is_file() {
         return Err(format!("missing cached catalogue: {}", cache.display()).into());
     }
-    read_gzip(cache)?;
+    let mut decoder = flate2::read::GzDecoder::new(fs::File::open(cache)?);
+    std::io::copy(&mut decoder, &mut std::io::sink())?;
     fs::copy(cache, stage)?;
     Ok(())
 }
@@ -126,7 +166,7 @@ fn fetch_index(
     let cache = sources.cache.join(format!("{name}.gz"));
     let stage = sources.stage.join(format!("{name}.gz"));
     if offline {
-        return copy_cache(&cache, &stage);
+        return sources.reuse_index(&cache, &stage);
     }
     let mut request = client.get(url);
     if cache.is_file()
@@ -142,7 +182,7 @@ fn fetch_index(
     let response = request.send()?;
     if response.status().as_u16() == 304 {
         eprintln!("Unchanged: {name}");
-        return copy_cache(&cache, &stage);
+        return sources.reuse_index(&cache, &stage);
     }
     if !response.status().is_success() || response.url().as_str() != url {
         return Err(format!(
@@ -152,9 +192,10 @@ fn fetch_index(
         )
         .into());
     }
+    const INDEX_LIMIT: u64 = 12_000_000;
     if response
         .content_length()
-        .is_some_and(|size| size > 12_000_000)
+        .is_some_and(|size| size > INDEX_LIMIT)
     {
         return Err(format!("catalogue exceeds 12 MB: {url}").into());
     }
@@ -170,8 +211,9 @@ fn fetch_index(
             .and_then(|header| header.to_str().ok())
             .map(str::to_string),
     };
-    let body = response.bytes()?;
-    if body.len() > 12_000_000 || body.is_empty() {
+    let mut body = Vec::new();
+    response.take(INDEX_LIMIT + 1).read_to_end(&mut body)?;
+    if body.len() as u64 > INDEX_LIMIT || body.is_empty() {
         return Err(format!("invalid catalogue length for {url}: {}", body.len()).into());
     }
     if name.ends_with(".json") {
@@ -265,7 +307,7 @@ fn padrino_checkout(
 pub fn prepare_sources(
     root: &Path,
     stage_dir: &Path,
-    orbit_sources: &Path,
+    orbit_sources: Option<&Path>,
     checkout: Option<&Path>,
     offline: bool,
 ) -> Result<PreparedSources> {
@@ -280,6 +322,7 @@ pub fn prepare_sources(
         stage: stage_dir.to_path_buf(),
         validator_path,
         validators,
+        reused_indexes: BTreeMap::new(),
     };
     let client = Client::builder()
         .timeout(Duration::from_secs(45))
@@ -287,17 +330,20 @@ pub fn prepare_sources(
         .user_agent("OrbitCatalogueStage/1.0 (public metadata)")
         .build()?;
     // These inputs are supplied by the Orbit records producer.
-    for name in ORBIT_SNAPSHOTS {
-        let file = format!("{name}.json.gz");
-        let source = orbit_sources.join(&file);
-        fs::copy(&source, stage_dir.join(&file)).map_err(|err| {
-            format!(
-                "prepared Orbit snapshot {}: {err}; use --orbit-sources DIR",
-                source.display()
-            )
-        })?;
+    if let Some(orbit_sources) = orbit_sources {
+        for name in ORBIT_SNAPSHOTS {
+            let file = format!("{name}.json.gz");
+            let source = orbit_sources.join(&file);
+            fs::copy(&source, stage_dir.join(&file)).map_err(|err| {
+                format!(
+                    "prepared Orbit snapshot {}: {err}; use --orbit-sources DIR",
+                    source.display()
+                )
+            })?;
+        }
+    } else {
+        fs::write(stage_dir.join("published-baseline"), b"")?;
     }
-
     eprintln!("Fetch new catalogue indexes");
     let indexes = PEGASUS_PROVIDERS
         .iter()

@@ -20,7 +20,7 @@ enum Action {
 struct Options {
     action: Action,
     root: PathBuf,
-    orbit_sources: PathBuf,
+    orbit_sources: Option<PathBuf>,
     padrino_checkout: Option<PathBuf>,
     offline: bool,
     skip_html: bool,
@@ -116,7 +116,8 @@ fn options() -> Result<Options> {
     let root = root.canonicalize()?;
     Ok(Options {
         action,
-        orbit_sources: orbit_sources.unwrap_or_else(|| root.join("data/.cache/sources")),
+        orbit_sources: orbit_sources
+            .or_else(|| (action == Action::Build).then(|| root.join("data/.cache/sources"))),
         root,
         padrino_checkout,
         offline,
@@ -164,16 +165,10 @@ fn main() -> Result<()> {
         .map(collect::InsightLookups::load)
         .transpose()?;
     if let Some(path) = &options.insight_order {
-        let order = fs::read_to_string(path)?
-            .lines()
-            .map(str::trim)
-            .filter(|id| !id.is_empty())
-            .map(str::to_owned)
-            .collect();
         lookups
             .as_mut()
             .ok_or("--insight-order requires --insight-lookups")?
-            .set_game_order(order, path.clone());
+            .load_game_order(path, &options.root.join(".tmp/games"))?;
     }
     let cache_dir = options.root.join("data/.cache/sources");
     fs::create_dir_all(&cache_dir)?;
@@ -201,7 +196,7 @@ fn main() -> Result<()> {
         feeds.check_outside_stage(&stage_path)?;
     }
     for (name, source) in [
-        ("--orbit-sources", Some(options.orbit_sources.as_path())),
+        ("--orbit-sources", options.orbit_sources.as_deref()),
         ("--padrino-checkout", options.padrino_checkout.as_deref()),
         ("--insight-lookups", options.insight_lookups.as_deref()),
         ("--insight-order", options.insight_order.as_deref()),
@@ -231,7 +226,7 @@ fn main() -> Result<()> {
     let prepared = collect::prepare_sources(
         &options.root,
         &stage_dir,
-        &options.orbit_sources,
+        options.orbit_sources.as_deref(),
         options.padrino_checkout.as_deref(),
         options.offline,
     )?;

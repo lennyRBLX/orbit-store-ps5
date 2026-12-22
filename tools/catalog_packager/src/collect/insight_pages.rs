@@ -20,7 +20,7 @@ use reqwest::{
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, HashMap},
     env, fs,
     io::Read,
     path::{Path, PathBuf},
@@ -147,6 +147,12 @@ impl InsightLookups {
                 "assassins-creed-black-flag-resynced" => Some(185_013),
                 _ => None,
             })
+    }
+
+    pub fn load_game_order(&mut self, path: &Path, stage_dir: &Path) -> Result<()> {
+        let order = crate::enrichment_ids::resume_order(path, stage_dir)?;
+        self.set_game_order(order, path.to_path_buf());
+        Ok(())
     }
 
     pub fn set_game_order(&mut self, game_order: Vec<String>, path: PathBuf) {
@@ -282,6 +288,17 @@ pub(crate) struct PageResult {
 }
 
 impl PageResult {
+    pub(crate) fn read(path: &Path) -> Result<Self> {
+        let bytes = fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?;
+        // Older caches accepted duplicate fields (last value wins), even
+        // when an earlier occurrence had the wrong type.
+        let mut page: Self = serde_json::from_slice(&bytes)
+            .or_else(|_| serde_json::from_value(serde_json::from_slice::<Value>(&bytes)?))?;
+        // Decoding directly can leave spare row slots in every retained candidate.
+        page.rows.shrink_to_fit();
+        Ok(page)
+    }
+
     pub(crate) fn checked_timestamp(&self) -> u64 {
         self.checked
     }
@@ -313,6 +330,7 @@ struct ProviderState {
     requests: usize,
     request_limit_skips: usize,
     cached: usize,
+    candidate_reuses: usize,
     errors: usize,
     #[serde(skip)]
     consecutive_errors: usize,
@@ -440,6 +458,22 @@ impl PageFetcher {
         self.lookup(page)
     }
 
+    pub(crate) fn playtime_candidate<'a>(
+        &mut self,
+        pages: &'a mut HashMap<u32, Option<PageResult>>,
+        id: u32,
+    ) -> Result<Option<&'a PageResult>> {
+        use std::collections::hash_map::Entry;
+        let result = match pages.entry(id) {
+            Entry::Occupied(entry) => {
+                self.states[provider_index(Provider::HowLongToBeat)].candidate_reuses += 1;
+                entry.into_mut()
+            }
+            Entry::Vacant(entry) => entry.insert(self.lookup(GamePage::HowLongToBeat(id))?),
+        };
+        Ok(result.as_ref())
+    }
+
     pub(crate) fn lookup(&mut self, page: GamePage<'_>) -> Result<Option<PageResult>> {
         let provider = page.provider();
         let site_search = matches!(page, GamePage::HowLongToBeatSiteSearch { .. });
@@ -465,9 +499,7 @@ impl PageFetcher {
                 sha256_hex(site_search_body(title).to_string().as_bytes())
             )),
         };
-        let cached = read_json(&path)
-            .ok()
-            .and_then(|value| serde_json::from_value::<PageResult>(value).ok());
+        let cached = PageResult::read(&path).ok();
         let state = &mut self.states[provider_index(provider)];
         let client = self
             .client
